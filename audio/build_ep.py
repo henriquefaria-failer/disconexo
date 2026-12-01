@@ -39,32 +39,65 @@ def load_mp3(path):
     return np.frombuffer(raw, np.int16).astype(np.float32) / 32768
 
 
-def segments(x, n):
-    """Separa n falas usando as n-1 maiores pausas."""
+def segments(x, texts):
+    """Separa as falas de uma tomada: escolhe, entre as pausas candidatas, o conjunto
+    cujos trechos têm durações mais proporcionais ao tamanho de cada texto."""
+    n = len(texts)
     hop = int(0.01 * SR)
     env = np.array([np.sqrt(np.mean(x[i:i + hop] ** 2)) for i in range(0, len(x) - hop, hop)])
-    thr = max(0.006, np.percentile(env, 95) * 0.06)
-    on = env > thr
+    on = env > 0.002
     idx = np.where(on)[0]
-    first, last = idx[0], idx[-1]
-    gaps = []  # (tamanho, início, fim) em hops
+    first, last = int(idx[0]), int(idx[-1]) + 1
+    gaps = []  # (início, fim) em hops
     i = first
-    while i <= last:
+    while i < last:
         if not on[i]:
             j = i
-            while j <= last and not on[j]:
+            while j < last and not on[j]:
                 j += 1
-            gaps.append((j - i, i, j))
+            if j - i >= 20:
+                gaps.append((i, j))
             i = j
         else:
             i += 1
-    cuts = sorted(sorted(gaps, reverse=True)[: n - 1], key=lambda g: g[1])
-    bounds, s = [], first
-    for _, a, b in cuts:
-        bounds.append((s, a))
-        s = b
-    bounds.append((s, last + 1))
-    return [(max(0, a * hop - int(0.06 * SR)), min(len(x), b * hop + int(0.15 * SR))) for a, b in bounds]
+    if n == 1 or not gaps:
+        return [(max(0, first * hop - int(0.06 * SR)), min(len(x), last * hop + int(0.15 * SR)))]
+    chars = np.array([len(t) for t in texts], float)
+    speech = (last - first) - sum(sorted([b - a for a, b in gaps], reverse=True)[: n - 1])
+    rate = speech / chars.sum()  # hops por caractere
+    G = len(gaps)
+    starts = [first] + [g[1] for g in gaps]   # início possível de cada fala
+    ends = [g[0] for g in gaps] + [last]      # fim possível de cada fala
+    glen = [g[1] - g[0] for g in gaps]
+    INF = 1e18
+    # dp[k][j]: melhor custo com k falas, a k-ésima terminando em ends[j]
+    dp = np.full((n + 1, G + 1), INF)
+    back = np.zeros((n + 1, G + 1), int)
+    for j in range(G + 1):
+        d = ends[j] - starts[0]
+        if d > 0:
+            dp[1][j] = np.log(d / (chars[0] * rate)) ** 2 - (0.002 * glen[j] if j < G else 0)
+    for k in range(2, n + 1):
+        for j in range(k - 1, G + 1):
+            best, arg = INF, -1
+            for m in range(k - 2, j):
+                if dp[k - 1][m] >= INF:
+                    continue
+                d = ends[j] - starts[m + 1]
+                if d <= 0:
+                    continue
+                c = dp[k - 1][m] + np.log(d / (chars[k - 1] * rate)) ** 2 - (0.002 * glen[j] if j < G else 0)
+                if c < best:
+                    best, arg = c, m
+            dp[k][j], back[k][j] = best, arg
+    j = G
+    cuts = []
+    for k in range(n, 0, -1):
+        m = back[k][j] if k > 1 else -1
+        cuts.append((starts[m + 1], ends[j]))
+        j = m
+    cuts.reverse()
+    return [(max(0, a * hop - int(0.06 * SR)), min(len(x), b * hop + int(0.15 * SR))) for a, b in cuts]
 
 
 def split(rawdir):
@@ -72,8 +105,12 @@ def split(rawdir):
     for lang in LANGS:
         for who in DATA['voices']:
             order = [(ep, i) for ep, e in DATA['episodes'].items() for i, l in enumerate(e['lines']) if l[0] == who]
-            x = load_mp3(f'{rawdir}/{who}_{lang}.mp3')
-            segs = segments(x, len(order))
+            src = f'{rawdir}/{who}_{lang}.mp3'
+            if not os.path.exists(src):
+                print('faltando', src)
+                continue
+            x = load_mp3(src)
+            segs = segments(x, [text_of(DATA['episodes'][ep]['lines'][i], lang) for ep, i in order])
             for (ep, i), (a, b) in zip(order, segs):
                 y = x[a:b].copy()
                 fi, fo = int(0.02 * SR), int(0.08 * SR)
@@ -229,6 +266,8 @@ def mix(ep, lang, outpath):
 if __name__ == '__main__':
     cmd = sys.argv[1]
     if cmd == 'split':
+        if len(sys.argv) > 3:
+            LANGS = tuple(sys.argv[3].split(','))
         split(sys.argv[2])
     elif cmd == 'timing':
         for ep in sys.argv[2:]:
