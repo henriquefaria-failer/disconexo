@@ -1,0 +1,8 @@
+node_modules/
+out/
+# Áudio gerado ou com voz clonada: não vai para o repositório
+public/*.wav
+public/voice/
+voz/
+*.mp3
+.env*
