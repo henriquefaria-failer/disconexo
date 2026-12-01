@@ -1,0 +1,783 @@
+{
+ "voices": {
+  "narr": "p4xBudkkFAdHjbOTT9Sg",
+  "lucia": "NS7yU4WmAouJsg84X3Mg",
+  "dico": "zoe2cQFqDDW4DteHDEWI",
+  "velha": "fs3nd19KF2GO2hLTzkBm"
+ },
+ "episodes": {
+  "2": {
+   "title": [
+    "A visita",
+    "The Visit"
+   ],
+   "next": [
+    "PARTE 3 AMANHÃ",
+    "PART 3 TOMORROW"
+   ],
+   "lines": [
+    [
+     "narr",
+     "Ontem à noite, a Lúcia prometeu um *café* pro assobio.",
+     "Last night, Lúcia promised the whistle some *coffee*.",
+     "softly"
+    ],
+    [
+     "narr",
+     "De manhã, bateram na porta.",
+     "In the morning, someone knocked on the door.",
+     "softly"
+    ],
+    [
+     "velha",
+     "Bom dia, minha filha. Vim buscar o *café*.",
+     "Good morning, child. I came for the *coffee*.",
+     "calm, slow"
+    ],
+    [
+     "narr",
+     "Uma senhora que ela nunca tinha visto na vila.",
+     "An old woman she had never seen in the village.",
+     "softly"
+    ],
+    [
+     "lucia",
+     "Que brincadeira é essa? Pode ir *embora*.",
+     "What kind of joke is this? Please *leave*.",
+     "annoyed"
+    ],
+    [
+     "narr",
+     "A velha não insistiu. Só *sorriu*.",
+     "The old woman didn't insist. She just *smiled*.",
+     "slowly"
+    ],
+    [
+     "narr",
+     "Naquela noite, nenhum assobio.",
+     "That night, no whistle.",
+     "whispers"
+    ],
+    [
+     "narr",
+     "Mas de manhã, as galinhas estavam *mortas*.",
+     "But in the morning, the chickens were *dead*.",
+     "softly"
+    ],
+    [
+     "narr",
+     "E na terra, pegadas de pássaro. Do tamanho de uma *mão*.",
+     "And in the dirt, bird tracks. As big as a *hand*.",
+     "whispers"
+    ]
+   ],
+   "scenes": [
+    {
+     "c": "DoorKnock",
+     "lines": [],
+     "amb": "day_in",
+     "ev": [
+      [
+       "knock",
+       0.2
+      ],
+      [
+       "knock",
+       1.0
+      ]
+     ],
+     "min": 2.2,
+     "props": {
+      "hook": true
+     },
+     "drone": 0.1
+    },
+    {
+     "c": "WindowShadow",
+     "lines": [
+      0
+     ],
+     "amb": "night_in",
+     "ev": [],
+     "min": 0,
+     "props": {},
+     "drone": 0.3
+    },
+    {
+     "c": "DoorKnock",
+     "lines": [
+      1
+     ],
+     "amb": "day_in",
+     "ev": [
+      [
+       "knock",
+       "end"
+      ]
+     ],
+     "min": 0,
+     "props": {},
+     "drone": 0.12
+    },
+    {
+     "c": "OldWomanDoor",
+     "lines": [
+      2
+     ],
+     "amb": "day",
+     "ev": [],
+     "min": 0,
+     "props": {},
+     "drone": 0.15
+    },
+    {
+     "c": "OldWomanClose",
+     "lines": [
+      3
+     ],
+     "amb": "day",
+     "ev": [],
+     "min": 0,
+     "props": {
+      "smile": 0
+     },
+     "drone": 0.2
+    },
+    {
+     "c": "LuciaDoor",
+     "lines": [
+      4
+     ],
+     "amb": "day",
+     "ev": [],
+     "min": 0,
+     "props": {
+      "mood": "annoyed"
+     },
+     "drone": 0.15
+    },
+    {
+     "c": "OldWomanClose",
+     "lines": [
+      5
+     ],
+     "amb": "day",
+     "ev": [
+      [
+       "door",
+       "end"
+      ]
+     ],
+     "min": 0,
+     "props": {
+      "smile": 1
+     },
+     "drone": 0.3
+    },
+    {
+     "c": "VillageNight",
+     "lines": [
+      6
+     ],
+     "amb": "river",
+     "ev": [],
+     "min": 0,
+     "props": {},
+     "drone": 0.35
+    },
+    {
+     "c": "YardFeathers",
+     "lines": [
+      7
+     ],
+     "amb": "wind",
+     "ev": [],
+     "min": 0,
+     "props": {},
+     "drone": 0.45
+    },
+    {
+     "c": "Footprint",
+     "lines": [
+      8
+     ],
+     "amb": "silence",
+     "ev": [
+      [
+       "heart",
+       0
+      ]
+     ],
+     "min": 0,
+     "props": {},
+     "drone": 0.6
+    }
+   ]
+  },
+  "3": {
+   "title": [
+    "O diário",
+    "The Diary"
+   ],
+   "next": [
+    "PARTE 4 AMANHÃ",
+    "PART 4 TOMORROW"
+   ],
+   "lines": [
+    [
+     "narr",
+     "A Lúcia negou o café. E perdeu as galinhas.",
+     "Lúcia refused the coffee. And lost the chickens.",
+     "softly"
+    ],
+    [
+     "dico",
+     "Promessa negada se paga em *dobro*, menina.",
+     "A broken promise gets paid *twice*, girl.",
+     "grave"
+    ],
+    [
+     "dico",
+     "Quando ela voltar, dá o café. E dá o *fumo*.",
+     "When she comes back, give her the coffee. And the *tobacco*.",
+     "urgent"
+    ],
+    [
+     "narr",
+     "Procurando os papéis da casa, a Lúcia achou o *diário* da avó.",
+     "Looking for the house papers, Lúcia found her grandmother's *diary*.",
+     "softly"
+    ],
+    [
+     "narr",
+     "Anos de anotações. Noites, café, fumo.",
+     "Years of notes. Nights, coffee, tobacco.",
+     "slowly"
+    ],
+    [
+     "narr",
+     "E o nome de cada pessoa que tinha *prometido*.",
+     "And the name of everyone who had *promised*.",
+     "softly"
+    ],
+    [
+     "narr",
+     "A última página era da semana em que a avó *morreu*.",
+     "The last page was from the week her grandmother *died*.",
+     "slowly"
+    ],
+    [
+     "velha",
+     "Se você está lendo isso, Lúcia... eu já te *passei*.",
+     "If you're reading this, Lúcia... I already *passed it* to you.",
+     "whispers"
+    ]
+   ],
+   "scenes": [
+    {
+     "c": "Footprint",
+     "lines": [],
+     "amb": "silence",
+     "ev": [
+      [
+       "boom",
+       0
+      ]
+     ],
+     "min": 2.2,
+     "props": {
+      "hook": true
+     },
+     "drone": 0.4
+    },
+    {
+     "c": "YardFeathers",
+     "lines": [
+      0
+     ],
+     "amb": "wind",
+     "ev": [],
+     "min": 0,
+     "props": {},
+     "drone": 0.3
+    },
+    {
+     "c": "DicoDay",
+     "lines": [
+      1,
+      2
+     ],
+     "amb": "day",
+     "ev": [],
+     "min": 0,
+     "props": {},
+     "drone": 0.25
+    },
+    {
+     "c": "InteriorPapers",
+     "lines": [
+      3
+     ],
+     "amb": "night_in",
+     "ev": [],
+     "min": 0,
+     "props": {},
+     "drone": 0.2
+    },
+    {
+     "c": "DiaryPages",
+     "lines": [
+      4,
+      5
+     ],
+     "amb": "night_in",
+     "ev": [
+      [
+       "page",
+       0.1
+      ],
+      [
+       "page",
+       "mid"
+      ]
+     ],
+     "min": 0,
+     "props": {},
+     "drone": 0.3
+    },
+    {
+     "c": "DiaryPages",
+     "lines": [
+      6
+     ],
+     "amb": "night_in",
+     "ev": [
+      [
+       "page",
+       0.1
+      ]
+     ],
+     "min": 0,
+     "props": {
+      "last": true
+     },
+     "drone": 0.45
+    },
+    {
+     "c": "DiaryNote",
+     "lines": [
+      7
+     ],
+     "amb": "silence",
+     "ev": [
+      [
+       "heart",
+       0
+      ]
+     ],
+     "min": 0,
+     "props": {},
+     "drone": 0.6
+    }
+   ]
+  },
+  "4": {
+   "title": [
+    "O pagamento",
+    "The Payment"
+   ],
+   "next": [
+    "ÚLTIMA PARTE SEGUNDA",
+    "FINAL PART MONDAY"
+   ],
+   "lines": [
+    [
+     "narr",
+     "\"Eu já te passei.\" A Lúcia preferiu não entender.",
+     "\"I already passed it to you.\" Lúcia chose not to understand.",
+     "softly"
+    ],
+    [
+     "narr",
+     "Quando bateram na porta, o café já estava pronto.",
+     "When the knock came, the coffee was already made.",
+     "softly"
+    ],
+    [
+     "lucia",
+     "Café e fumo. Tá *pago*. Agora me deixa em paz.",
+     "Coffee and tobacco. We're *even*. Now leave me alone.",
+     "firm, tired"
+    ],
+    [
+     "velha",
+     "Tá pago, sim.",
+     "We're even, yes.",
+     "calm, slow"
+    ],
+    [
+     "narr",
+     "Naquela noite, a Lúcia dormiu sem assobio.",
+     "That night, Lúcia slept with no whistle.",
+     "softly"
+    ],
+    [
+     "narr",
+     "De manhã, pôs a casa à venda e fez a mala.",
+     "In the morning, she put the house up for sale and packed.",
+     "softly"
+    ],
+    [
+     "narr",
+     "No porto, a velha estava *esperando*.",
+     "At the dock, the old woman was *waiting*.",
+     "slowly"
+    ],
+    [
+     "velha",
+     "Obrigada... minha *neta*.",
+     "Thank you... *granddaughter*.",
+     "warm, slow"
+    ]
+   ],
+   "scenes": [
+    {
+     "c": "CoffeeTable",
+     "lines": [],
+     "amb": "day_in",
+     "ev": [
+      [
+       "knock",
+       0.4
+      ],
+      [
+       "knock",
+       1.2
+      ]
+     ],
+     "min": 2.2,
+     "props": {
+      "hook": true
+     },
+     "drone": 0.1
+    },
+    {
+     "c": "DiaryNote",
+     "lines": [
+      0
+     ],
+     "amb": "night_in",
+     "ev": [],
+     "min": 0,
+     "props": {
+      "static": true
+     },
+     "drone": 0.35
+    },
+    {
+     "c": "CoffeeTable",
+     "lines": [
+      1
+     ],
+     "amb": "day_in",
+     "ev": [
+      [
+       "knock",
+       "end"
+      ]
+     ],
+     "min": 0,
+     "props": {},
+     "drone": 0.15
+    },
+    {
+     "c": "LuciaDoor",
+     "lines": [
+      2
+     ],
+     "amb": "day",
+     "ev": [],
+     "min": 0,
+     "props": {
+      "mood": "firm"
+     },
+     "drone": 0.15
+    },
+    {
+     "c": "OldWomanDoor",
+     "lines": [
+      3
+     ],
+     "amb": "day",
+     "ev": [],
+     "min": 0,
+     "props": {
+      "holding": true
+     },
+     "drone": 0.2
+    },
+    {
+     "c": "HammockSleep",
+     "lines": [
+      4
+     ],
+     "amb": "night_in",
+     "ev": [],
+     "min": 0,
+     "props": {},
+     "drone": 0.15
+    },
+    {
+     "c": "SaleSign",
+     "lines": [
+      5
+     ],
+     "amb": "day",
+     "ev": [],
+     "min": 0,
+     "props": {},
+     "drone": 0.1
+    },
+    {
+     "c": "DockWaiting",
+     "lines": [
+      6
+     ],
+     "amb": "river_day",
+     "ev": [],
+     "min": 0,
+     "props": {},
+     "drone": 0.35
+    },
+    {
+     "c": "OldWomanClose",
+     "lines": [
+      7
+     ],
+     "amb": "silence",
+     "ev": [
+      [
+       "heart",
+       0
+      ]
+     ],
+     "min": 0,
+     "props": {
+      "smile": 1,
+      "eyes": true
+     },
+     "drone": 0.6
+    }
+   ]
+  },
+  "5": {
+   "title": [
+    "Quem quer?",
+    "Who Wants It?"
+   ],
+   "next": [
+    "FIM · SÉRIE COMPLETA NO DOMINGO",
+    "THE END · FULL SERIES ON SUNDAY"
+   ],
+   "lines": [
+    [
+     "narr",
+     "Minha *neta*. Foi assim que a velha chamou a Lúcia.",
+     "*Granddaughter*. That's what the old woman called her.",
+     "softly"
+    ],
+    [
+     "narr",
+     "E ela lembrou da última ligação com a avó, no hospital.",
+     "And she remembered the last call with her grandmother, in the hospital.",
+     "softly"
+    ],
+    [
+     "velha",
+     "Quem quer?... Quem *quer*?",
+     "Who wants it?... Who *wants* it?",
+     "weak, breathy"
+    ],
+    [
+     "narr",
+     "A Lúcia achou que ela falava da casa.",
+     "Lúcia thought she meant the house.",
+     "softly"
+    ],
+    [
+     "lucia",
+     "Eu quero, vó. Eu *quero*.",
+     "I want it, grandma. I *want* it.",
+     "tender, crying softly"
+    ],
+    [
+     "narr",
+     "Naquela noite, a Lúcia acordou no *telhado*.",
+     "That night, Lúcia woke up on the *roof*.",
+     "whispers"
+    ],
+    [
+     "narr",
+     "Sem saber como tinha subido.",
+     "With no idea how she got up there.",
+     "whispers"
+    ],
+    [
+     "narr",
+     "Abriu a boca pra gritar.",
+     "She opened her mouth to scream.",
+     "whispers"
+    ]
+   ],
+   "scenes": [
+    {
+     "c": "RoofMoon",
+     "lines": [],
+     "amb": "night",
+     "ev": [
+      [
+       "wings",
+       0.2
+      ]
+     ],
+     "min": 2.2,
+     "props": {
+      "hook": true
+     },
+     "drone": 0.3
+    },
+    {
+     "c": "OldWomanClose",
+     "lines": [
+      0
+     ],
+     "amb": "silence",
+     "ev": [],
+     "min": 0,
+     "props": {
+      "smile": 1
+     },
+     "drone": 0.35
+    },
+    {
+     "c": "HospitalPhone",
+     "lines": [
+      1
+     ],
+     "amb": "hospital",
+     "ev": [],
+     "min": 0,
+     "props": {},
+     "drone": 0.15
+    },
+    {
+     "c": "HospitalPhone",
+     "lines": [
+      2
+     ],
+     "amb": "hospital",
+     "ev": [],
+     "min": 0,
+     "props": {
+      "close": true
+     },
+     "drone": 0.3
+    },
+    {
+     "c": "CityPhone",
+     "lines": [
+      3
+     ],
+     "amb": "city",
+     "ev": [],
+     "min": 0,
+     "props": {},
+     "drone": 0.15
+    },
+    {
+     "c": "LuciaTear",
+     "lines": [
+      4
+     ],
+     "amb": "city",
+     "ev": [],
+     "min": 0,
+     "props": {},
+     "drone": 0.25
+    },
+    {
+     "c": "RoofMoon",
+     "lines": [
+      5,
+      6
+     ],
+     "amb": "night",
+     "ev": [],
+     "min": 0,
+     "props": {},
+     "drone": 0.4
+    },
+    {
+     "c": "LuciaMouth",
+     "lines": [
+      7
+     ],
+     "amb": "silence",
+     "ev": [
+      [
+       "heart",
+       0
+      ]
+     ],
+     "min": 0,
+     "props": {},
+     "drone": 0.55
+    },
+    {
+     "c": "ShadowMorph",
+     "lines": [],
+     "amb": "silence",
+     "ev": [
+      [
+       "whistle_close",
+       0.25
+      ],
+      [
+       "wings",
+       1.4
+      ]
+     ],
+     "min": 3.4,
+     "props": {},
+     "drone": 0.7
+    }
+   ]
+  }
+ },
+ "speakers": {
+  "lucia": [
+   "Lúcia",
+   "Lúcia"
+  ],
+  "dico": [
+   "Seu Dico",
+   "Seu Dico"
+  ],
+  "velha": [
+   "A velha",
+   "The old woman"
+  ],
+  "vo": [
+   "Vó Benedita",
+   "Grandma Benedita"
+  ]
+ },
+ "speaker_override": {
+  "3": {
+   "7": "vo"
+  },
+  "5": {
+   "2": "vo"
+  }
+ }
+}

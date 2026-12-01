@@ -233,7 +233,7 @@ const flights = [
   {at: 148, x0: 980, x1: 720, y: 1250, s: 0.3},
   {at: 222, x0: 300, x1: 560, y: 1480, s: 0.5},
 ];
-export const S5Village: React.FC = () => {
+export const S5Village: React.FC<{quiet?: boolean}> = ({quiet = false}) => {
   const f = useCurrentFrame();
   const lamp = 0.6 + 0.4 * Math.sin(f * 0.9) * (f > 180 ? 1 : 0.3);
   return (
@@ -275,7 +275,7 @@ export const S5Village: React.FC = () => {
           <Palm h={460} fill="#05090c" sway={Math.sin(f * 0.03 + 1) * 8} />
         </g>
         {/* passagens do pássaro */}
-        {flights.map((fl, i) => {
+        {(quiet ? [] : flights).map((fl, i) => {
           const t = interpolate(f, [fl.at, fl.at + 22], [0, 1], clamp);
           if (t <= 0 || t >= 1) return null;
           const x = fl.x0 + (fl.x1 - fl.x0) * t;
