@@ -3,6 +3,7 @@ import {AbsoluteFill, Freeze, random} from 'remotion';
 import {C} from '../lib/style';
 import {Bird, StiltHouse, Palm, Tree} from '../lib/figures';
 import {S7Shadow} from '../ep1/scenes';
+import {OldWomanDoor} from '../assobio/scenes';
 
 const font = 'Oswald, sans-serif';
 
@@ -92,18 +93,23 @@ export const Banner: React.FC = () => {
 };
 
 /** Capa vertical do episódio (TikTok e prévia), a partir da cena da sombra na janela. */
-export const Cover: React.FC<{title: string; part: string; hook: string}> = ({title, part, hook}) => (
+const COVER_SCENES: Record<string, React.ReactNode> = {
+  shadow: <S7Shadow />,
+  door: <OldWomanDoor dur={120} lang="pt" p={{}} />,
+};
+
+export const Cover: React.FC<{title: string; part: string; hook: string; scene?: string; at?: number}> = ({title, part, hook, scene = 'shadow', at = 150}) => (
   <AbsoluteFill style={{background: '#000'}}>
-    <Freeze frame={150}>
-      <S7Shadow />
+    <Freeze frame={at}>
+      {COVER_SCENES[scene]}
     </Freeze>
     <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(0,0,0,0.75) 0%, rgba(0,0,0,0) 35%, rgba(0,0,0,0) 60%, rgba(0,0,0,0.85) 100%)'}} />
     <AbsoluteFill style={{justifyContent: 'flex-start', alignItems: 'center', paddingTop: 230, fontFamily: font, color: C.bone, textAlign: 'center'}}>
-      <div style={{fontSize: 150, fontWeight: 600, letterSpacing: 20}}>{title}</div>
-      <div style={{fontSize: 54, letterSpacing: 14, color: C.amber, marginTop: 10}}>{part}</div>
+      <div style={{fontSize: 150, fontWeight: 600, letterSpacing: 20, textShadow: '0 0 30px rgba(0,0,0,0.8)'}}>{title}</div>
+      <div style={{fontSize: 54, letterSpacing: 14, color: C.amber, marginTop: 10, textShadow: '0 0 18px #000, 0 0 36px #000, 0 2px 4px #000'}}>{part}</div>
     </AbsoluteFill>
     <AbsoluteFill style={{justifyContent: 'flex-end', alignItems: 'center', paddingBottom: 380, fontFamily: font, color: C.bone, textAlign: 'center'}}>
-      <div style={{fontSize: 68, fontWeight: 500, maxWidth: 860, lineHeight: 1.15}}>{hook}</div>
+      <div style={{fontSize: 68, fontWeight: 500, maxWidth: 860, lineHeight: 1.15, textShadow: '0 0 20px #000'}}>{hook}</div>
     </AbsoluteFill>
   </AbsoluteFill>
 );
