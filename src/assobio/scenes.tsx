@@ -671,7 +671,153 @@ const WindowShadow: React.FC<SceneProps> = () => <S7Shadow />;
 const VillageNight: React.FC<SceneProps> = () => <S5Village quiet />;
 const HammockSleep: React.FC<SceneProps> = () => <S3Interior />;
 
+
+/* ------------------------------------- do telhado: a vila inteira acordada, olhando pra cima */
+const Watcher: React.FC<{lit: number; tilt: number}> = ({lit, tilt}) => (
+  <g>
+    <path d="M-34,0 C-40,-60 -36,-120 -26,-150 L26,-150 C36,-120 40,-60 34,0 Z" fill="#05070b" />
+    <ellipse cx={0} cy={-176} rx={22} ry={26} fill="#05070b" />
+    {/* rosto virado pra cima, pálido de lua */}
+    <ellipse cx={tilt} cy={-190} rx={14} ry={10} fill="#c9d6e2" opacity={0.2 + 0.6 * lit} />
+    <circle cx={tilt - 5} cy={-191} r={2.2} fill="#05070b" opacity={lit} />
+    <circle cx={tilt + 5} cy={-191} r={2.2} fill="#05070b" opacity={lit} />
+  </g>
+);
+
+export const VillageWatching: React.FC<SceneProps> = ({dur, p}) => {
+  const f = useCurrentFrame();
+  const houses = [
+    {x: 170, y: 860, w: 180},
+    {x: 540, y: 830, w: 170},
+    {x: 900, y: 870, w: 190},
+    {x: 300, y: 1170, w: 270},
+    {x: 790, y: 1200, w: 290},
+  ];
+  // entrada: as luzes acendem uma a uma; com p.out, apagam uma a uma e os moradores entram
+  const litAt = (i: number) =>
+    p.out
+      ? interpolate(f, [dur * 0.3 + i * 10, dur * 0.3 + i * 10 + 8], [1, 0], clamp)
+      : interpolate(f, [8 + i * 9, 18 + i * 9], [0, 1], clamp);
+  return (
+    <Camera duration={dur} zoom={[1.08, 1.22]} originY="55%" shake={0.4}>
+      <AbsoluteFill style={{background: 'linear-gradient(180deg,#0a1220 0%,#0c1624 40%,#070b12 100%)'}} />
+      <Svg>
+        <Defs />
+        <ellipse cx={540} cy={-200} rx={900} ry={700} fill="url(#moonGlow)" opacity={0.6} />
+        {/* chão e passarela */}
+        <rect x={0} y={820} width={W} height={1100} fill="#080c12" />
+        {new Array(14).fill(0).map((_, i) => (
+          <rect key={i} x={(random(`vw${i}`) * W) | 0} y={830 + i * 70} width={160} height={2} fill="#9fb4c8" opacity={0.08} />
+        ))}
+        {houses.map((h, i) => {
+          const lit = litAt(i);
+          return (
+            <g key={i} transform={`translate(${h.x},${h.y})`}>
+              <StiltHouse w={h.w} fill="#04060a" light={lit} />
+              {/* luz da lamparina derramada no chão */}
+              <ellipse cx={0} cy={h.w * 0.45} rx={h.w * 0.6} ry={h.w * 0.13} fill={C.amber} opacity={0.1 * lit} />
+            </g>
+          );
+        })}
+        {/* moradores na frente das casas, olhando pra cima, xícara no chão */}
+        {houses.map((h, i) => {
+          const lit = litAt(i);
+          const gone = p.out ? lit : 1;
+          const s = (h.w / 210) * 0.9;
+          const x = h.x - h.w * 0.15;
+          const y = h.y + h.w * 0.5;
+          return (
+            <g key={`w${i}`}>
+              <g transform={`translate(${x},${y}) scale(${s})`} opacity={gone} style={{filter: 'drop-shadow(0 0 5px rgba(159,180,200,0.45))'}}>
+                <Watcher lit={lit} tilt={Math.sin(i * 1.7) * 3} />
+              </g>
+              <g transform={`translate(${x + 60 * s},${y}) scale(${0.22 * s})`}>
+                <Cup frame={f + i * 13} steam={p.out ? 1 : lit} />
+              </g>
+            </g>
+          );
+        })}
+        {/* beira do telhado onde a Lúcia está, em primeiro plano */}
+        <path d="M-40,1720 L1120,1640 L1120,1920 L-40,1920 Z" fill="#020305" />
+        <path d="M-40,1720 L1120,1640" stroke="#9fb4c8" strokeWidth={3} opacity={0.3} />
+      </Svg>
+      <Fog y={1100} opacity={0.18} color="#9fb4c8" seed="vw1" speed={0.3} />
+    </Camera>
+  );
+};
+
+/* ---------------------------------------- porto à noite: Dico vê a velha partir no barco */
+export const DicoDockNight: React.FC<SceneProps> = ({dur}) => {
+  const f = useCurrentFrame();
+  const t = interpolate(f, [0, dur], [0, 1], clamp);
+  const boatX = 640 + t * 110;
+  const boatY = 1010 - t * 50;
+  const boatS = 1.7 - t * 0.7;
+  const bob = Math.sin(f * 0.1) * 4;
+  return (
+    <Camera duration={dur} zoom={[1.0, 1.12]} originY="50%">
+      <AbsoluteFill style={{background: 'linear-gradient(180deg,#0a1220 0%,#1a2634 42%,#0e1620 50%,#05080c 100%)'}} />
+      <Svg>
+        <Defs />
+        <circle cx={760} cy={430} r={260} fill="url(#moonGlow)" />
+        <circle cx={760} cy={430} r={90} fill="#dfe8f2" />
+        {new Array(12).fill(0).map((_, i) => (
+          <g key={i} transform={`translate(${i * 100 - 40},900)`}>
+            <Tree seed={`dn${i}`} h={150 + random(`dnh${i}`) * 70} fill="#0a1018" />
+          </g>
+        ))}
+        <rect x={0} y={900} width={W} height={1020} fill="#0b121a" />
+        {/* reflexo da lua */}
+        {new Array(14).fill(0).map((_, i) => (
+          <rect key={i} x={700 + Math.sin(f * 0.05 + i) * 30} y={920 + i * 26} width={120 - i * 5} height={3} fill="#dfe8f2" opacity={0.3 - i * 0.018} />
+        ))}
+        {/* barco indo embora com a velha */}
+        <g transform={`translate(${boatX},${boatY + bob}) scale(${boatS})`}>
+          <path d="M-130,0 L130,0 L100,34 L-100,34 Z" fill="#05080c" />
+          <g transform="translate(-20,0) scale(0.17)">
+            <OldWoman fill="#05080c" rim="#cfdbe6" />
+          </g>
+          <circle cx={90} cy={-30} r={7} fill={C.amber} />
+          <circle cx={90} cy={-30} r={40} fill="url(#lampGlow)" opacity={0.6} />
+        </g>
+        {/* trapiche */}
+        <path d="M80,1050 L420,1050 L620,1920 L-200,1920 Z" fill="#06090d" />
+        {/* Seu Dico no fim do trapiche, de costas, lanterna baixa */}
+        <g transform="translate(260,1160) scale(1.25)" style={{filter: 'drop-shadow(0 0 6px rgba(190,210,228,0.55))'}}>
+          <Dico armAngle={70} />
+        </g>
+      </Svg>
+      <Fog y={960} opacity={0.3} color="#9fb4c8" seed="dn1" speed={0.3} height={240} />
+    </Camera>
+  );
+};
+
+/* ------------------------------------------- gancho final: fala direto com quem assiste */
+export const MetaHook: React.FC<SceneProps> = ({dur, lang}) => {
+  const f = useCurrentFrame();
+  const a = interpolate(f, [4, 26], [0, 1], clamp);
+  const shadow = interpolate(f, [0, dur], [0.05, 0.22], clamp);
+  return (
+    <Camera duration={dur} zoom={[1.0, 1.08]} originY="45%" shake={0.4}>
+      <AbsoluteFill style={{background: '#030304'}} />
+      <Svg>
+        <g transform="translate(560,760) scale(4.2)" opacity={shadow}>
+          <Bird open={0.8} fill="#2a3440" />
+        </g>
+      </Svg>
+      <AbsoluteFill style={{justifyContent: 'center', alignItems: 'center', paddingBottom: 380}}>
+        <div style={{fontFamily: hand, fontSize: 96, color: '#d9d2c2', opacity: a, textAlign: 'center', lineHeight: 1.1, maxWidth: 900}}>
+          {lang === 'pt' ? 'Se você ouviu até aqui...' : "If you've listened this far..."}
+        </div>
+      </AbsoluteFill>
+    </Camera>
+  );
+};
+
 export const SCENE_MAP: Record<string, React.FC<SceneProps>> = {
+  MetaHook,
+  VillageWatching,
+  DicoDockNight,
   DoorKnock,
   OldWomanDoor,
   OldWomanClose,

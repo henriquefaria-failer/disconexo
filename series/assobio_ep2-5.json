@@ -618,8 +618,26 @@
     ],
     [
      "narr",
-     "Sem saber como tinha subido.",
-     "With no idea how she got up there.",
+     "Lá embaixo, em cada porta da vila, uma xícara de *café*.",
+     "Down below, at every door in the village, a cup of *coffee*.",
+     "softly"
+    ],
+    [
+     "dico",
+     "Pode descansar, Dona Benedita. A menina *pagou*.",
+     "You can rest now, Dona Benedita. The girl *paid*.",
+     "calm, almost tender"
+    ],
+    [
+     "narr",
+     "Ninguém tinha avisado a Lúcia sobre o assobio.",
+     "Nobody had warned Lúcia about the whistle.",
+     "softly"
+    ],
+    [
+     "narr",
+     "De *propósito*.",
+     "On *purpose*.",
      "whispers"
     ],
     [
@@ -627,6 +645,12 @@
      "Abriu a boca pra gritar.",
      "She opened her mouth to scream.",
      "whispers"
+    ],
+    [
+     "velha",
+     "Quem quer?... Quem *quer*?",
+     "Who wants it?... Who *wants* it?",
+     "weak, breathy"
     ]
    ],
    "scenes": [
@@ -708,8 +732,7 @@
     {
      "c": "RoofMoon",
      "lines": [
-      5,
-      6
+      5
      ],
      "amb": "night",
      "ev": [],
@@ -718,9 +741,50 @@
      "drone": 0.4
     },
     {
-     "c": "LuciaMouth",
+     "c": "VillageWatching",
+     "lines": [
+      6
+     ],
+     "amb": "night",
+     "ev": [],
+     "min": 0,
+     "props": {},
+     "drone": 0.45
+    },
+    {
+     "c": "DicoDockNight",
      "lines": [
       7
+     ],
+     "amb": "river",
+     "ev": [],
+     "min": 0,
+     "props": {},
+     "drone": 0.35
+    },
+    {
+     "c": "VillageWatching",
+     "lines": [
+      8,
+      9
+     ],
+     "amb": "night",
+     "ev": [
+      [
+       "door",
+       "end"
+      ]
+     ],
+     "min": 0,
+     "props": {
+      "out": true
+     },
+     "drone": 0.5
+    },
+    {
+     "c": "LuciaMouth",
+     "lines": [
+      10
      ],
      "amb": "silence",
      "ev": [
@@ -750,6 +814,22 @@
      "min": 3.4,
      "props": {},
      "drone": 0.7
+    },
+    {
+     "c": "MetaHook",
+     "lines": [
+      11
+     ],
+     "amb": "silence",
+     "ev": [
+      [
+       "whistle_close",
+       0.1
+      ]
+     ],
+     "min": 3.2,
+     "props": {},
+     "drone": 0.6
     }
    ]
   }
