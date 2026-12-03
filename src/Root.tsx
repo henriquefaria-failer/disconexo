@@ -3,7 +3,7 @@ import {Composition} from 'remotion';
 import '@fontsource/oswald/500.css';
 import '@fontsource/oswald/600.css';
 import {Episode1, EP1_FRAMES} from './ep1/Episode';
-import {Avatar, Banner, Cover} from './brand/Brand';
+import {Avatar, Banner, Cover, LongThumb} from './brand/Brand';
 import {AssobioEpisode, episodeFrames} from './assobio/Episode';
 
 export const RemotionRoot: React.FC = () => (
@@ -28,7 +28,15 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="Canal-Banner" component={Banner} durationInFrames={1} fps={30} width={2560} height={1440} />
     <Composition id="Capa-EP1-PT" component={Cover} durationInFrames={1} fps={30} width={1080} height={1920} defaultProps={{title: 'O ASSOBIO', part: 'PARTE 1', hook: 'Se ouvir esse assobio, prometa alguma coisa.'}} />
     <Composition id="Capa-EP1-EN" component={Cover} durationInFrames={1} fps={30} width={1080} height={1920} defaultProps={{title: 'THE WHISTLE', part: 'PART 1', hook: 'If you hear this whistle, promise her something.'}} />
-    <Composition id="Capa-EP2-PT" component={Cover} durationInFrames={1} fps={30} width={1080} height={1920} defaultProps={{title: 'O ASSOBIO', part: 'PARTE 2', hook: 'Ela veio buscar o café.', scene: 'door', at: 60}} />
-    <Composition id="Capa-EP2-EN" component={Cover} durationInFrames={1} fps={30} width={1080} height={1920} defaultProps={{title: 'THE WHISTLE', part: 'PART 2', hook: 'She came for the coffee.', scene: 'door', at: 60}} />
+    <Composition id="Capa-EP2-PT" component={Cover} durationInFrames={1} fps={30} width={1080} height={1920} defaultProps={{title: 'O ASSOBIO', part: 'PARTE 2', hook: 'Ela veio buscar o café.', scene: 'OldWomanDoor', at: 60}} />
+    <Composition id="Capa-EP2-EN" component={Cover} durationInFrames={1} fps={30} width={1080} height={1920} defaultProps={{title: 'THE WHISTLE', part: 'PART 2', hook: 'She came for the coffee.', scene: 'OldWomanDoor', at: 60}} />
+    <Composition id="Capa-EP3-PT" component={Cover} durationInFrames={1} fps={30} width={1080} height={1920} defaultProps={{"title": "O ASSOBIO", "part": "PARTE 3", "hook": "Promessa negada se paga em dobro.", "scene": "DicoDay", "sp": {}, "dur": 90, "at": 60, "lang": "pt"}} />
+    <Composition id="Capa-EP3-EN" component={Cover} durationInFrames={1} fps={30} width={1080} height={1920} defaultProps={{"title": "THE WHISTLE", "part": "PART 3", "hook": "A broken promise is paid twice.", "scene": "DicoDay", "sp": {}, "dur": 90, "at": 60, "lang": "en"}} />
+    <Composition id="Capa-EP4-PT" component={Cover} durationInFrames={1} fps={30} width={1080} height={1920} defaultProps={{"title": "O ASSOBIO", "part": "PARTE 4", "hook": "Tá pago, sim.", "scene": "OldWomanClose", "sp": {"smile": 1, "eyes": true}, "dur": 90, "at": 80, "lang": "pt"}} />
+    <Composition id="Capa-EP4-EN" component={Cover} durationInFrames={1} fps={30} width={1080} height={1920} defaultProps={{"title": "THE WHISTLE", "part": "PART 4", "hook": "It's paid, all right.", "scene": "OldWomanClose", "sp": {"smile": 1, "eyes": true}, "dur": 90, "at": 80, "lang": "en"}} />
+    <Composition id="Capa-EP5-PT" component={Cover} durationInFrames={1} fps={30} width={1080} height={1920} defaultProps={{"title": "O ASSOBIO", "part": "PARTE 5 · FINAL", "hook": "Quem quer?", "scene": "RoofMoon", "sp": {"hook": true}, "dur": 120, "at": 110, "lang": "pt"}} />
+    <Composition id="Capa-EP5-EN" component={Cover} durationInFrames={1} fps={30} width={1080} height={1920} defaultProps={{"title": "THE WHISTLE", "part": "PART 5 · FINALE", "hook": "Who wants it?", "scene": "RoofMoon", "sp": {"hook": true}, "dur": 120, "at": 110, "lang": "en"}} />
+    <Composition id="Miniatura-Serie-PT" component={LongThumb} durationInFrames={1} fps={30} width={1280} height={720} defaultProps={{title: 'O ASSOBIO', sub: 'A SÉRIE COMPLETA', scene: 'OldWomanClose', sp: {smile: 1, eyes: true}, dur: 90, at: 80, scale: 0.62, x: 565, y: -150}} />
+    <Composition id="Miniatura-Serie-EN" component={LongThumb} durationInFrames={1} fps={30} width={1280} height={720} defaultProps={{title: 'THE WHISTLE', sub: 'THE FULL SERIES', scene: 'OldWomanClose', sp: {smile: 1, eyes: true}, dur: 90, at: 80, scale: 0.62, x: 565, y: -150, lang: 'en'}} />
   </>
 );

@@ -3,7 +3,7 @@ import {AbsoluteFill, Freeze, random} from 'remotion';
 import {C} from '../lib/style';
 import {Bird, StiltHouse, Palm, Tree} from '../lib/figures';
 import {S7Shadow} from '../ep1/scenes';
-import {OldWomanDoor} from '../assobio/scenes';
+import {SCENE_MAP} from '../assobio/scenes';
 
 const font = 'Oswald, sans-serif';
 
@@ -93,15 +93,18 @@ export const Banner: React.FC = () => {
 };
 
 /** Capa vertical do episódio (TikTok e prévia), a partir da cena da sombra na janela. */
-const COVER_SCENES: Record<string, React.ReactNode> = {
-  shadow: <S7Shadow />,
-  door: <OldWomanDoor dur={120} lang="pt" p={{}} />,
+/** Cena de fundo da capa: 'shadow' (ep1) ou qualquer cena de SCENE_MAP congelada num quadro. */
+const coverScene = (scene: string, sp: Record<string, any>, dur: number, lang: 'pt' | 'en') => {
+  if (scene === 'shadow') return <S7Shadow />;
+  const Scene = SCENE_MAP[scene];
+  return <Scene dur={dur} lang={lang} p={sp} />;
 };
 
-export const Cover: React.FC<{title: string; part: string; hook: string; scene?: string; at?: number}> = ({title, part, hook, scene = 'shadow', at = 150}) => (
+type CoverProps = {title: string; part: string; hook: string; scene?: string; sp?: Record<string, any>; dur?: number; at?: number; lang?: 'pt' | 'en'};
+export const Cover: React.FC<CoverProps> = ({title, part, hook, scene = 'shadow', sp = {}, dur = 120, at = 150, lang = 'pt'}) => (
   <AbsoluteFill style={{background: '#000'}}>
     <Freeze frame={at}>
-      {COVER_SCENES[scene]}
+      {coverScene(scene, sp, dur, lang)}
     </Freeze>
     <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(0,0,0,0.75) 0%, rgba(0,0,0,0) 35%, rgba(0,0,0,0) 60%, rgba(0,0,0,0.85) 100%)'}} />
     <AbsoluteFill style={{justifyContent: 'flex-start', alignItems: 'center', paddingTop: 230, fontFamily: font, color: C.bone, textAlign: 'center'}}>
@@ -110,6 +113,21 @@ export const Cover: React.FC<{title: string; part: string; hook: string; scene?:
     </AbsoluteFill>
     <AbsoluteFill style={{justifyContent: 'flex-end', alignItems: 'center', paddingBottom: 380, fontFamily: font, color: C.bone, textAlign: 'center'}}>
       <div style={{fontSize: 68, fontWeight: 500, maxWidth: 860, lineHeight: 1.15, textShadow: '0 0 20px #000'}}>{hook}</div>
+    </AbsoluteFill>
+  </AbsoluteFill>
+);
+
+/** Miniatura 16:9 do vídeo longo (série completa): cena congelada à direita, título à esquerda. */
+type LongThumbProps = {title: string; sub: string; scene: string; sp?: Record<string, any>; dur?: number; at?: number; scale: number; x: number; y: number; lang?: 'pt' | 'en'};
+export const LongThumb: React.FC<LongThumbProps> = ({title, sub, scene, sp = {}, dur = 90, at = 80, scale, x, y, lang = 'pt'}) => (
+  <AbsoluteFill style={{background: '#000', overflow: 'hidden'}}>
+    <div style={{position: 'absolute', left: 0, top: 0, width: 1080, height: 1920, transformOrigin: '0 0', transform: `translate(${x}px, ${y}px) scale(${scale})`}}>
+      <Freeze frame={at}>{coverScene(scene, sp, dur, lang)}</Freeze>
+    </div>
+    <AbsoluteFill style={{background: 'linear-gradient(90deg, rgba(0,0,0,1) 0%, rgba(0,0,0,1) 44%, rgba(0,0,0,0) 66%)'}} />
+    <AbsoluteFill style={{justifyContent: 'center', paddingLeft: 70, fontFamily: font, color: C.bone}}>
+      <div style={{fontSize: 118, fontWeight: 600, letterSpacing: 10, lineHeight: 1, textShadow: '0 0 30px #000'}}>{title}</div>
+      <div style={{fontSize: 40, letterSpacing: 10, color: C.amber, marginTop: 22, textShadow: '0 0 18px #000'}}>{sub}</div>
     </AbsoluteFill>
   </AbsoluteFill>
 );
