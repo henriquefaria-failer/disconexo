@@ -117,3 +117,56 @@ export const CafeBanner: React.FC = () => {
     </AbsoluteFill>
   );
 };
+
+/** Opção B: noir tipográfico, anel de café e uma gota vermelha. */
+export const CafeAvatarB: React.FC = () => (
+  <AbsoluteFill style={{background: '#111'}}>
+    <svg viewBox="0 0 800 800" width={800} height={800}>
+      <rect width={800} height={800} fill="#121010" />
+      {/* anel de café manchado */}
+      <circle cx={400} cy={400} r={270} fill="none" stroke="#6b3f26" strokeWidth={34} opacity={0.85} />
+      <circle cx={400} cy={400} r={250} fill="none" stroke="#8a5434" strokeWidth={8} opacity={0.6} />
+      <path d="M640,300 a30,30 0 1,1 -2,0" fill="#6b3f26" opacity={0.7} />
+      <circle cx={170} cy={560} r={12} fill="#6b3f26" opacity={0.7} />
+      <text x={400} y={355} textAnchor="middle" fontFamily={sans} fontWeight={600} fontSize={150} letterSpacing={6} fill={K.milk}>CAFÉ</text>
+      <text x={400} y={420} textAnchor="middle" fontFamily={sans} fontWeight={500} fontSize={52} letterSpacing={22} fill="#d6332f">DA</text>
+      <text x={400} y={560} textAnchor="middle" fontFamily={sans} fontWeight={600} fontSize={150} letterSpacing={6} fill={K.milk}>FIRMA</text>
+    </svg>
+  </AbsoluteFill>
+);
+
+/** Opção C: crachá com marca de batom. */
+export const CafeAvatarC: React.FC = () => (
+  <AbsoluteFill style={{background: '#d6332f'}}>
+    <svg viewBox="0 0 800 800" width={800} height={800}>
+      <defs>
+        <linearGradient id="cbg" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#e2463c" />
+          <stop offset="1" stopColor="#8e1d22" />
+        </linearGradient>
+      </defs>
+      <rect width={800} height={800} fill="url(#cbg)" />
+      {/* cordão */}
+      <path d="M300,0 L370,150 M500,0 L430,150" stroke="#1a1a1a" strokeWidth={26} />
+      <rect x={370} y={140} width={60} height={50} rx={8} fill="#c9c9c9" />
+      <g transform="rotate(-6 400 450)">
+        <rect x={235} y={180} width={330} height={460} rx={26} fill="#fbf6ee" />
+        <rect x={360} y={200} width={80} height={16} rx={8} fill="#d8cfc2" />
+        <rect x={235} y={235} width={330} height={70} fill="#1a1a1a" />
+        <text x={400} y={284} textAnchor="middle" fontFamily={sans} fontWeight={600} fontSize={40} letterSpacing={6} fill={K.milk}>CAFÉ DA FIRMA</text>
+        {/* foto: silhueta com interrogação */}
+        <rect x={315} y={330} width={170} height={190} rx={10} fill="#2a2a2a" />
+        <circle cx={400} cy={400} r={42} fill="#4a4a4a" />
+        <path d="M335,520 C 340,460 460,460 465,520 Z" fill="#4a4a4a" />
+        <text x={400} y={420} textAnchor="middle" fontFamily={sans} fontWeight={600} fontSize={70} fill="#d6332f">?</text>
+        <rect x={290} y={550} width={220} height={16} rx={8} fill="#1a1a1a" />
+        <rect x={320} y={580} width={160} height={12} rx={6} fill="#bdb3a5" />
+        {/* beijo de batom */}
+        <g transform="translate(500,560) rotate(18) scale(1.1)" fill="#c8102e" opacity={0.9}>
+          <path d="M-60,0 C -45,-30 -15,-34 0,-18 C 15,-34 45,-30 60,0 C 35,-6 15,-4 0,0 C -15,-4 -35,-6 -60,0 Z" />
+          <path d="M-60,6 C -35,4 -15,6 0,8 C 15,6 35,4 60,6 C 40,38 -40,38 -60,6 Z" />
+        </g>
+      </g>
+    </svg>
+  </AbsoluteFill>
+);
