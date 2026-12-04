@@ -4,6 +4,7 @@ import '@fontsource/oswald/500.css';
 import '@fontsource/oswald/600.css';
 import {Episode1, EP1_FRAMES} from './ep1/Episode';
 import {Avatar, Banner, Cover, LongThumb} from './brand/Brand';
+import {CafeAvatar, CafeBanner} from './cafe/Brand';
 import {ScenePreview} from './assobio/ScenePreview';
 import {AssobioEpisode, episodeFrames} from './assobio/Episode';
 
@@ -25,6 +26,8 @@ export const RemotionRoot: React.FC = () => (
         />
       )),
     )}
+    <Composition id="Cafe-Avatar" component={CafeAvatar} durationInFrames={1} fps={30} width={800} height={800} />
+    <Composition id="Cafe-Banner" component={CafeBanner} durationInFrames={1} fps={30} width={2560} height={1440} />
     <Composition id="Canal-Avatar" component={Avatar} durationInFrames={1} fps={30} width={800} height={800} />
     <Composition id="Canal-Banner" component={Banner} durationInFrames={1} fps={30} width={2560} height={1440} />
     <Composition id="Capa-EP1-PT" component={Cover} durationInFrames={1} fps={30} width={1080} height={1920} defaultProps={{title: 'O ASSOBIO', part: 'PARTE 1', hook: 'Se ouvir esse assobio, prometa alguma coisa.'}} />
