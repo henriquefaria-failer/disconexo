@@ -170,3 +170,77 @@ export const CafeAvatarC: React.FC = () => (
     </svg>
   </AbsoluteFill>
 );
+
+const Kiss: React.FC<{fill?: string}> = ({fill = '#c8102e'}) => (
+  <g fill={fill}>
+    <path d="M-60,0 C -45,-30 -15,-34 0,-18 C 15,-34 45,-30 60,0 C 35,-6 15,-4 0,0 C -15,-4 -35,-6 -60,0 Z" />
+    <path d="M-60,6 C -35,4 -15,6 0,8 C 15,6 35,4 60,6 C 40,38 -40,38 -60,6 Z" />
+  </g>
+);
+
+/** Caneca simples com marca de batom na borda. */
+const MugB: React.FC<{color: string; kiss?: boolean}> = ({color, kiss}) => (
+  <g>
+    <g fill="none" stroke="#fbf6ee" strokeWidth={10} strokeLinecap="round" opacity={0.55}>
+      <path d="M-20,-50 C -45,-100 10,-120 -15,-180 M25,-50 C 0,-100 55,-120 30,-180" />
+    </g>
+    <path d="M110,0 C 190,0 190,130 105,130" fill="none" stroke={color} strokeWidth={30} />
+    <path d="M-120,-30 L120,-30 L108,190 C 104,225 80,240 50,240 L-50,240 C -80,240 -104,225 -108,190 Z" fill={color} />
+    <ellipse cx={0} cy={-30} rx={120} ry={22} fill="#2a1913" />
+    <rect x={-114} y={40} width={226} height={44} fill="#1a1a1a" />
+    {kiss ? <g transform="translate(-70,-10) rotate(-12) scale(0.55)"><Kiss /></g> : null}
+  </g>
+);
+
+/** Banner v2: mesma janela ao entardecer, na paleta do crachá (vermelho, preto, creme). */
+export const CafeBannerB: React.FC = () => {
+  const W = 2560;
+  const H = 1440;
+  return (
+    <AbsoluteFill style={{background: '#111'}}>
+      <svg viewBox={`0 0 ${W} ${H}`} width={W} height={H}>
+        <defs>
+          <linearGradient id="cfsky2" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stopColor="#140d0e" />
+            <stop offset="0.35" stopColor="#5a1418" />
+            <stop offset="0.62" stopColor="#b8262a" />
+            <stop offset="0.8" stopColor="#e2463c" />
+          </linearGradient>
+        </defs>
+        <rect width={W} height={H} fill="url(#cfsky2)" />
+        <circle cx={1280} cy={1080} r={300} fill="#ff8a5c" opacity={0.35} />
+        {Array.from({length: 34}).map((_, i) => {
+          const bw = 70 + random(`bw${i}`) * 90;
+          const bh = 220 + random(`bh${i}`) * 420;
+          const x = i * 78 - 30;
+          return (
+            <g key={i}>
+              <rect x={x} y={1130 - bh} width={bw} height={bh + 20} fill="#151012" opacity={0.92} />
+              {Array.from({length: Math.floor(bh / 60)}).map((__, j) =>
+                random(`w${i}-${j}`) > 0.55 ? (
+                  <rect key={j} x={x + 14 + (j % 2) * (bw / 2 - 8)} y={1130 - bh + 24 + j * 52} width={14} height={22} fill="#f5e7cf" opacity={0.7} />
+                ) : null,
+              )}
+            </g>
+          );
+        })}
+        {[0, 1, 2, 3, 4, 5].map((i) => (
+          <rect key={i} x={i * (W / 5) - 12} y={0} width={24} height={H} fill="#0d0d0d" />
+        ))}
+        <rect x={0} y={360} width={W} height={18} fill="#0d0d0d" />
+        <rect x={0} y={1130} width={W} height={H - 1130} fill="#1a1a1a" />
+        <rect x={0} y={1120} width={W} height={26} fill="#0d0d0d" />
+        <g transform="translate(560,1000) scale(0.62)"><MugB color="#fbf6ee" kiss /></g>
+        <g transform="translate(2000,1000) scale(0.62) scale(-1,1)"><MugB color="#d6332f" /></g>
+        {/* título no estilo do crachá */}
+        <g transform="rotate(-2 1280 720)">
+          <rect x={640} y={560} width={1280} height={300} rx={22} fill="#fbf6ee" />
+          <rect x={640} y={590} width={1280} height={170} fill="#1a1a1a" />
+          <text x={1280} y={725} textAnchor="middle" fontFamily={sans} fontWeight={600} fontSize={150} letterSpacing={14} fill="#fbf6ee">CAFÉ DA FIRMA</text>
+          <text x={1280} y={823} textAnchor="middle" fontFamily={sans} fontWeight={500} fontSize={50} letterSpacing={12} fill="#c8102e">ROMANCE · INTRIGA · HORA EXTRA</text>
+          <g transform="translate(1850,800) rotate(20) scale(0.9)" opacity={0.92}><Kiss /></g>
+        </g>
+      </svg>
+    </AbsoluteFill>
+  );
+};
