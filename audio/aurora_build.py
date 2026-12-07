@@ -24,8 +24,11 @@ def decode(path):
     return np.frombuffer(raw, dtype=np.float32).copy()
 
 
-def split(x, n):
-    """Corta x em n trechos nas n-1 maiores pausas."""
+def split(x, texts):
+    """Corta x em len(texts) trechos. Candidatos = pausas >= 0.25 s; escolhe, por programação dinâmica,
+    as pausas cujas posições ficam mais perto das fronteiras esperadas (proporcionais ao nº de palavras),
+    preferindo pausas mais longas."""
+    n = len(texts)
     hop = int(SR * 0.02)
     rms = np.sqrt(np.convolve(x ** 2, np.ones(hop) / hop, mode='same'))[::hop]
     thr = max(rms.max() * 10 ** (-38 / 20), 1e-4)
@@ -38,15 +41,37 @@ def split(x, n):
             runs.append((start, i)); start = None
     voiced = np.where(~quiet)[0]
     first, last = voiced[0], voiced[-1]
-    runs = [r for r in runs if r[0] > first and r[1] < last]
-    runs = sorted(sorted(runs, key=lambda r: r[1] - r[0], reverse=True)[: n - 1])
-    if len(runs) != n - 1:
-        raise SystemExit(f'esperava {n-1} pausas, achei {len(runs)}')
+    cands = [r for r in runs if r[0] > first and r[1] < last and (r[1] - r[0]) * 0.02 >= 0.25]
+    words = np.array([len(t.split()) + 1.5 for t in texts], dtype=float)
+    span = (last - first) * 0.02
+    exp_b = first * 0.02 + span * np.cumsum(words)[:-1] / words.sum()
+    M = len(cands)
+    if M < n - 1:
+        raise SystemExit(f'poucas pausas: {M} para {n-1} cortes')
+    mid = np.array([(a + b) / 2 * 0.02 for a, b in cands])
+    ln = np.array([(b - a) * 0.02 for a, b in cands])
+    INF = 1e18
+    cost = np.full((n - 1, M), INF); back = np.zeros((n - 1, M), dtype=int)
+    def c(k, j):
+        return (mid[j] - exp_b[k]) ** 2 / 30.0 - 12.0 * min(ln[j], 1.2)
+    for j in range(M):
+        cost[0, j] = c(0, j)
+    for k in range(1, n - 1):
+        best, bi = INF, -1
+        for j in range(M):
+            if j > 0 and cost[k - 1, j - 1] < best:
+                best, bi = cost[k - 1, j - 1], j - 1
+            if bi >= 0:
+                cost[k, j] = best + c(k, j); back[k, j] = bi
+    j = int(np.argmin(cost[n - 2])); sel = [j]
+    for k in range(n - 2, 0, -1):
+        j = back[k, j]; sel.append(j)
+    runs = [cands[j] for j in reversed(sel)]
     cuts = [first] + [v for r in runs for v in r] + [last + 1]
     segs = []
     for a, b in zip(cuts[0::2], cuts[1::2]):
-        s, e = max(0, a * hop - int(0.04 * SR)), min(len(x), b * hop + int(0.08 * SR))
-        seg = x[s:e].copy()
+        s0, e0 = max(0, a * hop - int(0.04 * SR)), min(len(x), b * hop + int(0.08 * SR))
+        seg = x[s0:e0].copy()
         f = int(0.01 * SR)
         seg[:f] *= np.linspace(0, 1, f); seg[-f:] *= np.linspace(1, 0, f)
         segs.append(seg)
@@ -74,14 +99,15 @@ def pad_bed(n, seed=0):
 
 
 def build(estimate=False):
-    counts = {}
+    counts, texts = {}, {}
     for p in DATA['parts'].values():
         for l in p['lines']:
             counts[l[0]] = counts.get(l[0], 0) + 1
+            texts.setdefault(l[0], []).append(l[1])
     segs = {}
     if not estimate:
         for who, n in counts.items():
-            segs[who] = split(decode(IN / f'{who}.mp3'), n)
+            segs[who] = split(decode(IN / f'{who}.mp3'), texts[who])
             print(who, n, 'trechos', [round(len(s) / SR, 1) for s in segs[who]])
     used = {k: 0 for k in counts}
     OUT_T.mkdir(parents=True, exist_ok=True); OUT_A.mkdir(parents=True, exist_ok=True)
