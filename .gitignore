@@ -7,3 +7,5 @@ voz/
 *.mp3
 .env*
 __pycache__/
+public/aurora/
+audio/aurora_in/

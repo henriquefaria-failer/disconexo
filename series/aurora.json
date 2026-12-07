@@ -1,0 +1,1126 @@
+{
+ "speakers": {
+  "caio": "Caio",
+  "marina": "Marina",
+  "vera": "Vera",
+  "lu": "Lu"
+ },
+ "parts": {
+  "1": {
+   "title": "A sala de vidro",
+   "next": "PARTE 2 AMANHÃ, 12H",
+   "lines": [
+    [
+     "caio",
+     "Meu primeiro dia na Aurora Tech. Crachá novo, terno emprestado... e uma missão que ninguém ali podia saber.",
+     {
+      "set": "OpenSpace",
+      "setProps": {},
+      "people": [
+       {
+        "who": "caio",
+        "x": 540,
+        "y": 1500,
+        "s": 1.25,
+        "flip": false,
+        "e": "smirk",
+        "talk": false,
+        "arm": "down",
+        "look": -0.5
+       }
+      ],
+      "zoom": [
+       1.15,
+       1.0
+      ]
+     }
+    ],
+    [
+     "caio",
+     "Me colocaram para dividir a liderança do maior projeto da empresa. Com ela.",
+     {
+      "set": "OpenSpace",
+      "setProps": {},
+      "people": [
+       {
+        "x": 300,
+        "y": 1380,
+        "s": 1.05,
+        "flip": false,
+        "talk": false,
+        "arm": "down",
+        "look": 1,
+        "who": "caio",
+        "e": "neutral"
+       },
+       {
+        "x": 790,
+        "y": 1400,
+        "s": 1.0,
+        "flip": true,
+        "talk": false,
+        "arm": "cross",
+        "look": 1,
+        "who": "marina",
+        "e": "cold"
+       }
+      ],
+      "zoom": [
+       1.0,
+       1.05
+      ]
+     }
+    ],
+    [
+     "marina",
+     "Você deve ser o reforço que eu não pedi.",
+     {
+      "set": "OpenSpace",
+      "setProps": {},
+      "people": [
+       {
+        "who": "marina",
+        "x": 540,
+        "y": 1500,
+        "s": 1.25,
+        "flip": true,
+        "e": "cold",
+        "talk": true,
+        "arm": "cross",
+        "look": 1
+       }
+      ],
+      "zoom": [
+       1.0,
+       1.08
+      ]
+     }
+    ],
+    [
+     "caio",
+     "Marina. Seis anos de casa, equipe fiel, e o Projeto Aurora era praticamente filho dela.",
+     {
+      "set": "GlassRoom",
+      "setProps": {},
+      "people": [
+       {
+        "who": "marina",
+        "x": 540,
+        "y": 1560,
+        "s": 1.1,
+        "flip": false,
+        "e": "neutral",
+        "talk": false,
+        "arm": "paper",
+        "look": 0
+       }
+      ],
+      "zoom": [
+       1.0,
+       1.12
+      ]
+     }
+    ],
+    [
+     "caio",
+     "Na primeira reunião, eu discordei dela três vezes. Na terceira, a sala inteira ficou em silêncio.",
+     {
+      "set": "GlassRoom",
+      "setProps": {
+       "crowd": true
+      },
+      "people": [
+       {
+        "x": 300,
+        "y": 1380,
+        "s": 1.05,
+        "flip": false,
+        "talk": false,
+        "arm": "down",
+        "look": 1,
+        "who": "caio",
+        "e": "smirk"
+       },
+       {
+        "x": 790,
+        "y": 1400,
+        "s": 1.0,
+        "flip": true,
+        "talk": false,
+        "arm": "down",
+        "look": 1,
+        "who": "marina",
+        "e": "angry"
+       }
+      ],
+      "zoom": [
+       1.0,
+       1.05
+      ]
+     }
+    ],
+    [
+     "marina",
+     "Se você veio aqui para mudar tudo, começa entendendo o que funciona.",
+     {
+      "set": "GlassRoom",
+      "setProps": {},
+      "people": [
+       {
+        "who": "marina",
+        "x": 540,
+        "y": 1500,
+        "s": 1.25,
+        "flip": true,
+        "e": "angry",
+        "talk": true,
+        "arm": "down",
+        "look": 1
+       }
+      ],
+      "zoom": [
+       1.05,
+       1.2
+      ]
+     }
+    ],
+    [
+     "caio",
+     "Ela saiu batendo a porta de vidro. E eu fiquei olhando... mais tempo do que deveria.",
+     {
+      "set": "OpenSpace",
+      "setProps": {},
+      "people": [
+       {
+        "who": "caio",
+        "x": 540,
+        "y": 1500,
+        "s": 1.25,
+        "flip": false,
+        "e": "sad",
+        "talk": false,
+        "arm": "down",
+        "look": 1
+       }
+      ],
+      "zoom": [
+       1.0,
+       1.15
+      ]
+     }
+    ],
+    [
+     "lu",
+     "Cuidado, novato. Quem briga com a Marina não dura um mês.",
+     {
+      "set": "Copa",
+      "setProps": {},
+      "people": [
+       {
+        "who": "lu",
+        "x": 540,
+        "y": 1500,
+        "s": 1.25,
+        "flip": false,
+        "e": "smirk",
+        "talk": true,
+        "arm": "cup",
+        "look": 0
+       }
+      ],
+      "zoom": [
+       1.0,
+       1.08
+      ]
+     }
+    ],
+    [
+     "caio",
+     "Ela não fazia ideia. Quem não ia durar um mês... era a equipe da Marina.",
+     {
+      "set": "Copa",
+      "setProps": {},
+      "people": [
+       {
+        "who": "caio",
+        "x": 540,
+        "y": 1500,
+        "s": 1.25,
+        "flip": false,
+        "e": "cold",
+        "talk": false,
+        "arm": "cup",
+        "look": 0
+       }
+      ],
+      "zoom": [
+       1.0,
+       1.25
+      ]
+     }
+    ]
+   ]
+  },
+  "2": {
+   "title": "Hora extra",
+   "next": "PARTE 3 AMANHÃ, 12H",
+   "lines": [
+    [
+     "caio",
+     "Duas semanas de guerra. Ela vetava minhas ideias, eu vetava as dela. A diretoria adorava.",
+     {
+      "set": "GlassRoom",
+      "setProps": {},
+      "people": [
+       {
+        "x": 300,
+        "y": 1380,
+        "s": 1.05,
+        "flip": false,
+        "talk": false,
+        "arm": "down",
+        "look": 1,
+        "who": "caio",
+        "e": "angry"
+       },
+       {
+        "x": 790,
+        "y": 1400,
+        "s": 1.0,
+        "flip": true,
+        "talk": false,
+        "arm": "cross",
+        "look": 1,
+        "who": "marina",
+        "e": "angry"
+       }
+      ],
+      "zoom": [
+       1.0,
+       1.05
+      ]
+     }
+    ],
+    [
+     "caio",
+     "Até a noite da entrega. O sistema caiu às onze. No andar, só sobramos nós dois.",
+     {
+      "set": "OpenSpace",
+      "setProps": {
+       "night": true
+      },
+      "people": [
+       {
+        "x": 300,
+        "y": 1380,
+        "s": 1.05,
+        "flip": false,
+        "talk": false,
+        "arm": "down",
+        "look": 1,
+        "who": "caio",
+        "e": "shock"
+       },
+       {
+        "x": 790,
+        "y": 1400,
+        "s": 1.0,
+        "flip": true,
+        "talk": false,
+        "arm": "down",
+        "look": 1,
+        "who": "marina",
+        "e": "shock"
+       }
+      ],
+      "zoom": [
+       1.0,
+       1.05
+      ]
+     }
+    ],
+    [
+     "marina",
+     "Se der errado, a culpa é sua.",
+     {
+      "set": "OpenSpace",
+      "setProps": {
+       "night": true
+      },
+      "people": [
+       {
+        "who": "marina",
+        "x": 540,
+        "y": 1500,
+        "s": 1.25,
+        "flip": true,
+        "e": "smirk",
+        "talk": true,
+        "arm": "down",
+        "look": 1
+       }
+      ],
+      "zoom": [
+       1.0,
+       1.08
+      ]
+     }
+    ],
+    [
+     "caio",
+     "E se der certo, o mérito é meu.",
+     {
+      "set": "OpenSpace",
+      "setProps": {
+       "night": true
+      },
+      "people": [
+       {
+        "who": "caio",
+        "x": 540,
+        "y": 1500,
+        "s": 1.25,
+        "flip": false,
+        "e": "smirk",
+        "talk": true,
+        "arm": "down",
+        "look": 1
+       }
+      ],
+      "zoom": [
+       1.0,
+       1.08
+      ]
+     }
+    ],
+    [
+     "caio",
+     "Às três da manhã, deu certo. Ela riu. Foi a primeira vez que eu vi a Marina rir.",
+     {
+      "set": "OpenSpace",
+      "setProps": {
+       "night": true
+      },
+      "people": [
+       {
+        "who": "marina",
+        "x": 540,
+        "y": 1500,
+        "s": 1.25,
+        "flip": true,
+        "e": "smile",
+        "talk": false,
+        "arm": "down",
+        "look": 0
+       }
+      ],
+      "zoom": [
+       1.0,
+       1.2
+      ]
+     }
+    ],
+    [
+     "caio",
+     "Dividimos o último café da máquina. Copo de plástico. Ela encostou a cabeça no meu ombro.",
+     {
+      "set": "Copa",
+      "setProps": {
+       "night": true
+      },
+      "people": [
+       {
+        "x": 420,
+        "y": 1380,
+        "s": 1.05,
+        "flip": false,
+        "talk": false,
+        "arm": "cup",
+        "look": 1,
+        "who": "caio",
+        "e": "smile"
+       },
+       {
+        "x": 680,
+        "y": 1400,
+        "s": 1.0,
+        "flip": true,
+        "talk": false,
+        "arm": "cup",
+        "look": 1,
+        "who": "marina",
+        "e": "smile",
+        "tilt": -12
+       }
+      ],
+      "zoom": [
+       1.0,
+       1.05
+      ]
+     }
+    ],
+    [
+     "marina",
+     "Você não é tão insuportável assim.",
+     {
+      "set": "Copa",
+      "setProps": {
+       "night": true
+      },
+      "people": [
+       {
+        "who": "marina",
+        "x": 540,
+        "y": 1500,
+        "s": 1.25,
+        "flip": true,
+        "e": "smile",
+        "talk": true,
+        "arm": "cup",
+        "look": 0
+       }
+      ],
+      "zoom": [
+       1.1,
+       1.25
+      ]
+     }
+    ],
+    [
+     "caio",
+     "Foi aí que meu celular vibrou. Mensagem da Vera, a diretora: Relatório de cortes. Sexta-feira. Nomes da equipe Aurora.",
+     {
+      "set": "Phone",
+      "setProps": {
+       "from": "VERA (DIRETORA)",
+       "lines": [
+        "Relatório de cortes.",
+        "Sexta-feira.",
+        "Nomes da equipe Aurora."
+       ]
+      },
+      "people": [],
+      "zoom": [
+       1.0,
+       1.04
+      ]
+     }
+    ]
+   ]
+  },
+  "3": {
+   "title": "O que eu não contei",
+   "next": "PARTE 4 AMANHÃ, 12H",
+   "lines": [
+    [
+     "caio",
+     "Preciso confessar uma coisa para vocês. Eu não vim da concorrente por acaso.",
+     {
+      "set": "OpenSpace",
+      "setProps": {
+       "night": true
+      },
+      "people": [
+       {
+        "who": "caio",
+        "x": 540,
+        "y": 1500,
+        "s": 1.25,
+        "flip": false,
+        "e": "cold",
+        "talk": false,
+        "arm": "down",
+        "look": 0
+       }
+      ],
+      "zoom": [
+       1.0,
+       1.3
+      ]
+     }
+    ],
+    [
+     "caio",
+     "A Vera me contratou para uma coisa só: avaliar o Projeto Aurora por dentro... e encerrar. Com a equipe junto.",
+     {
+      "set": "GlassRoom",
+      "setProps": {
+       "blinds": 1
+      },
+      "people": [
+       {
+        "x": 300,
+        "y": 1380,
+        "s": 1.05,
+        "flip": false,
+        "talk": false,
+        "arm": "down",
+        "look": 1,
+        "who": "caio",
+        "e": "neutral"
+       },
+       {
+        "x": 790,
+        "y": 1400,
+        "s": 1.0,
+        "flip": true,
+        "talk": false,
+        "arm": "cross",
+        "look": 1,
+        "who": "vera",
+        "e": "cold"
+       }
+      ],
+      "zoom": [
+       1.0,
+       1.05
+      ]
+     }
+    ],
+    [
+     "vera",
+     "Ninguém pode saber até sexta. Principalmente a Marina.",
+     {
+      "set": "GlassRoom",
+      "setProps": {
+       "blinds": 1
+      },
+      "people": [
+       {
+        "who": "vera",
+        "x": 540,
+        "y": 1500,
+        "s": 1.25,
+        "flip": true,
+        "e": "cold",
+        "talk": true,
+        "arm": "cross",
+        "look": 0
+       }
+      ],
+      "zoom": [
+       1.05,
+       1.2
+      ]
+     }
+    ],
+    [
+     "caio",
+     "E eu fiz o trabalho. Planilha, custos, nomes. Doze pessoas.",
+     {
+      "set": "GlassRoom",
+      "setProps": {
+       "screen": "cuts"
+      },
+      "people": [],
+      "zoom": [
+       1.0,
+       1.25
+      ]
+     }
+    ],
+    [
+     "caio",
+     "Só que agora tinha um nome que eu não conseguia digitar.",
+     {
+      "set": "OpenSpace",
+      "setProps": {
+       "night": true
+      },
+      "people": [
+       {
+        "who": "caio",
+        "x": 540,
+        "y": 1500,
+        "s": 1.25,
+        "flip": false,
+        "e": "sad",
+        "talk": false,
+        "arm": "down",
+        "look": 0
+       }
+      ],
+      "zoom": [
+       1.0,
+       1.15
+      ]
+     }
+    ],
+    [
+     "lu",
+     "Vi vocês dois saindo juntos ontem, hein?",
+     {
+      "set": "Copa",
+      "setProps": {},
+      "people": [
+       {
+        "who": "lu",
+        "x": 540,
+        "y": 1500,
+        "s": 1.25,
+        "flip": false,
+        "e": "smile",
+        "talk": true,
+        "arm": "cup",
+        "look": 0
+       }
+      ],
+      "zoom": [
+       1.0,
+       1.08
+      ]
+     }
+    ],
+    [
+     "caio",
+     "Naquela tarde, a Marina me chamou na sala de vidro. Fechou a persiana.",
+     {
+      "set": "GlassRoom",
+      "setProps": {
+       "blinds": 1
+      },
+      "people": [
+       {
+        "x": 300,
+        "y": 1380,
+        "s": 1.05,
+        "flip": false,
+        "talk": false,
+        "arm": "down",
+        "look": 1,
+        "who": "caio",
+        "e": "shock"
+       },
+       {
+        "x": 790,
+        "y": 1400,
+        "s": 1.0,
+        "flip": true,
+        "talk": false,
+        "arm": "paper",
+        "look": 1,
+        "who": "marina",
+        "e": "cold"
+       }
+      ],
+      "zoom": [
+       1.0,
+       1.05
+      ]
+     }
+    ],
+    [
+     "marina",
+     "Achei isso na impressora. Tem o meu nome. E tem a sua assinatura.",
+     {
+      "set": "GlassRoom",
+      "setProps": {
+       "blinds": 1
+      },
+      "people": [
+       {
+        "who": "marina",
+        "x": 540,
+        "y": 1500,
+        "s": 1.25,
+        "flip": true,
+        "e": "cold",
+        "talk": true,
+        "arm": "paper",
+        "look": 0
+       }
+      ],
+      "zoom": [
+       1.1,
+       1.3
+      ]
+     }
+    ]
+   ]
+  },
+  "4": {
+   "title": "Traidor",
+   "next": "FINAL AMANHÃ, 12H",
+   "lines": [
+    [
+     "marina",
+     "Seis anos. Eu confiei em você em duas semanas, e você estava contando quantos de nós iam sair.",
+     {
+      "set": "GlassRoom",
+      "setProps": {
+       "blinds": 1
+      },
+      "people": [
+       {
+        "who": "marina",
+        "x": 540,
+        "y": 1500,
+        "s": 1.25,
+        "flip": true,
+        "e": "cry",
+        "talk": true,
+        "arm": "down",
+        "look": 0
+       }
+      ],
+      "zoom": [
+       1.1,
+       1.3
+      ]
+     }
+    ],
+    [
+     "caio",
+     "Eu tentei explicar. Ela não deixou.",
+     {
+      "set": "GlassRoom",
+      "setProps": {
+       "blinds": 1
+      },
+      "people": [
+       {
+        "who": "caio",
+        "x": 540,
+        "y": 1500,
+        "s": 1.25,
+        "flip": false,
+        "e": "sad",
+        "talk": false,
+        "arm": "down",
+        "look": 1
+       }
+      ],
+      "zoom": [
+       1.0,
+       1.08
+      ]
+     }
+    ],
+    [
+     "caio",
+     "Em uma hora, o andar inteiro sabia. Na copa, ninguém mais sentava perto de mim.",
+     {
+      "set": "Copa",
+      "setProps": {},
+      "people": [
+       {
+        "who": "caio",
+        "x": 760,
+        "y": 1500,
+        "s": 1.0,
+        "flip": false,
+        "e": "sad",
+        "talk": false,
+        "arm": "cup",
+        "look": 0
+       }
+      ],
+      "zoom": [
+       1.0,
+       1.08
+      ]
+     }
+    ],
+    [
+     "lu",
+     "Parabéns, novato. Você conseguiu o que ninguém conseguiu: fazer a Marina chorar.",
+     {
+      "set": "Copa",
+      "setProps": {},
+      "people": [
+       {
+        "who": "lu",
+        "x": 540,
+        "y": 1500,
+        "s": 1.25,
+        "flip": false,
+        "e": "angry",
+        "talk": true,
+        "arm": "cross",
+        "look": 0
+       }
+      ],
+      "zoom": [
+       1.0,
+       1.08
+      ]
+     }
+    ],
+    [
+     "caio",
+     "À noite, abri o relatório de novo. E vi uma coisa que eu tinha ignorado.",
+     {
+      "set": "OpenSpace",
+      "setProps": {
+       "night": true
+      },
+      "people": [
+       {
+        "who": "caio",
+        "x": 540,
+        "y": 1500,
+        "s": 1.25,
+        "flip": false,
+        "e": "neutral",
+        "talk": false,
+        "arm": "down",
+        "look": 0
+       }
+      ],
+      "zoom": [
+       1.0,
+       1.25
+      ]
+     }
+    ],
+    [
+     "caio",
+     "O Projeto Aurora não dava prejuízo. Dava lucro. Os números tinham sido maquiados... pela própria Vera.",
+     {
+      "set": "GlassRoom",
+      "setProps": {
+       "screen": "real"
+      },
+      "people": [],
+      "zoom": [
+       1.0,
+       1.3
+      ]
+     }
+    ],
+    [
+     "caio",
+     "A apresentação final era sexta, às nove. Eu tinha uma escolha. E nenhuma terminava bem para mim.",
+     {
+      "set": "OpenSpace",
+      "setProps": {
+       "night": true
+      },
+      "people": [
+       {
+        "who": "caio",
+        "x": 540,
+        "y": 1500,
+        "s": 1.25,
+        "flip": false,
+        "e": "cold",
+        "talk": false,
+        "arm": "down",
+        "look": 0
+       }
+      ],
+      "zoom": [
+       1.1,
+       1.4
+      ]
+     }
+    ]
+   ]
+  },
+  "5": {
+   "title": "Sexta, nove horas",
+   "next": "FIM",
+   "lines": [
+    [
+     "caio",
+     "Sala de reunião cheia. Diretoria, equipe, e a Marina na ponta da mesa, sem olhar para mim.",
+     {
+      "set": "GlassRoom",
+      "setProps": {
+       "crowd": true
+      },
+      "people": [
+       {
+        "who": "marina",
+        "x": 540,
+        "y": 1560,
+        "s": 0.95,
+        "flip": true,
+        "e": "sad",
+        "talk": false,
+        "arm": "down",
+        "look": 0
+       }
+      ],
+      "zoom": [
+       1.0,
+       1.1
+      ]
+     }
+    ],
+    [
+     "vera",
+     "Caio, pode apresentar o relatório.",
+     {
+      "set": "GlassRoom",
+      "setProps": {
+       "crowd": true
+      },
+      "people": [
+       {
+        "who": "vera",
+        "x": 540,
+        "y": 1560,
+        "s": 0.95,
+        "flip": false,
+        "e": "smirk",
+        "talk": true,
+        "arm": "down",
+        "look": 0
+       }
+      ],
+      "zoom": [
+       1.0,
+       1.08
+      ]
+     }
+    ],
+    [
+     "caio",
+     "Liguei o projetor. Mas não era o relatório de cortes.",
+     {
+      "set": "GlassRoom",
+      "setProps": {
+       "screen": "off",
+       "crowd": true
+      },
+      "people": [],
+      "zoom": [
+       1.0,
+       1.1
+      ]
+     }
+    ],
+    [
+     "caio",
+     "Eram os números reais. Os originais. E, do lado, os que a Vera tinha alterado.",
+     {
+      "set": "GlassRoom",
+      "setProps": {
+       "screen": "real",
+       "crowd": true
+      },
+      "people": [],
+      "zoom": [
+       1.0,
+       1.25
+      ]
+     }
+    ],
+    [
+     "vera",
+     "Isso é um absurdo. Desliga isso agora.",
+     {
+      "set": "GlassRoom",
+      "setProps": {
+       "screen": "real",
+       "crowd": true
+      },
+      "people": [
+       {
+        "who": "vera",
+        "x": 540,
+        "y": 1500,
+        "s": 1.25,
+        "flip": false,
+        "e": "angry",
+        "talk": true,
+        "arm": "down",
+        "look": 0
+       }
+      ],
+      "zoom": [
+       1.1,
+       1.3
+      ]
+     }
+    ],
+    [
+     "caio",
+     "O presidente pediu para eu continuar. A Vera saiu da sala antes do último slide.",
+     {
+      "set": "GlassRoom",
+      "setProps": {
+       "screen": "real",
+       "crowd": true
+      },
+      "people": [],
+      "zoom": [
+       1.25,
+       1.0
+      ]
+     }
+    ],
+    [
+     "caio",
+     "No fim, deixei um envelope na mesa. Minha carta de demissão. Eu fui contratado para destruir aquele projeto. Não dava para ficar depois de salvá-lo.",
+     {
+      "set": "GlassRoom",
+      "setProps": {
+       "screen": "real"
+      },
+      "people": [
+       {
+        "who": "caio",
+        "x": 540,
+        "y": 1500,
+        "s": 1.25,
+        "flip": false,
+        "e": "smile",
+        "talk": false,
+        "arm": "paper",
+        "look": 0
+       }
+      ],
+      "zoom": [
+       1.0,
+       1.15
+      ]
+     }
+    ],
+    [
+     "caio",
+     "Peguei minhas coisas. No elevador, a porta já fechando... uma mão segurou.",
+     {
+      "set": "Elevator",
+      "setProps": {
+       "open": 0.15
+      },
+      "people": [],
+      "zoom": [
+       1.0,
+       1.1
+      ]
+     }
+    ],
+    [
+     "marina",
+     "Você me deve um café. E dessa vez, fora da firma.",
+     {
+      "set": "Elevator",
+      "setProps": {
+       "open": 0.7
+      },
+      "people": [
+       {
+        "who": "marina",
+        "x": 540,
+        "y": 1500,
+        "s": 1.25,
+        "flip": false,
+        "e": "smile",
+        "talk": true,
+        "arm": "down",
+        "look": 0
+       }
+      ],
+      "zoom": [
+       1.05,
+       1.2
+      ]
+     }
+    ]
+   ]
+  }
+ }
+}
