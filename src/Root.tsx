@@ -6,6 +6,7 @@ import {Episode1, EP1_FRAMES} from './ep1/Episode';
 import {Avatar, Banner, Cover, LongThumb} from './brand/Brand';
 import {CafePreview} from './cafe/Preview';
 import {AuroraEpisode, auroraFrames} from './cafe/Episode';
+import {AuroraCover} from './cafe/Cover';
 import {CafeAvatar, CafeAvatarB, CafeAvatarC, CafeBanner, CafeBannerB} from './cafe/Brand';
 import {ScenePreview} from './assobio/ScenePreview';
 import {AssobioEpisode, episodeFrames} from './assobio/Episode';
@@ -33,6 +34,9 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="Cafe-Avatar-C" component={CafeAvatarC} durationInFrames={1} fps={30} width={800} height={800} />
     {['1', '2', '3', '4', '5'].map((p) => (
       <Composition key={`aurora${p}`} id={`Aurora-P${p}`} component={AuroraEpisode} durationInFrames={auroraFrames(p)} fps={30} width={1080} height={1920} defaultProps={{part: p, withAudio: true}} />
+    ))}
+    {['1', '2', '3', '4', '5'].map((p) => (
+      <Composition key={`auroracover${p}`} id={`Aurora-Capa-P${p}`} component={AuroraCover} durationInFrames={1} fps={30} width={1080} height={1920} defaultProps={{part: p}} />
     ))}
     <Composition id="Cafe-Preview" component={CafePreview} durationInFrames={60} fps={30} width={1080} height={1920} defaultProps={{k: 'a'}} />
     <Composition id="Cafe-Banner-B" component={CafeBannerB} durationInFrames={1} fps={30} width={2560} height={1440} />

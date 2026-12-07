@@ -17,7 +17,7 @@ export const auroraFrames = (part: string) => TIMING[part].total;
 
 const SETS: Record<string, React.FC<any>> = {OpenSpace, GlassRoom, Copa, Elevator};
 
-const Shot: React.FC<{shot: any; dur: number}> = ({shot, dur}) => {
+export const Shot: React.FC<{shot: any; dur: number}> = ({shot, dur}) => {
   const f = useCurrentFrame();
   if (shot.set === 'Phone') {
     const t = interpolate(f, [8, 20], [0, 1], clamp);
