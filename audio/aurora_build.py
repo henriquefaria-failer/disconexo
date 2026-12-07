@@ -15,7 +15,7 @@ DATA = json.loads((ROOT / 'series/aurora.json').read_text())
 OUT_T = ROOT / 'src/cafe/timing'
 OUT_A = ROOT / 'public/aurora'
 IN = ROOT / 'audio/aurora_in'
-LEAD, GAP, TAIL, END = 0.45, 0.35, 0.7, 3.2
+LEAD, GAP, TAIL, END = 0.2, 0.05, 0.4, 3.2
 
 
 def decode(path):
@@ -69,8 +69,12 @@ def split(x, texts):
     runs = [cands[j] for j in reversed(sel)]
     cuts = [first] + [v for r in runs for v in r] + [last + 1]
     segs = []
-    for a, b in zip(cuts[0::2], cuts[1::2]):
-        s0, e0 = max(0, a * hop - int(0.04 * SR)), min(len(x), b * hop + int(0.08 * SR))
+    # bordas com folga dentro da pausa (até 0.3 s, sem passar do meio dela), para não comer o início
+    # nem o fim das palavras: o limiar de silêncio marca consoantes suaves como pausa
+    for k, (a, b) in enumerate(zip(cuts[0::2], cuts[1::2])):
+        pre = 0.3 if k == 0 else min(0.3, (runs[k - 1][1] - runs[k - 1][0]) * 0.02 / 2)
+        post = 0.35 if k == len(runs) else min(0.35, (runs[k][1] - runs[k][0]) * 0.02 / 2)
+        s0, e0 = max(0, a * hop - int(pre * SR)), min(len(x), b * hop + int(post * SR))
         seg = x[s0:e0].copy()
         f = int(0.01 * SR)
         seg[:f] *= np.linspace(0, 1, f); seg[-f:] *= np.linspace(1, 0, f)
@@ -89,7 +93,7 @@ def pad_bed(n, seed=0):
         if s >= n: break
         e = min(n, s + int(bar * SR * 1.1))
         tt = t[s:e] - t[s]
-        env = np.exp(-tt * 1.3) * (1 - np.exp(-tt * 40))
+        env = np.exp(-tt * 1.3) * (1 - np.exp(-tt * 25)) * np.clip((tt[-1] - tt) / 0.3, 0, 1)
         for m in chords[k % 4] + [chords[k % 4][0] - 12]:
             fr = 440 * 2 ** ((m - 69) / 12)
             y[s:e] += env * (np.sin(2 * np.pi * fr * tt) + 0.3 * np.sin(4 * np.pi * fr * tt)) * 0.18
