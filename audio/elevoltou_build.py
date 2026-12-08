@@ -179,7 +179,7 @@ def mix(part):
     kinds = {
         'storm': r * 1.1 + river * 0.8,
         'storm_in': np.stack([S.lp(r[:, 0], 2500), S.lp(r[:, 1], 2500)], axis=1) * 0.9,
-        'rain_in': np.stack([S.lp(r[:, 0], 1400), S.lp(r[:, 1], 1400)], axis=1) * 0.55,
+        'rain_in': np.stack([S.lp(r[:, 0], 3000), S.lp(r[:, 1], 3000)], axis=1) * 0.35,
         'river': river + S.frogs(n, rng, 3.0) * 0.4,
     }
     bed = np.zeros((n, 2))
@@ -189,7 +189,7 @@ def mix(part):
         bed += kinds.get(sc['amb'], 0) * w[:, None]
         drone_env += w * sc.get('drone', 0)
     drone_env *= (T < tm['end'])
-    bed += np.stack([S.drone(n, rng) * drone_env] * 2, axis=1) * 0.4
+    bed += np.stack([S.hp(S.drone(n, rng), 45) * drone_env] * 2, axis=1) * 0.25
     bed *= (T < tm['end'])[:, None]
 
     def place(sig, at, gain=1.0, pan=0.0):
@@ -232,11 +232,13 @@ def mix(part):
         a = int(lt['start'] * SR)
         b = min(n, a + len(v))
         voice[a:b] += v[: b - a]
-    voice = S.reverb(voice, 0.05)[:n] * 1.6
+    # voz seca, sem reverb: o reverb embolava a voz e deixava abafado
+    voice = voice * 1.6
     talk = S.lp((np.abs(voice) > 0.01).astype(float), 3).clip(0, 1)
     k = int(0.25 * SR)
     talk = np.convolve(talk, np.ones(k) / k, mode='same').clip(0, 1)
-    m = bed * (1 - 0.65 * talk)[:, None] + np.stack([voice, voice], axis=1)
+    # trilha bem abaixo da voz e abrindo só nos silêncios
+    m = bed * 0.5 * (1 - 0.75 * talk)[:, None] + np.stack([voice, voice], axis=1)
     m = m / np.abs(m).max() * 0.89
     os.makedirs('public/elevoltou', exist_ok=True)
     tmp = f'/tmp/elevoltou_p{part}_raw.wav'
