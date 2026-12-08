@@ -1,7 +1,7 @@
 import React from 'react';
 import {AbsoluteFill, interpolate, random, useCurrentFrame, Easing} from 'remotion';
 import {Camera, Fog, Svg, W, H, clamp} from '../lib/style';
-import {Dog, Drips, INK, JuliaBack, Renato, Teo} from './figures';
+import {Dog, Drips, INK, JuliaProfile, Renato, Teo} from './figures';
 
 export type SceneProps = {dur: number; p: Record<string, any>};
 
@@ -143,11 +143,11 @@ export const RiverFlip: React.FC<SceneProps> = ({dur}) => {
             {/* Júlia de lado, imóvel na lama, sem um arranhão */}
             <g transform="translate(560,1330)">
               <ellipse cx={0} cy={40} rx={360} ry={30} fill="#000" opacity={0.35} />
-              <path d="M-300,10 C-200,-40 120,-50 250,-10 L260,30 C120,40 -200,50 -300,40 Z" fill="#0b0d10" />
-              <ellipse cx={-320} cy={0} rx={56} ry={50} fill="#0b0d10" />
+              <path d="M-300,10 C-200,-40 120,-50 250,-10 L260,30 C120,40 -200,50 -300,40 Z" fill="#3f5a6e" />
+              <ellipse cx={-320} cy={0} rx={56} ry={50} fill="#8a5a3c" />
               <path d="M-370,-10 C-420,40 -440,90 -400,120 C-380,60 -350,40 -330,30 Z" fill="#0b0d10" />
               <path d="M-300,10 C-200,-40 120,-50 250,-10" stroke="#e7d6bc" strokeWidth={4} fill="none" opacity={0.55} />
-              <path d="M-90,-20 C-60,-80 -10,-90 20,-70" stroke="#0b0d10" strokeWidth={26} strokeLinecap="round" fill="none" />
+              <path d="M-90,-20 C-60,-80 -10,-90 20,-70" stroke="#8a5a3c" strokeWidth={26} strokeLinecap="round" fill="none" />
             </g>
           </Svg>
           <Fog y={1000} opacity={0.35} color="#d9d0c2" seed="dawn" />
@@ -173,8 +173,6 @@ export const Hug: React.FC<SceneProps> = ({dur}) => {
         {/* lampião na mesa */}
         <ellipse cx={180} cy={980} rx={420} ry={420} fill={LAMP} opacity={0.14 * lamp} style={{filter: 'blur(60px)'}} />
         <rect x={60} y={1050} width={360} height={24} fill="#1d130c" />
-        <path d="M170,1050 L170,990 C150,980 150,940 180,930 C210,940 210,980 190,990 L190,1050 Z" fill="#3a2a18" />
-        <circle cx={180} cy={960} r={14} fill="#ffd18a" opacity={lamp} />
         {/* porta aberta ao fundo, chuva */}
         <rect x={720} y={470} width={300} height={1010} fill="#0d141c" />
         <Rain f={f} x={720} y={470} w={300} h={1010} n={30} o={0.3} />
@@ -189,14 +187,12 @@ export const Hug: React.FC<SceneProps> = ({dur}) => {
           <Teo lean={run < 1 ? 12 : 4} arms={hug} />
         </g>
       </Svg>
-      {/* Júlia em primeiro plano, de costas, fora de foco */}
-      <AbsoluteFill style={{filter: 'blur(6px)'}}>
-        <Svg>
-          <g transform="translate(180,2240) scale(1.9)">
-            <JuliaBack rim={LAMP} rimO={0.45} />
-          </g>
-        </Svg>
-      </AbsoluteFill>
+      {/* Júlia em primeiro plano, de perfil, parada olhando o pai */}
+      <Svg>
+        <g transform="translate(150,1930) scale(1.45)">
+          <JuliaProfile light="#e9b77a" eye={1} />
+        </g>
+      </Svg>
     </Camera>
   );
 };
@@ -300,12 +296,12 @@ export const JuliaBed: React.FC<SceneProps> = ({dur}) => {
         <path d="M120,1200 C400,1120 700,1160 960,1200 L960,1320 L120,1320 Z" fill="#141a24" />
         {/* travesseiro e cabeça de lado, olhos abertos */}
         <ellipse cx={300} cy={1170} rx={150} ry={60} fill="#1c2330" />
-        <g transform="translate(330,1120)">
-          <ellipse cx={0} cy={0} rx={70} ry={80} fill="#0a0c10" />
-          <path d="M-70,0 C-90,80 -60,140 30,150 L-40,40 Z" fill="#0a0c10" />
-          <ellipse cx={18} cy={-6} rx={14} ry={6} fill="#c8d6e6" opacity={0.75} />
-          <circle cx={18} cy={-6} r={5} fill="#05070a" />
+        <g transform="translate(640,1190) rotate(-90) scale(0.62)">
+          <JuliaProfile light="#a9c8e6" eye={1} skin="#6e4a34" shirt="#2c3e4e" />
         </g>
+        {/* cobertor por cima */}
+        <path d="M560,1150 C700,1130 840,1160 960,1200 L960,1540 L520,1540 C500,1400 510,1240 560,1150 Z" fill="#1e2836" />
+        <path d="M560,1150 C700,1130 840,1160 960,1200" stroke="#a9c8e6" strokeWidth={3} opacity={0.35} fill="none" />
       </Svg>
       <AbsoluteFill style={{background: '#cfe3f7', opacity: lf * 0.1, mixBlendMode: 'screen'}} />
     </Camera>

@@ -57,6 +57,7 @@ export const EleVoltouPart: React.FC<{part: string}> = ({part}) => {
   const tm = TIMING[part];
   return (
     <AbsoluteFill style={{background: '#000'}}>
+      <AbsoluteFill style={{filter: 'brightness(1.45) saturate(1.1)'}}>
       {e.scenes.map((sc: any, i: number) => {
         const S = SCENE_MAP[sc.c];
         const st = tm.scenes[i];
@@ -66,10 +67,11 @@ export const EleVoltouPart: React.FC<{part: string}> = ({part}) => {
           </Sequence>
         );
       })}
+      </AbsoluteFill>
       <Sequence from={tm.endFrom}>
         <EndCard next={e.next} />
       </Sequence>
-      <Vignette />
+      <Vignette strength={0.6} />
       <Grain />
       <SeriesTag title="ELE VOLTOU" part={`PARTE ${part}`} from={0} to={90} />
       <Captions cues={cuesFor(part)} />

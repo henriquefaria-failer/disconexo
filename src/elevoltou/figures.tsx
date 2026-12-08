@@ -122,3 +122,58 @@ export const Dog: React.FC<{snarl?: number; eyes?: number; fill?: string}> = ({s
     <circle cx={238} cy={-196} r={18} fill="#e8d27a" opacity={eyes * 0.18} />
   </g>
 );
+
+/** Júlia de perfil (olhando pra direita), meio corpo, com rosto e cabelo detalhados.
+ *  light: cor da luz que bate no rosto; eye: abertura do olho 0..1. Origem = base do busto. */
+export const JuliaProfile: React.FC<{light?: string; eye?: number; skin?: string; shirt?: string}> = ({
+  light = '#f0b46a',
+  eye = 1,
+  skin = '#8a5a3c',
+  shirt = '#3f5a6e',
+}) => (
+  <g>
+    <defs>
+      <linearGradient id="jSkin" x1="1" y1="0" x2="0" y2="0">
+        <stop offset="0%" stopColor={light} stopOpacity={0.95} />
+        <stop offset="35%" stopColor={skin} />
+        <stop offset="100%" stopColor="#2a1810" />
+      </linearGradient>
+      <linearGradient id="jShirt" x1="1" y1="0" x2="0" y2="0">
+        <stop offset="0%" stopColor="#7e98ab" />
+        <stop offset="45%" stopColor={shirt} />
+        <stop offset="100%" stopColor="#141c24" />
+      </linearGradient>
+      <linearGradient id="jHair" x1="1" y1="0" x2="0" y2="0">
+        <stop offset="0%" stopColor="#4a2c1a" />
+        <stop offset="30%" stopColor="#1a0f0a" />
+        <stop offset="100%" stopColor="#080504" />
+      </linearGradient>
+    </defs>
+    {/* ombros e camiseta */}
+    <path d="M-230,0 C-230,-170 -170,-250 -60,-270 L90,-270 C190,-250 240,-170 240,0 Z" fill="url(#jShirt)" />
+    <path d="M40,-268 C60,-240 80,-236 100,-262" stroke="#26343f" strokeWidth={6} fill="none" />
+    {/* pescoço */}
+    <path d="M-10,-280 L-14,-360 L66,-370 L70,-270 Z" fill="url(#jSkin)" />
+    {/* cabelo de trás, comprido, caindo nas costas */}
+    <path d="M-120,-560 C-190,-480 -200,-330 -180,-170 C-170,-120 -120,-110 -90,-150 C-80,-260 -60,-380 -30,-440 Z" fill="url(#jHair)" />
+    {/* rosto de perfil */}
+    <path
+      d="M-60,-600 C10,-650 110,-640 140,-560 C150,-530 148,-505 158,-486 C168,-470 170,-458 156,-452 C150,-436 152,-420 144,-410
+         C150,-400 146,-388 134,-386 C132,-366 122,-350 96,-346 C70,-344 46,-350 30,-330 L-40,-330 C-80,-400 -90,-520 -60,-600 Z"
+      fill="url(#jSkin)"
+    />
+    {/* sobrancelha e olho */}
+    <path d="M86,-540 C100,-548 116,-548 128,-540" stroke="#1a0f0a" strokeWidth={7} strokeLinecap="round" fill="none" />
+    <path d={`M96,${-514} C106,${-514 - 8 * eye} 120,${-514 - 8 * eye} 128,-512 C120,${-512 + 5 * eye} 106,${-512 + 5 * eye} 96,-514 Z`} fill="#f2e6d8" />
+    <circle cx={118} cy={-513} r={5.5 * Math.max(eye, 0.15)} fill="#1a0f0a" />
+    <path d="M94,-516 C108,-526 122,-524 130,-514" stroke="#1a0f0a" strokeWidth={3} fill="none" />
+    {/* boca e narina */}
+    <path d="M118,-406 C126,-404 132,-404 138,-408" stroke="#4a2418" strokeWidth={4} strokeLinecap="round" fill="none" />
+    <path d="M140,-462 C146,-458 150,-458 152,-462" stroke="#4a2418" strokeWidth={3} fill="none" />
+    {/* orelha */}
+    <path d="M-6,-500 C-24,-500 -28,-470 -10,-456 C0,-452 6,-470 -6,-500 Z" fill={skin} />
+    {/* franja e cabelo da frente, cobrindo a orelha */}
+    <path d="M-80,-560 C-60,-660 100,-680 150,-580 C110,-610 60,-616 20,-590 C10,-560 -10,-520 -20,-430 C-40,-380 -60,-360 -70,-300 C-110,-380 -110,-480 -80,-560 Z" fill="url(#jHair)" />
+    <path d="M30,-640 C90,-640 136,-610 150,-580" stroke={light} strokeWidth={4} fill="none" opacity={0.5} />
+  </g>
+);
