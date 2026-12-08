@@ -27,7 +27,7 @@ CUTS = json.load(open('series/elevoltou_cuts.json')) if os.path.exists('series/e
 LEAD, GAP, GAP_SPK, TAIL, END_CARD = 0.45, 0.35, 0.5, 0.6, 2.8
 HOOK_AT = 0.12  # a primeira fala entra no primeiro quadro
 # Téo é dublado por uma voz adulta: sobe o tom para soar como criança de 8 anos
-PITCH = {'teo': 1.32}
+PITCH = {'teo': 1.2}
 
 
 def voice_path(part, i):
