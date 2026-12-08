@@ -6,6 +6,8 @@ import {Episode1, EP1_FRAMES} from './ep1/Episode';
 import {Avatar, Banner, Cover, LongThumb} from './brand/Brand';
 import {ScenePreview} from './assobio/ScenePreview';
 import {AssobioEpisode, episodeFrames} from './assobio/Episode';
+import {EleVoltouPart, PARTS, partFrames} from './elevoltou/Episode';
+import {SCENE_MAP as EV_SCENES} from './elevoltou/scenes';
 
 export const RemotionRoot: React.FC = () => (
   <>
@@ -25,6 +27,10 @@ export const RemotionRoot: React.FC = () => (
         />
       )),
     )}
+    {PARTS.map((part) => (
+      <Composition key={`ev${part}`} id={`EleVoltou-P${part}`} component={EleVoltouPart} durationInFrames={partFrames(part)} fps={30} width={1080} height={1920} defaultProps={{part}} />
+    ))}
+    <Composition id="EV-Cena" component={({scene, dur}: {scene: string; dur: number}) => { const S = EV_SCENES[scene]; return <S dur={dur} p={{}} />; }} durationInFrames={150} fps={30} width={1080} height={1920} defaultProps={{scene: 'KitchenDoor', dur: 150}} />
     <Composition id="Canal-Avatar" component={Avatar} durationInFrames={1} fps={30} width={800} height={800} />
     <Composition id="Canal-Banner" component={Banner} durationInFrames={1} fps={30} width={2560} height={1440} />
     <Composition id="Capa-EP1-PT" component={Cover} durationInFrames={1} fps={30} width={1080} height={1920} defaultProps={{title: 'O ASSOBIO', part: 'PARTE 1', hook: 'Se ouvir esse assobio, prometa alguma coisa.'}} />

@@ -1,0 +1,454 @@
+{
+ "voices": {
+  "narr": "zIjQ15JzHX5YHiSLPa6c",
+  "renato": "O1fV5oaTW3cWjIyK8Kxa",
+  "julia": "vjVNnbXz7eaZxrKoH3V8",
+  "ramona": "tafm7ExcoJRarAhYvRDv",
+  "teo": null
+ },
+ "parts": {
+  "1": {
+   "title": "Nove dias",
+   "next": "PARTE 2 AMANHÃ",
+   "lines": [
+    [
+     "narr",
+     "Nove dias depois de o barco virar, o pai da Júlia entrou pela porta da cozinha. *Molhado*.",
+     "tense, low"
+    ],
+    [
+     "narr",
+     "Ninguém tinha achado o Renato no rio. A Júlia foi achada na margem no dia seguinte. Sem um *arranhão*.",
+     "softly"
+    ],
+    [
+     "teo",
+     "Pai!",
+     "excited, shouting"
+    ],
+    [
+     "narr",
+     "O Téo, de oito anos, correu pro abraço. A Júlia não conseguiu se mexer.",
+     "softly"
+    ],
+    [
+     "narr",
+     "O Pipoca, o cachorro, rosnou pra cozinha e foi se esconder debaixo da *mesa*.",
+     "tense"
+    ],
+    [
+     "renato",
+     "Oi, filha.",
+     "flat, cold, slow"
+    ],
+    [
+     "narr",
+     "Naquela noite, a Júlia não dormiu.",
+     "whispers"
+    ],
+    [
+     "narr",
+     "Às três da manhã, ouviu passos indo pro quarto do *Téo*.",
+     "whispers"
+    ]
+   ],
+   "scenes": [
+    {
+     "c": "KitchenDoor",
+     "lines": [
+      0
+     ],
+     "amb": "storm_in",
+     "drone": 0.6,
+     "min": 3.0,
+     "ev": [
+      [
+       "thunder",
+       0.05
+      ],
+      [
+       "door",
+       0.15
+      ]
+     ]
+    },
+    {
+     "c": "RiverFlip",
+     "lines": [
+      1
+     ],
+     "amb": "storm",
+     "drone": 0.4,
+     "min": 5.0,
+     "ev": [
+      [
+       "thunder",
+       0.4
+      ]
+     ]
+    },
+    {
+     "c": "Hug",
+     "lines": [
+      2,
+      3
+     ],
+     "amb": "rain_in",
+     "drone": 0.25,
+     "min": 3.0,
+     "ev": [
+      [
+       "run",
+       0.0
+      ]
+     ]
+    },
+    {
+     "c": "DogTable",
+     "lines": [
+      4
+     ],
+     "amb": "rain_in",
+     "drone": 0.5,
+     "min": 3.0,
+     "ev": [
+      [
+       "growl",
+       0.5
+      ]
+     ]
+    },
+    {
+     "c": "FatherFace",
+     "lines": [
+      5
+     ],
+     "amb": "rain_in",
+     "drone": 0.9,
+     "min": 3.6,
+     "ev": [
+      [
+       "hit",
+       0.15
+      ]
+     ]
+    },
+    {
+     "c": "JuliaBed",
+     "lines": [
+      6
+     ],
+     "amb": "rain_in",
+     "drone": 0.4,
+     "min": 3.0,
+     "ev": [
+      [
+       "thunder",
+       "mid"
+      ]
+     ]
+    },
+    {
+     "c": "WetSteps",
+     "lines": [
+      7
+     ],
+     "amb": "rain_in",
+     "drone": 0.8,
+     "min": 5.0,
+     "ev": [
+      [
+       "steps",
+       0.2
+      ],
+      [
+       "heart",
+       1.2
+      ]
+     ]
+    }
+   ]
+  },
+  "2": {
+   "title": "O facão",
+   "next": "PARTE 3 AMANHÃ",
+   "lines": [
+    [
+     "narr",
+     "Três da manhã. O pai estava parado do lado da cama do Téo. Com um *facão*.",
+     "tense, low"
+    ],
+    [
+     "narr",
+     "A Júlia olhava da porta. No escuro, ela viu *tudo*.",
+     "whispers"
+    ],
+    [
+     "narr",
+     "Ele virou a cabeça pra ela. Devagar.",
+     "slowly"
+    ],
+    [
+     "renato",
+     "Volta pra cama, Júlia.",
+     "low, firm, whispering"
+    ],
+    [
+     "narr",
+     "Ele não saiu dali até o sol nascer.",
+     "softly"
+    ],
+    [
+     "narr",
+     "De manhã, agia como se nada tivesse acontecido.",
+     "softly"
+    ],
+    [
+     "narr",
+     "Mas não largava o facão. E não tirava os olhos da *Júlia*.",
+     "tense"
+    ],
+    [
+     "narr",
+     "Foi aí que ela decidiu tirar uma *foto*.",
+     "softly"
+    ]
+   ]
+  },
+  "3": {
+   "title": "O flash",
+   "next": "PARTE 4 AMANHÃ",
+   "lines": [
+    [
+     "narr",
+     "Na foto com flash, alguém da família tinha olhos de *bicho*.",
+     "tense, low"
+    ],
+    [
+     "narr",
+     "Foi no almoço. A Júlia tirou uma selfie com o pai e o Téo.",
+     "softly"
+    ],
+    [
+     "narr",
+     "Dois olhos brilhavam verdes. Bem no meio da *foto*.",
+     "whispers"
+    ],
+    [
+     "teo",
+     "Que foto feia, Ju. Apaga.",
+     "childish, annoyed"
+    ],
+    [
+     "narr",
+     "O pai olhou pro celular. Depois olhou pra ela. E não disse nada.",
+     "slowly"
+    ],
+    [
+     "narr",
+     "A Júlia correu pra casa da Dona Ramona, a vizinha que cuidou deles nos nove *dias*.",
+     "urgent"
+    ],
+    [
+     "ramona",
+     "Olho verde no flash? Senta aqui, menina.",
+     "serious, slow"
+    ]
+   ]
+  },
+  "4": {
+   "title": "A onça que veste gente",
+   "next": "PARTE 5 AMANHÃ",
+   "lines": [
+    [
+     "ramona",
+     "Ela mata no mato, pega o rosto da pessoa... e volta pra *casa*.",
+     "low, ominous"
+    ],
+    [
+     "narr",
+     "Yaguareté-abá. Foi esse o nome que a Dona Ramona falou.",
+     "softly"
+    ],
+    [
+     "ramona",
+     "A onça que veste *gente*. Tem a voz, as lembranças, tudo.",
+     "ominous"
+    ],
+    [
+     "ramona",
+     "E ela nem sabe o que é.",
+     "whispers"
+    ],
+    [
+     "julia",
+     "E como a gente sabe quem é?",
+     "scared"
+    ],
+    [
+     "ramona",
+     "Quem volta do mato depois de uma tempestade nem sempre é quem *entrou*.",
+     "slow, grave"
+    ],
+    [
+     "ramona",
+     "E ela sempre vem buscar quem o morto mais *amava*.",
+     "whispers"
+    ],
+    [
+     "julia",
+     "O *Téo*.",
+     "breathless, terrified"
+    ]
+   ]
+  },
+  "5": {
+   "title": "A tranca",
+   "next": "PARTE 6 AMANHÃ",
+   "lines": [
+    [
+     "narr",
+     "Atrás da porta trancada, o pai pedia o filho.",
+     "tense, low"
+    ],
+    [
+     "renato",
+     "Júlia. Abre. Deixa o Téo *comigo*.",
+     "firm, low, behind a door"
+    ],
+    [
+     "narr",
+     "Era meia-noite. A Júlia tinha levado o Téo pro quarto dela. Debaixo da cama, a espingarda velha do *avô*.",
+     "softly"
+    ],
+    [
+     "julia",
+     "Ele tá seguro *aqui*.",
+     "defiant, shaking"
+    ],
+    [
+     "renato",
+     "Não tá, filha.",
+     "quiet, heavy"
+    ],
+    [
+     "teo",
+     "Ju... sua mão tá *gelada*.",
+     "whispering, scared"
+    ],
+    [
+     "narr",
+     "Lá fora, o Pipoca latia. E de repente, *parou*.",
+     "whispers"
+    ],
+    [
+     "narr",
+     "De manhã, o Pipoca estava morto no quintal. O pai, sentado do lado do corpo. Olhando pra janela da Júlia.",
+     "slowly"
+    ],
+    [
+     "renato",
+     "Não dá mais pra *esperar*.",
+     "low, decided"
+    ]
+   ]
+  },
+  "6": {
+   "title": "O rio",
+   "next": "PARTE FINAL AMANHÃ",
+   "lines": [
+    [
+     "narr",
+     "A Júlia apontou a espingarda pro próprio *pai*.",
+     "tense, low"
+    ],
+    [
+     "narr",
+     "Minutos antes, às duas da manhã, ela tinha acordado. A cama do Téo estava *vazia*.",
+     "softly"
+    ],
+    [
+     "narr",
+     "Da janela, viu o pai carregando o Téo pro barco.",
+     "urgent"
+    ],
+    [
+     "narr",
+     "Ela correu pro mato. No escuro, sem lanterna. Sem tropeçar. Sem *cansar*.",
+     "fast, breathless"
+    ],
+    [
+     "julia",
+     "Solta ele! Você não é o meu *pai*!",
+     "shouting, desperate"
+    ],
+    [
+     "narr",
+     "O Renato pôs o Téo atrás dele. E não levantou o facão.",
+     "slowly"
+    ],
+    [
+     "renato",
+     "Pode atirar, filha.",
+     "calm, tired"
+    ],
+    [
+     "renato",
+     "Mas antes... olha a foto de *novo*.",
+     "calm, slow"
+    ]
+   ]
+  },
+  "7": {
+   "title": "O que sobrou",
+   "next": "FIM",
+   "lines": [
+    [
+     "narr",
+     "Os olhos verdes da foto não eram do pai. Eram os *dela*.",
+     "low, devastating"
+    ],
+    [
+     "narr",
+     "O cachorro escondido. O escuro onde ela via tudo. A mão gelada. O Pipoca.",
+     "fast, whispering"
+    ],
+    [
+     "narr",
+     "E ela lembrou do rio. Da água fria. E de que ela nunca tinha *saído* dele.",
+     "slowly"
+    ],
+    [
+     "renato",
+     "Eu te achei no sexto dia, filha. O que *sobrou*.",
+     "broken, crying softly"
+    ],
+    [
+     "teo",
+     "Ju? Vem pra casa.",
+     "crying, small"
+    ],
+    [
+     "narr",
+     "E a Júlia sentiu a fome. Olhando pro *Téo*.",
+     "whispers"
+    ],
+    [
+     "julia",
+     "Segura ele, pai. Não deixa ele vir atrás de *mim*.",
+     "crying, firm"
+    ],
+    [
+     "narr",
+     "Ela largou a espingarda. E entrou no rio.",
+     "softly"
+    ],
+    [
+     "narr",
+     "Dizem que, nas noites de tempestade, uma onça aparece na outra margem. E fica olhando a casa. Sem nunca *atravessar*.",
+     "slow, low"
+    ]
+   ]
+  }
+ }
+}
