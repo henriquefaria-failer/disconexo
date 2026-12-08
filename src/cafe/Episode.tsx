@@ -49,7 +49,7 @@ const Caption: React.FC<{text: string; speaker?: string; dur: number}> = ({text,
   const o = interpolate(f, [0, 4, dur - 5, dur], [0, 1, 1, 0], clamp);
   const reveal = Math.min(dur * 0.8, words.length * 6 + 6);
   return (
-    <AbsoluteFill style={{justifyContent: 'flex-end', alignItems: 'center', paddingBottom: 360, opacity: o}}>
+    <AbsoluteFill style={{justifyContent: 'flex-end', alignItems: 'center', paddingBottom: 260, opacity: o}}>
       <div style={{width: 940, background: 'rgba(251,246,238,0.96)', borderRadius: 18, overflow: 'hidden', boxShadow: '0 10px 40px rgba(0,0,0,0.45)'}}>
         {speaker ? (
           <div style={{background: P.black, color: P.cream, fontFamily: 'Oswald, sans-serif', fontWeight: 600, fontSize: 34, letterSpacing: 8, padding: '8px 28px', textTransform: 'uppercase'}}>
