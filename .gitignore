@@ -7,3 +7,4 @@ voz/
 *.mp3
 .env*
 __pycache__/
+public/elevoltou/
