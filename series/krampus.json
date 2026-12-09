@@ -1,0 +1,1121 @@
+{
+ "voices": {
+  "narr": "zIjQ15JzHX5YHiSLPa6c",
+  "clara": "KYyQJawNXexJw65pcYz1",
+  "davi": "IGmfzACCDHYu8YfQJuVi",
+  "otto": "tVzS2kgvWEIubxJS1u0R",
+  "ilse": "jeosRlSlS88fRl6Lqv4E",
+  "hans": "coDqCEkljuhSqVVLj9y7"
+ },
+ "pitch": {
+  "davi": 1.2
+ },
+ "parts": {
+  "1": {
+   "title": "A votação",
+   "next": "PARTE 2 AMANHÃ",
+   "lines": [
+    [
+     "narr",
+     "Na vila onde a Clara dá aula, a criança que o Krampus leva é escolhida por *votação*.",
+     "tense, low"
+    ],
+    [
+     "narr",
+     "Tannenfeld. Serra catarinense. Casas de madeira, neblina, e uma tradição que veio da Alemanha com os bisavós.",
+     "softly"
+    ],
+    [
+     "narr",
+     "Todo cinco de dezembro, homens com máscaras de chifre desfilam pelas ruas batendo sinos.",
+     "low"
+    ],
+    [
+     "clara",
+     "Por que todo mundo desenhou a mesma coisa?",
+     "curious, uneasy"
+    ],
+    [
+     "narr",
+     "Nos desenhos dos alunos, a mesma figura de chifres. Segurando uma *lista*.",
+     "tense"
+    ],
+    [
+     "narr",
+     "Nas fotos antigas da turma, todo ano tem um rosto riscado.",
+     "whispers"
+    ],
+    [
+     "narr",
+     "Na sacristia da igreja, a Clara achou uma urna. Cheia de papeizinhos. Quase todos com o mesmo nome.",
+     "tense"
+    ],
+    [
+     "narr",
+     "Davi. Dez anos. Aluno *dela*.",
+     "whispers"
+    ]
+   ],
+   "scenes": [
+    {
+     "c": "VillageFog",
+     "lines": [
+      0
+     ],
+     "amb": "wind",
+     "drone": 0.5,
+     "min": 3.2,
+     "ev": [
+      [
+       "bells_far",
+       0.0
+      ]
+     ],
+     "props": {
+      "parade": 1
+     }
+    },
+    {
+     "c": "VillageFog",
+     "lines": [
+      1
+     ],
+     "amb": "wind",
+     "drone": 0.3,
+     "min": 3.0,
+     "ev": []
+    },
+    {
+     "c": "Parade",
+     "lines": [
+      2
+     ],
+     "amb": "torches",
+     "drone": 0.5,
+     "min": 3.5,
+     "ev": [
+      [
+       "bells",
+       0.1
+      ],
+      [
+       "chains",
+       0.8
+      ]
+     ]
+    },
+    {
+     "c": "Drawings",
+     "lines": [
+      3,
+      4
+     ],
+     "amb": "room",
+     "drone": 0.4,
+     "min": 3.0,
+     "ev": []
+    },
+    {
+     "c": "ClassPhotos",
+     "lines": [
+      5
+     ],
+     "amb": "room",
+     "drone": 0.6,
+     "min": 3.0,
+     "ev": []
+    },
+    {
+     "c": "Urn",
+     "lines": [
+      6
+     ],
+     "amb": "room",
+     "drone": 0.6,
+     "min": 3.5,
+     "ev": [
+      [
+       "heart",
+       "mid"
+      ]
+     ]
+    },
+    {
+     "c": "DaviClose",
+     "lines": [
+      7
+     ],
+     "amb": "room",
+     "drone": 0.9,
+     "min": 3.6,
+     "ev": [
+      [
+       "hit",
+       0.1
+      ]
+     ]
+    }
+   ]
+  },
+  "2": {
+   "title": "A carteira vazia",
+   "next": "PARTE 3 AMANHÃ",
+   "lines": [
+    [
+     "narr",
+     "Todo ano, uma carteira da sala da Clara fica vazia depois do *Natal*.",
+     "tense, low"
+    ],
+    [
+     "narr",
+     "O Davi senta no fundo. Nunca fala. E usa manga comprida até no calor.",
+     "softly"
+    ],
+    [
+     "clara",
+     "Davi... quem fez isso no seu braço?",
+     "gently, worried"
+    ],
+    [
+     "davi",
+     "Não adianta, professora. Esse ano sou eu. Já votaram.",
+     "quiet, resigned"
+    ],
+    [
+     "narr",
+     "A Clara foi até a casa dele. A mãe, Dona Ilse, abriu só uma fresta.",
+     "tense"
+    ],
+    [
+     "ilse",
+     "A senhora é nova aqui. Não se mete.",
+     "cold, whispering"
+    ],
+    [
+     "narr",
+     "Naquela noite, sinos na rua. Uma sombra de chifres passou devagar pela janela da Clara.",
+     "whispers"
+    ],
+    [
+     "narr",
+     "De manhã, tinha um galho de bétula amarrado na porta *dela*.",
+     "tense"
+    ]
+   ],
+   "scenes": [
+    {
+     "c": "Classroom",
+     "lines": [
+      0
+     ],
+     "amb": "room",
+     "drone": 0.6,
+     "min": 3.0,
+     "ev": [],
+     "props": {
+      "empty": true
+     }
+    },
+    {
+     "c": "Classroom",
+     "lines": [
+      1
+     ],
+     "amb": "room",
+     "drone": 0.3,
+     "min": 3.0,
+     "ev": []
+    },
+    {
+     "c": "DaviClose",
+     "lines": [
+      2,
+      3
+     ],
+     "amb": "room",
+     "drone": 0.5,
+     "min": 3.0,
+     "ev": [],
+     "props": {
+      "arm": true
+     }
+    },
+    {
+     "c": "DoorCrack",
+     "lines": [
+      4,
+      5
+     ],
+     "amb": "wind",
+     "drone": 0.5,
+     "min": 3.0,
+     "ev": [
+      [
+       "door",
+       0.0
+      ]
+     ]
+    },
+    {
+     "c": "WindowShadow",
+     "lines": [
+      6
+     ],
+     "amb": "wind_in",
+     "drone": 0.8,
+     "min": 4.0,
+     "ev": [
+      [
+       "bells",
+       0.3
+      ],
+      [
+       "heart",
+       "mid"
+      ]
+     ]
+    },
+    {
+     "c": "BirchDoor",
+     "lines": [
+      7
+     ],
+     "amb": "wind",
+     "drone": 0.7,
+     "min": 3.5,
+     "ev": [
+      [
+       "hit",
+       0.1
+      ]
+     ]
+    }
+   ]
+  },
+  "3": {
+   "title": "O aviso",
+   "next": "PARTE 4 AMANHÃ",
+   "lines": [
+    [
+     "narr",
+     "Alguém amarrou um galho de bétula na porta da Clara. Na vila, isso quer dizer: você é a *próxima*.",
+     "tense, low"
+    ],
+    [
+     "narr",
+     "Ela foi direto falar com o prefeito, o seu Otto.",
+     "softly"
+    ],
+    [
+     "otto",
+     "É só tradição, professora. Aqui a gente cuida das nossas crianças.",
+     "warm, smiling, slow"
+    ],
+    [
+     "narr",
+     "Ele sorriu o tempo todo. Até quando ela perguntou do menino.",
+     "tense"
+    ],
+    [
+     "narr",
+     "Na saída, a porta do celeiro estava aberta. Lá dentro, penduradas, as máscaras.",
+     "whispers"
+    ],
+    [
+     "narr",
+     "Chifres de bode de verdade. E o pelo duro de sangue *seco*.",
+     "whispers, horrified"
+    ],
+    [
+     "narr",
+     "No dia seguinte, a carteira do Davi estava vazia. Faltavam dois dias para a noite do Krampus.",
+     "tense"
+    ]
+   ],
+   "scenes": [
+    {
+     "c": "BirchDoor",
+     "lines": [
+      0
+     ],
+     "amb": "wind",
+     "drone": 0.6,
+     "min": 3.0,
+     "ev": []
+    },
+    {
+     "c": "OttoOffice",
+     "lines": [
+      1,
+      2
+     ],
+     "amb": "room",
+     "drone": 0.3,
+     "min": 3.0,
+     "ev": []
+    },
+    {
+     "c": "OttoOffice",
+     "lines": [
+      3
+     ],
+     "amb": "room",
+     "drone": 0.6,
+     "min": 3.0,
+     "ev": [],
+     "props": {
+      "close": true
+     }
+    },
+    {
+     "c": "BarnMasks",
+     "lines": [
+      4
+     ],
+     "amb": "wind_in",
+     "drone": 0.7,
+     "min": 3.5,
+     "ev": [
+      [
+       "door",
+       0.0
+      ]
+     ]
+    },
+    {
+     "c": "MaskClose",
+     "lines": [
+      5
+     ],
+     "amb": "wind_in",
+     "drone": 0.9,
+     "min": 3.0,
+     "ev": [
+      [
+       "hit",
+       0.1
+      ]
+     ],
+     "props": {
+      "cold": true,
+      "blood": 1
+     }
+    },
+    {
+     "c": "Classroom",
+     "lines": [
+      6
+     ],
+     "amb": "room",
+     "drone": 0.7,
+     "min": 4.0,
+     "ev": [
+      [
+       "heart",
+       "mid"
+      ]
+     ],
+     "props": {
+      "empty": true
+     }
+    }
+   ]
+  },
+  "4": {
+   "title": "O porão",
+   "next": "PARTE 5 AMANHÃ",
+   "lines": [
+    [
+     "narr",
+     "O menino que o Krampus escolheu sumiu dois dias antes da noite do *Krampus*.",
+     "tense, low"
+    ],
+    [
+     "narr",
+     "A Clara procurou a tarde inteira. Achou o Davi no porão da escola. Tremendo de frio.",
+     "softly"
+    ],
+    [
+     "davi",
+     "Eu fugi. Se eu ficar em casa, ele me leva.",
+     "scared, whispering"
+    ],
+    [
+     "clara",
+     "Quem, Davi? Quem leva?",
+     "urgent, whispering"
+    ],
+    [
+     "davi",
+     "Meu pai. Ele veste a máscara todo ano.",
+     "whispering, crying"
+    ],
+    [
+     "narr",
+     "A votação não escolhe crianças levadas. Escolhe as que *falam*.",
+     "tense"
+    ],
+    [
+     "davi",
+     "Eu contei pra senhora. Agora a senhora também tá na lista.",
+     "whispers"
+    ],
+    [
+     "narr",
+     "Lá em cima, alguém abriu a porta da escola. E os sinos começaram.",
+     "whispers"
+    ]
+   ],
+   "scenes": [
+    {
+     "c": "MaskClose",
+     "lines": [
+      0
+     ],
+     "amb": "torches",
+     "drone": 0.7,
+     "min": 3.0,
+     "ev": [
+      [
+       "bells",
+       0.0
+      ]
+     ]
+    },
+    {
+     "c": "Basement",
+     "lines": [
+      1
+     ],
+     "amb": "room",
+     "drone": 0.4,
+     "min": 3.5,
+     "ev": []
+    },
+    {
+     "c": "DaviClose",
+     "lines": [
+      2
+     ],
+     "amb": "room",
+     "drone": 0.5,
+     "min": 3.0,
+     "ev": [],
+     "props": {
+      "dark": true
+     }
+    },
+    {
+     "c": "ClaraClose",
+     "lines": [
+      3
+     ],
+     "amb": "room",
+     "drone": 0.5,
+     "min": 2.5,
+     "ev": [],
+     "props": {
+      "dark": true
+     }
+    },
+    {
+     "c": "DaviClose",
+     "lines": [
+      4
+     ],
+     "amb": "room",
+     "drone": 0.6,
+     "min": 3.0,
+     "ev": [],
+     "props": {
+      "dark": true,
+      "tears": 1
+     }
+    },
+    {
+     "c": "Urn",
+     "lines": [
+      5
+     ],
+     "amb": "room",
+     "drone": 0.6,
+     "min": 3.0,
+     "ev": []
+    },
+    {
+     "c": "DaviClose",
+     "lines": [
+      6
+     ],
+     "amb": "room",
+     "drone": 0.7,
+     "min": 3.0,
+     "ev": [],
+     "props": {
+      "dark": true,
+      "zoom": [
+       1.15,
+       1.35
+      ]
+     }
+    },
+    {
+     "c": "Basement",
+     "lines": [
+      7
+     ],
+     "amb": "room",
+     "drone": 0.9,
+     "min": 4.0,
+     "ev": [
+      [
+       "door",
+       0.2
+      ],
+      [
+       "bells",
+       1.0
+      ]
+     ],
+     "props": {
+      "both": true
+     }
+    }
+   ]
+  },
+  "5": {
+   "title": "Os sinos",
+   "next": "PARTE 6 AMANHÃ",
+   "lines": [
+    [
+     "narr",
+     "A Clara escondeu um aluno no porão da escola. Agora tem sinos lá em *cima*.",
+     "tense, low"
+    ],
+    [
+     "narr",
+     "Três vultos de chifres. Correntes arrastando no assoalho. Um deles parou bem em cima do alçapão.",
+     "whispers"
+    ],
+    [
+     "hans",
+     "Eu sei que você tá aí, filho.",
+     "low, menacing, slow"
+    ],
+    [
+     "narr",
+     "A Clara tapou a boca do Davi. Pela fresta, viu a máscara se abaixar. E respirar fundo.",
+     "whispers"
+    ],
+    [
+     "narr",
+     "Os sinos se afastaram. A porta bateu.",
+     "softly"
+    ],
+    [
+     "clara",
+     "Amanhã, na noite do desfile, a vila inteira vai estar na rua. A gente foge pela ponte.",
+     "whispering, determined"
+    ],
+    [
+     "davi",
+     "Ninguém nunca chegou na ponte, professora.",
+     "quiet, afraid"
+    ]
+   ],
+   "scenes": [
+    {
+     "c": "Basement",
+     "lines": [
+      0
+     ],
+     "amb": "room",
+     "drone": 0.7,
+     "min": 3.0,
+     "ev": [
+      [
+       "bells",
+       0.0
+      ]
+     ],
+     "props": {
+      "both": true
+     }
+    },
+    {
+     "c": "TrapdoorPOV",
+     "lines": [
+      1
+     ],
+     "amb": "room",
+     "drone": 0.8,
+     "min": 3.5,
+     "ev": [
+      [
+       "chains",
+       0.2
+      ],
+      [
+       "steps",
+       0.6
+      ]
+     ]
+    },
+    {
+     "c": "MaskClose",
+     "lines": [
+      2
+     ],
+     "amb": "room",
+     "drone": 0.9,
+     "min": 3.0,
+     "ev": [],
+     "props": {
+      "breath": true
+     }
+    },
+    {
+     "c": "Basement",
+     "lines": [
+      3
+     ],
+     "amb": "room",
+     "drone": 0.8,
+     "min": 3.5,
+     "ev": [
+      [
+       "heart",
+       0.0
+      ]
+     ],
+     "props": {
+      "both": true
+     }
+    },
+    {
+     "c": "ClaraClose",
+     "lines": [
+      4
+     ],
+     "amb": "room",
+     "drone": 0.4,
+     "min": 3.0,
+     "ev": [
+      [
+       "bells_far",
+       0.0
+      ],
+      [
+       "door",
+       "mid"
+      ]
+     ],
+     "props": {
+      "dark": true
+     }
+    },
+    {
+     "c": "ClaraClose",
+     "lines": [
+      5
+     ],
+     "amb": "room",
+     "drone": 0.3,
+     "min": 3.0,
+     "ev": [],
+     "props": {
+      "dark": true,
+      "zoom": [
+       1.1,
+       1.25
+      ]
+     }
+    },
+    {
+     "c": "DaviClose",
+     "lines": [
+      6
+     ],
+     "amb": "room",
+     "drone": 0.7,
+     "min": 3.5,
+     "ev": [],
+     "props": {
+      "dark": true
+     }
+    }
+   ]
+  },
+  "6": {
+   "title": "A ponte",
+   "next": "PARTE 7 AMANHÃ",
+   "lines": [
+    [
+     "narr",
+     "Na noite do Krampus, ninguém sai de casa. A Clara saiu com uma criança no *colo*.",
+     "tense, low"
+    ],
+    [
+     "narr",
+     "Estrada da mata. Neblina. Atrás deles, os sinos do desfile cada vez mais longe.",
+     "softly"
+    ],
+    [
+     "narr",
+     "Até a curva da ponte.",
+     "whispers"
+    ],
+    [
+     "narr",
+     "Tochas. Dezenas de máscaras. A vila inteira esperando.",
+     "tense"
+    ],
+    [
+     "otto",
+     "Professora. Eu disse que a gente cuida das nossas crianças.",
+     "calm, smiling"
+    ],
+    [
+     "narr",
+     "O Otto abriu a cédula deste ano. Tinha dois nomes. Davi. E: a professora.",
+     "tense"
+    ],
+    [
+     "narr",
+     "A Clara reconheceu a letra do segundo nome. Era da Dona Ilse.",
+     "whispers"
+    ],
+    [
+     "narr",
+     "A mãe do Davi votou na *Clara*.",
+     "whispers, shocked"
+    ]
+   ],
+   "scenes": [
+    {
+     "c": "ForestRoad",
+     "lines": [
+      0
+     ],
+     "amb": "forest",
+     "drone": 0.6,
+     "min": 3.0,
+     "ev": [
+      [
+       "run",
+       0.0
+      ],
+      [
+       "bells_far",
+       0.5
+      ]
+     ]
+    },
+    {
+     "c": "ForestRoad",
+     "lines": [
+      1
+     ],
+     "amb": "forest",
+     "drone": 0.5,
+     "min": 3.0,
+     "ev": [
+      [
+       "run",
+       0.0
+      ]
+     ]
+    },
+    {
+     "c": "ForestRoad",
+     "lines": [
+      2
+     ],
+     "amb": "forest",
+     "drone": 0.8,
+     "min": 2.5,
+     "ev": [],
+     "props": {
+      "torches": 1
+     }
+    },
+    {
+     "c": "BridgeTorches",
+     "lines": [
+      3
+     ],
+     "amb": "torches",
+     "drone": 0.7,
+     "min": 3.0,
+     "ev": [
+      [
+       "bells",
+       0.2
+      ]
+     ]
+    },
+    {
+     "c": "OttoOffice",
+     "lines": [
+      4
+     ],
+     "amb": "torches",
+     "drone": 0.6,
+     "min": 3.0,
+     "ev": [],
+     "props": {
+      "torch": true
+     }
+    },
+    {
+     "c": "Ballot",
+     "lines": [
+      5
+     ],
+     "amb": "torches",
+     "drone": 0.7,
+     "min": 4.0,
+     "ev": []
+    },
+    {
+     "c": "DoorCrack",
+     "lines": [
+      6
+     ],
+     "amb": "torches",
+     "drone": 0.7,
+     "min": 3.0,
+     "ev": []
+    },
+    {
+     "c": "ClaraClose",
+     "lines": [
+      7
+     ],
+     "amb": "torches",
+     "drone": 0.9,
+     "min": 3.5,
+     "ev": [
+      [
+       "hit",
+       0.1
+      ]
+     ],
+     "props": {
+      "torch": true,
+      "zoom": [
+       1.1,
+       1.35
+      ]
+     }
+    }
+   ]
+  },
+  "7": {
+   "title": "Esse ano, eu votei",
+   "next": "FIM",
+   "lines": [
+    [
+     "narr",
+     "A vila inteira votou na Clara. Até a mãe do menino que ela tentou *salvar*.",
+     "tense, low"
+    ],
+    [
+     "narr",
+     "Levaram os dois pra clareira. Lá, o Otto explicou a única regra.",
+     "softly"
+    ],
+    [
+     "otto",
+     "Quem foi escolhido pode escrever outro nome. Se escrever, volta pra casa.",
+     "calm, slow"
+    ],
+    [
+     "narr",
+     "Ele entregou a caneta. O Davi apertou a mão dela.",
+     "whispers"
+    ],
+    [
+     "davi",
+     "Professora... a senhora vai escrever?",
+     "scared, whispering"
+    ],
+    [
+     "narr",
+     "Janeiro. Primeiro dia de aula. A Clara tirou a foto da turma.",
+     "softly"
+    ],
+    [
+     "narr",
+     "No canto, um rosto riscado.",
+     "whispers"
+    ],
+    [
+     "clara",
+     "Esse ano... eu votei.",
+     "quiet, broken"
+    ],
+    [
+     "narr",
+     "E você? Escreveria qual nome?",
+     "whispers"
+    ]
+   ],
+   "scenes": [
+    {
+     "c": "ClaraClose",
+     "lines": [
+      0
+     ],
+     "amb": "torches",
+     "drone": 0.7,
+     "min": 3.0,
+     "ev": [],
+     "props": {
+      "torch": true,
+      "tears": 1
+     }
+    },
+    {
+     "c": "Clearing",
+     "lines": [
+      1
+     ],
+     "amb": "torches",
+     "drone": 0.5,
+     "min": 3.5,
+     "ev": [
+      [
+       "bells",
+       0.3
+      ]
+     ]
+    },
+    {
+     "c": "OttoOffice",
+     "lines": [
+      2
+     ],
+     "amb": "torches",
+     "drone": 0.6,
+     "min": 3.0,
+     "ev": [],
+     "props": {
+      "torch": true,
+      "close": true
+     }
+    },
+    {
+     "c": "PenHand",
+     "lines": [
+      3
+     ],
+     "amb": "torches",
+     "drone": 0.7,
+     "min": 3.0,
+     "ev": []
+    },
+    {
+     "c": "DaviClose",
+     "lines": [
+      4
+     ],
+     "amb": "torches",
+     "drone": 0.8,
+     "min": 3.0,
+     "ev": [],
+     "props": {
+      "dark": true,
+      "tears": 1
+     }
+    },
+    {
+     "c": "ClassPhotos",
+     "lines": [
+      5
+     ],
+     "amb": "room",
+     "drone": 0.3,
+     "min": 3.5,
+     "ev": [],
+     "props": {
+      "years": [
+       "2022",
+       "2023",
+       "2024",
+       "2025",
+       "2026"
+      ],
+      "zoom": [
+       1.0,
+       1.3
+      ]
+     }
+    },
+    {
+     "c": "ClassPhotos",
+     "lines": [
+      6
+     ],
+     "amb": "room",
+     "drone": 0.8,
+     "min": 3.0,
+     "ev": [
+      [
+       "hit",
+       0.1
+      ]
+     ],
+     "props": {
+      "years": [
+       "2022",
+       "2023",
+       "2024",
+       "2025",
+       "2026"
+      ],
+      "zoom": [
+       1.4,
+       2.2
+      ],
+      "originY": "64%"
+     }
+    },
+    {
+     "c": "ClaraClose",
+     "lines": [
+      7
+     ],
+     "amb": "room",
+     "drone": 0.6,
+     "min": 3.0,
+     "ev": [],
+     "props": {
+      "zoom": [
+       1.1,
+       1.3
+      ]
+     }
+    },
+    {
+     "c": "PenHand",
+     "lines": [
+      8
+     ],
+     "amb": "torches",
+     "drone": 0.8,
+     "min": 3.5,
+     "ev": [
+      [
+       "pen",
+       0.4
+      ]
+     ],
+     "props": {
+      "write": true
+     }
+    }
+   ]
+  }
+ }
+}

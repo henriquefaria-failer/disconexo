@@ -2,12 +2,15 @@ import React from 'react';
 import {Composition} from 'remotion';
 import '@fontsource/oswald/500.css';
 import '@fontsource/oswald/600.css';
+import '@fontsource/caveat/600.css';
 import {Episode1, EP1_FRAMES} from './ep1/Episode';
 import {Avatar, Banner, Cover, LongThumb} from './brand/Brand';
 import {ScenePreview} from './assobio/ScenePreview';
 import {AssobioEpisode, episodeFrames} from './assobio/Episode';
 import {EVCover, EV_COVERS} from './elevoltou/Cover';
 import {EleVoltouPart, PARTS, partFrames} from './elevoltou/Episode';
+import {KrampusPart, PARTS as KR_PARTS, partFrames as krFrames} from './krampus/Episode';
+import {SCENES as KR_SCENES} from './krampus/scenes';
 import {SCENE_MAP as EV_SCENES} from './elevoltou/scenes';
 
 export const RemotionRoot: React.FC = () => (
@@ -34,6 +37,10 @@ export const RemotionRoot: React.FC = () => (
     {PARTS.map((part) => (
       <Composition key={`ev${part}`} id={`EleVoltou-P${part}`} component={EleVoltouPart} durationInFrames={partFrames(part)} fps={30} width={1080} height={1920} defaultProps={{part}} />
     ))}
+    {KR_PARTS.map((part) => (
+      <Composition key={`kr${part}`} id={`Krampus-P${part}`} component={KrampusPart} durationInFrames={krFrames(part)} fps={30} width={1080} height={1920} defaultProps={{part}} />
+    ))}
+    <Composition id="KR-Cena" component={({scene, dur, p}: {scene: string; dur: number; p: any}) => { const S = KR_SCENES[scene]; return <S dur={dur} p={p ?? {}} />; }} durationInFrames={150} fps={30} width={1080} height={1920} defaultProps={{scene: 'VillageFog', dur: 150, p: {}}} />
     <Composition id="EV-Cena" component={({scene, dur}: {scene: string; dur: number}) => { const S = EV_SCENES[scene]; return <S dur={dur} p={{}} />; }} durationInFrames={150} fps={30} width={1080} height={1920} defaultProps={{scene: 'KitchenDoor', dur: 150}} />
     <Composition id="Canal-Avatar" component={Avatar} durationInFrames={1} fps={30} width={800} height={800} />
     <Composition id="Canal-Banner" component={Banner} durationInFrames={1} fps={30} width={2560} height={1440} />
