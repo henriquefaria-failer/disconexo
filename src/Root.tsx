@@ -11,6 +11,7 @@ import {EVCover, EV_COVERS} from './elevoltou/Cover';
 import {EleVoltouPart, PARTS, partFrames} from './elevoltou/Episode';
 import {KrampusPart, PARTS as KR_PARTS, partFrames as krFrames} from './krampus/Episode';
 import {SCENES as KR_SCENES} from './krampus/scenes';
+import {KRCover, KR_COVERS} from './krampus/Cover';
 import {SCENE_MAP as EV_SCENES} from './elevoltou/scenes';
 
 export const RemotionRoot: React.FC = () => (
@@ -36,6 +37,9 @@ export const RemotionRoot: React.FC = () => (
     ))}
     {PARTS.map((part) => (
       <Composition key={`ev${part}`} id={`EleVoltou-P${part}`} component={EleVoltouPart} durationInFrames={partFrames(part)} fps={30} width={1080} height={1920} defaultProps={{part}} />
+    ))}
+    {Object.entries(KR_COVERS).map(([k, v]) => (
+      <Composition key={`krc${k}`} id={`Capa-KR-P${k}`} component={KRCover} durationInFrames={1} fps={30} width={1080} height={1920} defaultProps={v} />
     ))}
     {KR_PARTS.map((part) => (
       <Composition key={`kr${part}`} id={`Krampus-P${part}`} component={KrampusPart} durationInFrames={krFrames(part)} fps={30} width={1080} height={1920} defaultProps={{part}} />

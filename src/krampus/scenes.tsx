@@ -469,7 +469,7 @@ export const ClaraClose: React.FC<SceneProps> = ({dur, p}) => {
       <Svg>
         <rect width={W} height={H} fill={p.dark ? '#040507' : '#16110d'} />
         <circle cx={260} cy={800} r={700} fill={light} opacity={(p.dark ? 0.1 : 0.16) * glow(f)} style={{filter: 'blur(60px)'}} />
-        <ClaraFace eyes={p.eyes ?? 'normal'} mouth={p.mouth ?? 0} />
+        <ClaraFace eyes={p.eyes ?? 'normal'} mouth={p.mouth ?? -0.4} />
         <ellipse cx={760} cy={900} rx={260} ry={420} fill="#000" opacity={p.dark ? 0.55 : 0.35} style={{filter: 'blur(30px)'}} />
         {p.tears ? (
           <path d={`M432,${920} C428,${1000} 436,${1060} 432,${1120}`} stroke="#cfe0f0" strokeWidth={8} opacity={0.6} fill="none" />
@@ -482,13 +482,13 @@ export const ClaraClose: React.FC<SceneProps> = ({dur, p}) => {
 /** Davi; p.arm: manga puxada com hematomas; p.dark: porão; p.tears. */
 export const DaviClose: React.FC<SceneProps> = ({dur, p}) => {
   const f = useCurrentFrame();
-  const pull = interpolate(f, [dur * 0.15, dur * 0.5], [0, 1], {...clamp, easing: Easing.out(Easing.cubic)});
+  const pull = p.pulled ? 1 : interpolate(f, [dur * 0.15, dur * 0.5], [0, 1], {...clamp, easing: Easing.out(Easing.cubic)});
   return (
     <Camera duration={dur} zoom={p.zoom ?? [1.0, 1.15]} originY="50%">
       <Svg>
         <rect width={W} height={H} fill={p.dark ? '#040507' : '#1e1a16'} />
         <circle cx={300} cy={900} r={700} fill={p.dark ? '#c8d8f0' : '#a8b8c8'} opacity={0.12} style={{filter: 'blur(60px)'}} />
-        <DaviFace eyes={p.eyes ?? 'normal'} mouth={p.mouth ?? 0} />
+        <DaviFace eyes={p.eyes ?? 'normal'} mouth={p.mouth ?? -0.5} />
         {p.tears ? [-94, 94].map((dx, i) => <path key={i} d={`M${540 + dx},1010 C${536 + dx},1080 ${544 + dx},1140 ${540 + dx},1190`} stroke="#cfe0f0" strokeWidth={7} opacity={0.6} fill="none" />) : null}
         {p.arm ? (
           <g transform="translate(560,1600) rotate(-12)">
@@ -815,7 +815,7 @@ export const BridgeTorches: React.FC<SceneProps> = ({dur}) => {
 /** A cédula aberta: dois nomes em letras diferentes. p.reveal 0..1 escreve o segundo nome. */
 export const Ballot: React.FC<SceneProps> = ({dur, p}) => {
   const f = useCurrentFrame();
-  const second = interpolate(f, [dur * 0.35, dur * 0.65], [0, 1], clamp);
+  const second = p.full ? 1 : interpolate(f, [dur * 0.35, dur * 0.65], [0, 1], clamp);
   const blank = p.blank ?? false;
   return (
     <Camera duration={dur} zoom={[1.0, 1.3]} originY="50%">
