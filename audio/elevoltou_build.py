@@ -234,17 +234,24 @@ def mix(part):
         voice[a:b] += v[: b - a]
     # voz seca, sem reverb: o reverb embolava a voz e deixava abafado
     voice = voice * 1.6
-    talk = S.lp((np.abs(voice) > 0.01).astype(float), 3).clip(0, 1)
-    k = int(0.25 * SR)
-    talk = np.convolve(talk, np.ones(k) / k, mode='same').clip(0, 1)
+    # envelope de fala pelos intervalos das falas (rampa de 0,2 s), para abaixar a trilha por baixo da voz
+    talk = np.zeros(n)
+    for i, lt in tm['lines'].items():
+        talk = np.maximum(talk, win(lt['start'] - 0.1, lt['start'] + lt['dur'] + 0.1, 0.2))
     # trilha bem abaixo da voz e abrindo só nos silêncios
-    m = bed * 0.5 * (1 - 0.75 * talk)[:, None] + np.stack([voice, voice], axis=1)
+    m = bed * 0.5 * (1 - 0.92 * talk)[:, None] + np.stack([voice, voice], axis=1)
     m = m / np.abs(m).max() * 0.89
     os.makedirs('public/elevoltou', exist_ok=True)
     tmp = f'/tmp/elevoltou_p{part}_raw.wav'
     wavfile.write(tmp, SR, (m * 32767).astype(np.int16))
     out = f'public/elevoltou/p{part}_mix.wav'
-    subprocess.run(['ffmpeg', '-nostdin', '-y', '-loglevel', 'error', '-i', tmp, '-af', 'loudnorm=I=-16:TP=-1.5:LRA=14', '-ar', '48000', out],
+    # loudnorm em duas passadas, modo linear: só ganho, sem compressão dinâmica (o modo dinâmico "bombeava" a voz)
+    meas = subprocess.run(['ffmpeg', '-nostdin', '-hide_banner', '-i', tmp, '-af', 'loudnorm=I=-16:TP=-1.5:LRA=20:print_format=json', '-f', 'null', '-'],
+                          capture_output=True, text=True, stdin=subprocess.DEVNULL).stderr
+    js = json.loads(meas[meas.rindex('{'):meas.rindex('}') + 1])
+    af = ('loudnorm=I=-16:TP=-1.5:LRA=20:linear=true:measured_I={input_i}:measured_TP={input_tp}:measured_LRA={input_lra}'
+          ':measured_thresh={input_thresh}:offset={target_offset}').format(**js)
+    subprocess.run(['ffmpeg', '-nostdin', '-y', '-loglevel', 'error', '-i', tmp, '-af', af, '-ar', '48000', out],
                    check=True, stdin=subprocess.DEVNULL)
     print('ok', out)
 
