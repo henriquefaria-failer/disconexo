@@ -333,6 +333,129 @@
      "Olho verde no flash? Senta aqui, menina.",
      "serious, slow"
     ]
+   ],
+   "scenes": [
+    {
+     "c": "SelfieEyes",
+     "lines": [
+      0
+     ],
+     "amb": "day",
+     "drone": 0.8,
+     "min": 3.0,
+     "props": {
+      "hook": true,
+      "zoom": [
+       1.0,
+       1.3
+      ]
+     },
+     "ev": [
+      [
+       "shutter",
+       0.0
+      ],
+      [
+       "hit",
+       0.3
+      ]
+     ]
+    },
+    {
+     "c": "LunchSelfie",
+     "lines": [
+      1
+     ],
+     "amb": "day",
+     "drone": 0.3,
+     "min": 3.2,
+     "ev": [
+      [
+       "shutter",
+       "mid"
+      ]
+     ]
+    },
+    {
+     "c": "SelfieEyes",
+     "lines": [
+      2
+     ],
+     "amb": "day",
+     "drone": 0.9,
+     "min": 3.0,
+     "props": {
+      "zoom": [
+       1.4,
+       2.4
+      ]
+     },
+     "ev": []
+    },
+    {
+     "c": "TeoClose",
+     "lines": [
+      3
+     ],
+     "amb": "day",
+     "drone": 0.2,
+     "min": 2.6,
+     "ev": []
+    },
+    {
+     "c": "FatherLook",
+     "lines": [
+      4
+     ],
+     "amb": "day",
+     "drone": 0.8,
+     "min": 3.8,
+     "ev": []
+    },
+    {
+     "c": "RunToNeighbor",
+     "lines": [
+      5
+     ],
+     "amb": "dawn",
+     "drone": 0.4,
+     "min": 3.4,
+     "ev": [
+      [
+       "run",
+       0.2
+      ]
+     ]
+    },
+    {
+     "c": "RamonaKitchen",
+     "lines": [
+      6
+     ],
+     "amb": "day",
+     "drone": 0.7,
+     "min": 3.0,
+     "ev": []
+    },
+    {
+     "c": "SelfieEyes",
+     "lines": [],
+     "amb": "day",
+     "drone": 1.0,
+     "min": 1.8,
+     "props": {
+      "zoom": [
+       2.2,
+       2.6
+      ]
+     },
+     "ev": [
+      [
+       "hit",
+       0.0
+      ]
+     ]
+    }
    ]
   },
   "4": {

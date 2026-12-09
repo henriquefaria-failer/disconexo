@@ -609,6 +609,265 @@ export const PhoneHand: React.FC<SceneProps> = ({dur}) => {
   );
 };
 
+
+/* =============================================================== PARTE 3 */
+
+/** Rosto simples de frente. eyes: 'normal' | 'shadow' | 'glow' | 'closed'. */
+const Face: React.FC<{x: number; y: number; r: number; skin: string; hair: string; eyes?: string; long?: boolean; mouth?: number; wash?: number}> = ({
+  x,
+  y,
+  r,
+  skin,
+  hair,
+  eyes = 'normal',
+  long = false,
+  mouth = 0,
+  wash = 0,
+}) => (
+  <g transform={`translate(${x},${y}) scale(${r / 100})`}>
+    {long ? <path d="M-104,-40 C-130,80 -120,200 -90,260 L90,260 C120,200 130,80 104,-40 Z" fill={hair} /> : null}
+    <ellipse cx={0} cy={0} rx={92} ry={112} fill={skin} />
+    <path d="M-96,-20 C-104,-130 104,-140 98,-16 C70,-80 -60,-86 -96,-20 Z" fill={hair} />
+    {eyes === 'normal' || eyes === 'glow' ? (
+      <g>
+        <ellipse cx={-36} cy={-4} rx={17} ry={9} fill="#f2e8da" />
+        <ellipse cx={36} cy={-4} rx={17} ry={9} fill="#f2e8da" />
+        <circle cx={-36} cy={-4} r={6} fill="#1a0f0a" />
+        <circle cx={36} cy={-4} r={6} fill="#1a0f0a" />
+      </g>
+    ) : null}
+    {eyes === 'shadow' ? <rect x={-70} y={-24} width={140} height={40} rx={18} fill="#000" opacity={0.75} /> : null}
+    {eyes === 'closed' ? <path d="M-52,-2 C-40,6 -30,6 -20,-2 M20,-2 C30,6 40,6 52,-2" stroke="#1a0f0a" strokeWidth={4} fill="none" /> : null}
+    <path d="M-50,-30 L-20,-28 M20,-28 L50,-30" stroke={hair} strokeWidth={6} strokeLinecap="round" />
+    <path d={`M-26,58 C-10,${64 + mouth * 14} 10,${64 + mouth * 14} 26,58`} stroke="#5a2a1c" strokeWidth={5} fill="none" strokeLinecap="round" />
+    {wash > 0 ? (
+      <g>
+        <defs>
+          <radialGradient id={`wash${x}_${y}`} cx="50%" cy="45%" r="55%">
+            <stop offset="0%" stopColor="#fffaf0" stopOpacity={wash} />
+            <stop offset="60%" stopColor="#fff4e0" stopOpacity={wash * 0.6} />
+            <stop offset="100%" stopColor="#fff4e0" stopOpacity={0} />
+          </radialGradient>
+        </defs>
+        <ellipse cx={0} cy={0} rx={110} ry={130} fill={`url(#wash${x}_${y})`} />
+      </g>
+    ) : null}
+    {eyes === 'glow' ? (
+      <g>
+        <ellipse cx={-36} cy={-4} rx={22} ry={13} fill="#1fd45a" />
+        <ellipse cx={36} cy={-4} rx={22} ry={13} fill="#1fd45a" />
+        <ellipse cx={-36} cy={-4} rx={9} ry={6} fill="#d8ffe0" />
+        <ellipse cx={36} cy={-4} rx={9} ry={6} fill="#d8ffe0" />
+        <ellipse cx={-36} cy={-4} rx={3} ry={10} fill="#04200c" />
+        <ellipse cx={36} cy={-4} rx={3} ry={10} fill="#04200c" />
+        <ellipse cx={-36} cy={-4} rx={48} ry={34} fill="#7dff9a" opacity={0.25} style={{filter: 'blur(8px)'}} />
+        <ellipse cx={36} cy={-4} rx={48} ry={34} fill="#7dff9a" opacity={0.25} style={{filter: 'blur(8px)'}} />
+      </g>
+    ) : null}
+  </g>
+);
+
+/** A selfie com flash. A Júlia está no centro, lavada pelo flash; o rosto do pai, atrás, na sombra.
+ *  Os olhos verdes ficam no centro: parecem de qualquer um. reveal 0..1 tira o flash do rosto dela (parte 7). */
+export const Selfie: React.FC<{reveal?: number}> = ({reveal = 0}) => (
+  <g>
+    <rect x={0} y={0} width={W} height={H} fill="#3a2818" />
+    {new Array(16).fill(0).map((_, i) => (
+      <rect key={i} x={i * 76} y={0} width={74} height={H} fill={i % 2 ? '#2e2014' : '#2a1c12'} />
+    ))}
+    {/* pai atrás, rosto na sombra */}
+    <path d="M300,1920 C300,1400 420,1250 620,1230 C820,1250 940,1400 940,1920 Z" fill="#2e3a2e" />
+    <Face x={640} y={840} r={260} skin="#5a3a28" hair="#120a06" eyes="shadow" />
+    {/* Téo à esquerda */}
+    <path d="M-40,1920 C-40,1600 40,1480 210,1470 C380,1480 440,1600 440,1920 Z" fill="#c4a23a" />
+    <Face x={210} y={1230} r={190} skin="#8a5a3c" hair="#1a0f0a" mouth={1} wash={0.25} />
+    {/* Júlia no centro, mais perto: o flash estoura o rosto dela */}
+    <path d="M260,1920 C260,1640 380,1560 540,1550 C700,1560 820,1640 820,1920 Z" fill="#3f5a6e" />
+    <Face x={540} y={1180} r={300} skin="#8a5a3c" hair="#1a0f0a" long eyes="glow" wash={0.55 * (1 - reveal)} />
+    {/* brilho geral do flash */}
+    <ellipse cx={540} cy={1100} rx={700} ry={800} fill="#fff6e6" opacity={0.18 * (1 - reveal)} style={{filter: "blur(80px)"}} />
+  </g>
+);
+
+/* 1. gancho: a foto com flash, olhos de bicho */
+export const SelfieEyes: React.FC<SceneProps> = ({dur, p}) => {
+  const f = useCurrentFrame();
+  const fl = interpolate(f, [0, 3, 10], [1, 1, 0], clamp);
+  return (
+    <Camera duration={dur} zoom={p.zoom ?? [1.0, 1.35]} originY="60%">
+      <AbsoluteFill style={{background: '#000'}} />
+      <Svg>
+        <Selfie reveal={p.reveal ?? 0} />
+        {/* moldura de tela de celular */}
+        <rect x={0} y={0} width={W} height={H} fill="none" stroke="#000" strokeWidth={36} />
+      </Svg>
+      <AbsoluteFill style={{background: '#fff', opacity: p.hook ? fl : 0}} />
+    </Camera>
+  );
+};
+
+/* 2. no almoço: a Júlia levanta o celular, o flash dispara */
+export const LunchSelfie: React.FC<SceneProps> = ({dur}) => {
+  const f = useCurrentFrame();
+  const at = Math.floor(dur * 0.55);
+  const fl = interpolate(f, [at, at + 2, at + 10], [0, 1, 0], clamp);
+  return (
+    <Camera duration={dur} zoom={[1.0, 1.1]} originY="50%">
+      <AbsoluteFill style={{background: '#2a1d12'}} />
+      <Svg>
+        {new Array(16).fill(0).map((_, i) => (
+          <rect key={i} x={i * 76} y={0} width={74} height={H} fill={i % 2 ? '#3a2818' : '#352415'} />
+        ))}
+        <rect x={680} y={380} width={300} height={320} fill="#f1d9a6" />
+        <path d="M830,380 L830,700 M680,540 L980,540" stroke="#2a1d12" strokeWidth={12} />
+        <rect x={40} y={1300} width={1000} height={50} fill="#4a3220" />
+        <ellipse cx={540} cy={1290} rx={120} ry={20} fill="#c8954e" />
+        {/* pai à direita, olhando pra câmera; Téo à esquerda; Júlia no meio com o braço erguido */}
+        <path d="M640,1300 C640,1060 700,980 820,970 C940,980 1000,1060 1000,1300 Z" fill="#3a4a3a" />
+        <Face x={820} y={860} r={110} skin="#8a5a3c" hair="#140c08" />
+        <path d="M80,1300 C80,1140 120,1080 220,1076 C320,1080 360,1140 360,1300 Z" fill="#c4a23a" />
+        <Face x={220} y={980} r={86} skin="#8a5a3c" hair="#1a0f0a" mouth={1} />
+        <path d="M380,1300 C380,1090 430,1030 530,1024 C630,1030 680,1090 680,1300 Z" fill="#3f5a6e" />
+        <Face x={530} y={910} r={100} skin="#8a5a3c" hair="#1a0f0a" long />
+        <path d="M620,1060 C680,960 700,860 680,720" stroke="#8a5a3c" strokeWidth={34} strokeLinecap="round" fill="none" />
+        <rect x={640} y={600} width={90} height={160} rx={14} fill="#0b0c0f" />
+        <circle cx={685} cy={630} r={10} fill="#fff6d8" opacity={0.4 + fl * 0.6} />
+      </Svg>
+      <AbsoluteFill style={{background: '#fff', opacity: fl * 0.85}} />
+    </Camera>
+  );
+};
+
+/* 3. "Que foto feia, Ju. Apaga." */
+export const TeoClose: React.FC<SceneProps> = ({dur}) => (
+  <Camera duration={dur} zoom={[1.05, 1.12]}>
+    <AbsoluteFill style={{background: '#352415'}} />
+    <Svg>
+      {new Array(16).fill(0).map((_, i) => (
+        <rect key={i} x={i * 76} y={0} width={74} height={H} fill={i % 2 ? '#3a2818' : '#352415'} />
+      ))}
+      <path d="M140,1920 C140,1460 300,1300 540,1290 C780,1300 940,1460 940,1920 Z" fill="#c4a23a" />
+      <Face x={540} y={980} r={290} skin="#8a5a3c" hair="#1a0f0a" mouth={-0.6} />
+    </Svg>
+  </Camera>
+);
+
+/* 4. o pai olha o celular, depois olha pra ela, e não diz nada */
+export const FatherLook: React.FC<SceneProps> = ({dur}) => {
+  const f = useCurrentFrame();
+  const up = interpolate(f, [dur * 0.35, dur * 0.5], [0, 1], clamp);
+  return (
+    <Camera duration={dur} zoom={[1.0, 1.25]} originY="45%">
+      <AbsoluteFill style={{background: '#352415'}} />
+      <Svg>
+        {new Array(16).fill(0).map((_, i) => (
+          <rect key={i} x={i * 76} y={0} width={74} height={H} fill={i % 2 ? '#3a2818' : '#352415'} />
+        ))}
+        <path d="M120,1920 C120,1400 300,1250 540,1240 C780,1250 960,1400 960,1920 Z" fill="#3a4a3a" />
+        <g transform="translate(540,880) scale(3)">
+          <ellipse cx={0} cy={0} rx={92} ry={112} fill="#8a5a3c" />
+          <path d="M-96,-20 C-104,-130 104,-140 98,-16 C70,-80 -60,-86 -96,-20 Z" fill="#140c08" />
+          <path d="M-50,-30 L-20,-28 M20,-28 L50,-30" stroke="#140c08" strokeWidth={6} strokeLinecap="round" />
+          <ellipse cx={-36} cy={-4} rx={17} ry={9 * (0.6 + up * 0.4)} fill="#f2e8da" />
+          <ellipse cx={36} cy={-4} rx={17} ry={9 * (0.6 + up * 0.4)} fill="#f2e8da" />
+          <circle cx={-36} cy={-4 + (1 - up) * 5} r={6} fill="#1a0f0a" />
+          <circle cx={36} cy={-4 + (1 - up) * 5} r={6} fill="#1a0f0a" />
+          <path d="M-22,58 L22,58" stroke="#5a2a1c" strokeWidth={5} strokeLinecap="round" />
+        </g>
+        {/* celular na mão dele, embaixo */}
+        <g opacity={1 - up}>
+          <rect x={430} y={1600} width={220} height={320} rx={20} fill="#0b0c0f" />
+          <rect x={444} y={1614} width={192} height={292} fill="#e9dcc6" />
+          <circle cx={520} cy={1720} r={10} fill="#7dff9a" />
+          <circle cx={560} cy={1720} r={10} fill="#7dff9a" />
+        </g>
+      </Svg>
+    </Camera>
+  );
+};
+
+/* 5. a Júlia corre pela estrada de terra até a casa da Dona Ramona */
+export const RunToNeighbor: React.FC<SceneProps> = ({dur}) => {
+  const f = useCurrentFrame();
+  const x = interpolate(f, [0, dur], [-200, 700]);
+  const leg = Math.sin(f / 2.5);
+  return (
+    <AbsoluteFill style={{background: '#9ab0c0'}}>
+      <Svg>
+        <defs>
+          <linearGradient id="noonSky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#7d98b0" />
+            <stop offset="100%" stopColor="#d8d0bc" />
+          </linearGradient>
+        </defs>
+        <rect width={W} height={1150} fill="url(#noonSky)" />
+        <path d="M0,1000 C200,940 400,990 600,950 C800,920 950,960 1080,940 L1080,1200 L0,1200 Z" fill="#3e5a3a" />
+        {/* casa de palafita da vizinha, ao fundo à direita */}
+        <g transform="translate(860,1150)">
+          <rect x={-150} y={-40} width={14} height={40} fill="#2a1c12" />
+          <rect x={136} y={-40} width={14} height={40} fill="#2a1c12" />
+          <rect x={-170} y={-260} width={340} height={220} fill="#6a4a30" />
+          <path d="M-200,-250 L0,-380 L200,-250 Z" fill="#3a2a1c" />
+          <rect x={-40} y={-200} width={80} height={160} fill="#1a110a" />
+        </g>
+        <rect y={1150} width={W} height={770} fill="#7a6248" />
+        <path d="M0,1300 C300,1260 700,1320 1080,1280 L1080,1500 C700,1540 300,1480 0,1520 Z" fill="#9a7c5a" />
+        {/* Júlia correndo, de lado */}
+        <g transform={`translate(${x},1460)`}>
+          <path d={`M-10,-300 L${-60 + leg * 50},0 M10,-300 L${60 - leg * 50},0`} stroke="#1a1d26" strokeWidth={34} strokeLinecap="round" />
+          <path d="M-60,-300 C-70,-420 -50,-520 0,-540 C60,-520 70,-420 60,-300 Z" fill="#3f5a6e" />
+          <path d={`M30,-500 L${90 - leg * 30},-380 M-30,-500 L${-90 + leg * 30},-380`} stroke="#8a5a3c" strokeWidth={22} strokeLinecap="round" />
+          <ellipse cx={10} cy={-600} rx={48} ry={56} fill="#8a5a3c" />
+          <path d="M-40,-620 C-36,-670 50,-680 58,-618 C30,-640 -10,-640 -40,-620 Z" fill="#1a0f0a" />
+          <path d={`M-40,-620 C-90,-600 ${-130 - leg * 10},-560 ${-150 - leg * 10},-500 C-100,-540 -60,-560 -36,-580 Z`} fill="#1a0f0a" />
+        </g>
+      </Svg>
+    </AbsoluteFill>
+  );
+};
+
+/* 6. Dona Ramona, séria: "Olho verde no flash? Senta aqui, menina." */
+export const RamonaKitchen: React.FC<SceneProps> = ({dur}) => {
+  const f = useCurrentFrame();
+  const steam = (f / 20) % 1;
+  return (
+    <Camera duration={dur} zoom={[1.0, 1.15]} originY="45%">
+      <AbsoluteFill style={{background: '#1e140c'}} />
+      <Svg>
+        {new Array(16).fill(0).map((_, i) => (
+          <rect key={i} x={i * 76} y={0} width={74} height={H} fill={i % 2 ? '#2a1c12' : '#241810'} />
+        ))}
+        {/* fogão a lenha com fogo */}
+        <rect x={40} y={1150} width={360} height={260} fill="#3a2a1c" />
+        <rect x={100} y={1250} width={120} height={80} fill="#e8a23a" opacity={0.75 + Math.sin(f / 2) * 0.15} />
+        <ellipse cx={220} cy={1250} rx={300} ry={300} fill="#e8a23a" opacity={0.12} style={{filter: 'blur(40px)'}} />
+        <rect x={250} y={1100} width={100} height={60} rx={10} fill="#1a1410" />
+        <path d={`M280,${1090 - steam * 80} C270,${1060 - steam * 80} 300,${1040 - steam * 80} 290,${1010 - steam * 80}`} stroke="#d8cdb8" strokeWidth={6} opacity={0.4 * (1 - steam)} fill="none" />
+        {/* ervas penduradas */}
+        {new Array(5).fill(0).map((_, i) => (
+          <path key={i} d={`M${560 + i * 60},300 L${560 + i * 60},420 C${540 + i * 60},460 ${580 + i * 60},480 ${560 + i * 60},520`} stroke="#4e6a3a" strokeWidth={10} fill="none" />
+        ))}
+        {/* Ramona, de frente, meio corpo */}
+        <path d="M300,1920 C300,1480 420,1340 660,1330 C900,1340 1020,1480 1020,1920 Z" fill="#6a3a4a" />
+        <path d="M520,1340 C600,1420 720,1420 800,1340" stroke="#d8cdb8" strokeWidth={10} fill="none" />
+        <g transform="translate(660,1060) scale(2.5)">
+          <path d="M-100,-30 C-110,60 -100,100 -80,120 L80,120 C100,100 110,60 100,-30 Z" fill="#cfc6b8" />
+          <ellipse cx={0} cy={0} rx={88} ry={108} fill="#7a5038" />
+          <path d="M-92,-30 C-100,-130 100,-140 96,-30 C70,-80 -60,-90 -92,-30 Z" fill="#d8d0c4" />
+          <circle cx={0} cy={-120} r={30} fill="#d8d0c4" />
+          <path d="M-60,30 C-50,40 -40,40 -30,30 M30,30 C40,40 50,40 60,30 M-50,70 L-40,74 M40,74 L50,70" stroke="#4a2a1c" strokeWidth={3} fill="none" />
+          <ellipse cx={-36} cy={-4} rx={15} ry={7} fill="#efe4d2" />
+          <ellipse cx={36} cy={-4} rx={15} ry={7} fill="#efe4d2" />
+          <circle cx={-36} cy={-4} r={5.5} fill="#1a0f0a" />
+          <circle cx={36} cy={-4} r={5.5} fill="#1a0f0a" />
+          <path d="M-52,-26 L-20,-22 M20,-22 L52,-26" stroke="#9a9086" strokeWidth={5} strokeLinecap="round" />
+          <path d="M-22,62 C-10,58 10,58 22,62" stroke="#4a2418" strokeWidth={4} fill="none" />
+        </g>
+      </Svg>
+    </Camera>
+  );
+};
+
 /* ------------------------------------------------ cartela final */
 export const SCENE_MAP: Record<string, React.FC<SceneProps>> = {
   KitchenDoor,
@@ -624,5 +883,11 @@ export const SCENE_MAP: Record<string, React.FC<SceneProps>> = {
   SunriseVigil,
   Breakfast,
   PhoneHand,
+  SelfieEyes,
+  LunchSelfie,
+  TeoClose,
+  FatherLook,
+  RunToNeighbor,
+  RamonaKitchen,
 };
 export {INK};
