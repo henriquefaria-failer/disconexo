@@ -43,6 +43,24 @@ def order_of(who):
 
 
 # ------------------------------------------------------------------ split
+def bark(rng, length):
+    """Latidos de cachorro: rajadas curtas com tom caindo e ruído, a cada ~0,45 s."""
+    n = int(length * SR)
+    out = np.zeros(n)
+    t0 = 0.0
+    while t0 < length - 0.3:
+        L = int(0.16 * SR)
+        tt = S.t_of(L)
+        f0 = 620 - tt * 1400 + rng.uniform(-40, 40)
+        ph = 2 * np.pi * np.cumsum(f0) / SR
+        tone = np.sign(np.sin(ph)) * 0.4 + np.sin(2 * ph) * 0.3
+        burst = (tone + S.bp(rng.standard_normal(L), 400, 3000) * 0.8) * np.sin(np.pi * tt / 0.16) ** 0.5
+        i = int(t0 * SR)
+        out[i:i + L] += S.lp(burst, 3500)[: n - i] * 0.6
+        t0 += 0.35 + rng.uniform(0, 0.25)
+    return out
+
+
 def split(rawdir):
     os.makedirs('public/elevoltou/voice', exist_ok=True)
     for who in DATA['voices']:
@@ -182,6 +200,8 @@ def mix(part):
         'rain_in': np.stack([S.lp(r[:, 0], 3000), S.lp(r[:, 1], 3000)], axis=1) * 0.35,
         'river': river + S.frogs(n, rng, 3.0) * 0.4,
         'dawn': S.birds(n, rng, 2.5) * 0.5 + S.river(n, rng, 0.12),
+        'night': S.crickets(n, rng) * 0.5 + S.river(n, rng, 0.15) + S.frogs(n, rng, 4.0) * 0.25,
+        'night_in': np.stack([S.lp(c, 1800) for c in (S.crickets(n, rng) * 0.4).T], axis=1) + S.room_tone(n, rng) * 0.3,
         'day': np.stack([S.lp(c, 2500) for c in (S.birds(n, rng) * 0.6 + S.river(n, rng, 0.1)).T], axis=1) * 0.6,
     }
     bed = np.zeros((n, 2))
@@ -222,6 +242,14 @@ def mix(part):
                 place(click * 0.5, at, 0.8)
             elif kind == 'steps':
                 place(steps(rng, 7, max(0.4, (span - 1.2) / 7)), at, 0.9, 0.1)
+            elif kind == 'knock':
+                place(S.knock(rng, 3), at, 0.9, 0.0)
+            elif kind == 'bark':
+                place(bark(rng, min(4.0, span - 0.8)), at, 0.8, 0.3)
+            elif kind == 'splash':
+                L = int(1.2 * SR)
+                tt = S.t_of(L)
+                place(S.bp(rng.standard_normal(L), 250, 5000) * np.exp(-tt * 4) * 0.6, at, 0.8)
             elif kind == 'heart':
                 place(S.heartbeat(max(1.0, st['end'] - at + 0.6), 84), at, 0.9)
     # corte para a cartela: trovão seco e um rosnado grave no escuro

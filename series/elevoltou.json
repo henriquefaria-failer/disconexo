@@ -502,6 +502,138 @@
      "O *Téo*.",
      "breathless, terrified"
     ]
+   ],
+   "scenes": [
+    {
+     "c": "JaguarWoods",
+     "lines": [
+      0
+     ],
+     "amb": "night",
+     "drone": 0.9,
+     "min": 3.4,
+     "ev": [
+      [
+       "growl",
+       0.6
+      ]
+     ],
+     "props": {
+      "hook": true
+     }
+    },
+    {
+     "c": "RamonaKitchen",
+     "lines": [
+      1
+     ],
+     "amb": "day",
+     "drone": 0.4,
+     "min": 3.0,
+     "ev": []
+    },
+    {
+     "c": "ShadowWall",
+     "lines": [
+      2
+     ],
+     "amb": "day",
+     "drone": 0.7,
+     "min": 3.4,
+     "ev": []
+    },
+    {
+     "c": "RamonaKitchen",
+     "lines": [
+      3
+     ],
+     "amb": "day",
+     "drone": 0.8,
+     "min": 2.4,
+     "ev": [],
+     "props": {
+      "zoom": [
+       1.6,
+       1.9
+      ]
+     }
+    },
+    {
+     "c": "JuliaClose",
+     "lines": [
+      4
+     ],
+     "amb": "day",
+     "drone": 0.5,
+     "min": 2.4,
+     "ev": []
+    },
+    {
+     "c": "StormEdge",
+     "lines": [
+      5
+     ],
+     "amb": "storm",
+     "drone": 0.8,
+     "min": 3.6,
+     "ev": [
+      [
+       "thunder",
+       0.3
+      ]
+     ]
+    },
+    {
+     "c": "RamonaKitchen",
+     "lines": [
+      6
+     ],
+     "amb": "day",
+     "drone": 0.9,
+     "min": 3.0,
+     "ev": [],
+     "props": {
+      "zoom": [
+       1.9,
+       2.3
+      ]
+     }
+    },
+    {
+     "c": "JuliaClose",
+     "lines": [
+      7
+     ],
+     "amb": "day",
+     "drone": 0.6,
+     "min": 1.8,
+     "ev": [
+      [
+       "hit",
+       0.2
+      ]
+     ],
+     "props": {
+      "zoom": [
+       1.2,
+       1.45
+      ],
+      "mouth": -1
+     }
+    },
+    {
+     "c": "WatchedTeo",
+     "lines": [],
+     "amb": "day",
+     "drone": 0.9,
+     "min": 2.6,
+     "ev": [
+      [
+       "heart",
+       0.0
+      ]
+     ]
+    }
    ]
   },
   "5": {
@@ -553,6 +685,137 @@
      "Não dá mais pra *esperar*.",
      "low, decided"
     ]
+   ],
+   "scenes": [
+    {
+     "c": "LockedDoor",
+     "lines": [
+      0,
+      1
+     ],
+     "amb": "night_in",
+     "drone": 0.8,
+     "min": 5.0,
+     "ev": [
+      [
+       "knock",
+       0.05
+      ],
+      [
+       "knock",
+       "mid"
+      ]
+     ],
+     "props": {
+      "knocks": [
+       0.0,
+       0.5
+      ]
+     }
+    },
+    {
+     "c": "UnderBed",
+     "lines": [
+      2
+     ],
+     "amb": "night_in",
+     "drone": 0.5,
+     "min": 4.0,
+     "ev": []
+    },
+    {
+     "c": "BedHold",
+     "lines": [
+      3
+     ],
+     "amb": "night_in",
+     "drone": 0.6,
+     "min": 2.2,
+     "ev": []
+    },
+    {
+     "c": "LockedDoor",
+     "lines": [
+      4
+     ],
+     "amb": "night_in",
+     "drone": 0.8,
+     "min": 2.0,
+     "ev": [],
+     "props": {
+      "zoom": [
+       1.5,
+       1.7
+      ]
+     }
+    },
+    {
+     "c": "ColdHands",
+     "lines": [
+      5
+     ],
+     "amb": "night_in",
+     "drone": 0.8,
+     "min": 2.6,
+     "ev": [
+      [
+       "heart",
+       0.3
+      ]
+     ]
+    },
+    {
+     "c": "DogNight",
+     "lines": [
+      6
+     ],
+     "amb": "night",
+     "drone": 0.7,
+     "min": 3.4,
+     "ev": [
+      [
+       "bark",
+       0.1
+      ],
+      [
+       "hit",
+       "end"
+      ]
+     ]
+    },
+    {
+     "c": "DeadDogDawn",
+     "lines": [
+      7
+     ],
+     "amb": "dawn",
+     "drone": 0.6,
+     "min": 4.5,
+     "ev": []
+    },
+    {
+     "c": "FatherDawn",
+     "lines": [
+      8
+     ],
+     "amb": "dawn",
+     "drone": 0.9,
+     "min": 2.2,
+     "ev": []
+    },
+    {
+     "c": "BedHold",
+     "lines": [],
+     "amb": "night_in",
+     "drone": 0.9,
+     "min": 1.6,
+     "ev": [
+      [
+       "hit",
+       0.0
+      ]
+     ]
+    }
    ]
   },
   "6": {
@@ -599,6 +862,135 @@
      "Mas antes... olha a foto de *novo*.",
      "calm, slow"
     ]
+   ],
+   "scenes": [
+    {
+     "c": "GunPOV",
+     "lines": [
+      0
+     ],
+     "amb": "river",
+     "drone": 0.9,
+     "min": 3.0,
+     "ev": [
+      [
+       "hit",
+       0.2
+      ]
+     ],
+     "props": {
+      "hook": true
+     }
+    },
+    {
+     "c": "EmptyBed",
+     "lines": [
+      1
+     ],
+     "amb": "night_in",
+     "drone": 0.5,
+     "min": 3.6,
+     "ev": []
+    },
+    {
+     "c": "WindowView",
+     "lines": [
+      2
+     ],
+     "amb": "night_in",
+     "drone": 0.7,
+     "min": 3.0,
+     "ev": []
+    },
+    {
+     "c": "ForestRun",
+     "lines": [
+      3
+     ],
+     "amb": "night",
+     "drone": 0.8,
+     "min": 3.6,
+     "ev": [
+      [
+       "run",
+       0.1
+      ],
+      [
+       "heart",
+       0.4
+      ]
+     ]
+    },
+    {
+     "c": "GunPOV",
+     "lines": [
+      4
+     ],
+     "amb": "river",
+     "drone": 1.0,
+     "min": 2.6,
+     "ev": [],
+     "props": {
+      "zoom": [
+       1.25,
+       1.4
+      ],
+      "shake": 9
+     }
+    },
+    {
+     "c": "RiverStand",
+     "lines": [
+      5
+     ],
+     "amb": "river",
+     "drone": 0.7,
+     "min": 3.4,
+     "ev": []
+    },
+    {
+     "c": "FatherNight",
+     "lines": [
+      6
+     ],
+     "amb": "river",
+     "drone": 0.6,
+     "min": 2.0,
+     "ev": []
+    },
+    {
+     "c": "PhoneOffer",
+     "lines": [
+      7
+     ],
+     "amb": "river",
+     "drone": 0.8,
+     "min": 2.8,
+     "ev": []
+    },
+    {
+     "c": "SelfieEyes",
+     "lines": [],
+     "amb": "river",
+     "drone": 1.0,
+     "min": 1.8,
+     "ev": [
+      [
+       "shutter",
+       0.0
+      ],
+      [
+       "hit",
+       0.1
+      ]
+     ],
+     "props": {
+      "zoom": [
+       2.2,
+       2.6
+      ]
+     }
+    }
    ]
   },
   "7": {
@@ -650,6 +1042,167 @@
      "Dizem que, nas noites de tempestade, uma onça aparece na outra margem. E fica olhando a casa. Sem nunca *atravessar*.",
      "slow, low"
     ]
+   ],
+   "scenes": [
+    {
+     "c": "SelfieEyes",
+     "lines": [
+      0
+     ],
+     "amb": "river",
+     "drone": 0.9,
+     "min": 3.6,
+     "ev": [
+      [
+       "hit",
+       0.3
+      ]
+     ],
+     "props": {
+      "hook": true,
+      "reveal": [
+       0,
+       1
+      ],
+      "zoom": [
+       1.2,
+       1.6
+      ]
+     }
+    },
+    {
+     "c": "Montage",
+     "lines": [
+      1
+     ],
+     "amb": "river",
+     "drone": 0.9,
+     "min": 4.0,
+     "ev": [],
+     "props": {
+      "list": [
+       "DogTable",
+       "DoorwayPOV",
+       "ColdHands",
+       "DeadDogDawn"
+      ]
+     }
+    },
+    {
+     "c": "Underwater",
+     "lines": [
+      2
+     ],
+     "amb": "river",
+     "drone": 0.6,
+     "min": 4.0,
+     "ev": [
+      [
+       "splash",
+       0.1
+      ]
+     ]
+    },
+    {
+     "c": "FatherNight",
+     "lines": [
+      3
+     ],
+     "amb": "river",
+     "drone": 0.5,
+     "min": 3.0,
+     "ev": [],
+     "props": {
+      "tears": 1,
+      "mouth": -0.8
+     }
+    },
+    {
+     "c": "TeoClose",
+     "lines": [
+      4
+     ],
+     "amb": "river",
+     "drone": 0.4,
+     "min": 2.0,
+     "ev": [],
+     "props": {
+      "night": true
+     }
+    },
+    {
+     "c": "JuliaClose",
+     "lines": [
+      5
+     ],
+     "amb": "river",
+     "drone": 0.9,
+     "min": 2.6,
+     "ev": [
+      [
+       "heart",
+       0.2
+      ]
+     ],
+     "props": {
+      "night": true,
+      "glint": true,
+      "mouth": 0
+     }
+    },
+    {
+     "c": "JuliaClose",
+     "lines": [
+      6
+     ],
+     "amb": "river",
+     "drone": 0.6,
+     "min": 3.0,
+     "ev": [],
+     "props": {
+      "night": true,
+      "tears": 1,
+      "mouth": -0.8,
+      "zoom": [
+       1.1,
+       1.25
+      ]
+     }
+    },
+    {
+     "c": "IntoRiver",
+     "lines": [
+      7
+     ],
+     "amb": "river",
+     "drone": 0.5,
+     "min": 4.0,
+     "ev": [
+      [
+       "splash",
+       "mid"
+      ]
+     ]
+    },
+    {
+     "c": "FarBank",
+     "lines": [
+      8
+     ],
+     "amb": "storm",
+     "drone": 0.8,
+     "min": 6.0,
+     "ev": [
+      [
+       "thunder",
+       0.3
+      ],
+      [
+       "thunder",
+       "end"
+      ]
+     ]
+    }
    ]
   }
  }

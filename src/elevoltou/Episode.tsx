@@ -7,6 +7,11 @@ import DATA from '../../series/elevoltou.json';
 import t1 from './timing/p1.json';
 import t2 from './timing/p2.json';
 import t3 from './timing/p3.json';
+import t4 from './timing/p4.json';
+import t5 from './timing/p5.json';
+import t6 from './timing/p6.json';
+import t7 from './timing/p7.json';
+import {SCENE_MAP2} from './scenes2';
 
 type Timing = {
   scenes: {from: number; dur: number}[];
@@ -14,7 +19,7 @@ type Timing = {
   endFrom: number;
   total: number;
 };
-const TIMING: Record<string, Timing> = {'1': t1, '2': t2, '3': t3} as any;
+const TIMING: Record<string, Timing> = {'1': t1, '2': t2, '3': t3, '4': t4, '5': t5, '6': t6, '7': t7} as any;
 const D = DATA as any;
 const SPEAKER: Record<string, string> = {renato: 'Pai', teo: 'Téo', julia: 'Júlia', ramona: 'Dona Ramona'};
 
@@ -61,7 +66,7 @@ export const EleVoltouPart: React.FC<{part: string}> = ({part}) => {
     <AbsoluteFill style={{background: '#000'}}>
       <AbsoluteFill style={{filter: 'brightness(1.45) saturate(1.1)'}}>
       {e.scenes.map((sc: any, i: number) => {
-        const S = SCENE_MAP[sc.c];
+        const S = SCENE_MAP[sc.c] ?? SCENE_MAP2[sc.c];
         const st = tm.scenes[i];
         return (
           <Sequence key={i} from={st.from} durationInFrames={st.dur}>

@@ -5,8 +5,8 @@ import {Dog, Drips, INK, JuliaProfile, Renato, Teo} from './figures';
 
 export type SceneProps = {dur: number; p: Record<string, any>};
 
-const STORM = '#9fc3e6';
-const LAMP = '#e8a23a';
+export const STORM = '#9fc3e6';
+export const LAMP = '#e8a23a';
 const WOOD = ['#140d08', '#120b07'];
 
 /** Relâmpago: brilho (0..1) em quadros escolhidos, com rebatida dupla. */
@@ -19,7 +19,7 @@ export const flash = (f: number, at: number[]) =>
   }, 0);
 
 /** Chuva em diagonal. */
-const Rain: React.FC<{f: number; n?: number; o?: number; x?: number; y?: number; w?: number; h?: number}> = ({
+export const Rain: React.FC<{f: number; n?: number; o?: number; x?: number; y?: number; w?: number; h?: number}> = ({
   f,
   n = 90,
   o = 0.35,
@@ -38,7 +38,7 @@ const Rain: React.FC<{f: number; n?: number; o?: number; x?: number; y?: number;
   </g>
 );
 
-const Planks: React.FC<{x?: number; y?: number; w?: number; h?: number; vertical?: boolean}> = ({x = 0, y = 0, w = W, h = H, vertical = true}) => (
+export const Planks: React.FC<{x?: number; y?: number; w?: number; h?: number; vertical?: boolean}> = ({x = 0, y = 0, w = W, h = H, vertical = true}) => (
   <g>
     {new Array(16).fill(0).map((_, i) =>
       vertical ? (
@@ -368,7 +368,7 @@ export const WetSteps: React.FC<SceneProps> = ({dur}) => {
 /* =============================================================== PARTE 2 */
 
 /** Cama de criança com o Téo dormindo (cabeça no travesseiro, cobertor). */
-const KidBed: React.FC<{light?: string}> = ({light = STORM}) => (
+export const KidBed: React.FC<{light?: string}> = ({light = STORM}) => (
   <g>
     <rect x={-300} y={-40} width={600} height={180} rx={14} fill="#1a1d26" />
     <rect x={-320} y={-140} width={30} height={290} fill="#120c08" />
@@ -613,7 +613,7 @@ export const PhoneHand: React.FC<SceneProps> = ({dur}) => {
 /* =============================================================== PARTE 3 */
 
 /** Rosto simples de frente. eyes: 'normal' | 'shadow' | 'glow' | 'closed'. */
-const Face: React.FC<{x: number; y: number; r: number; skin: string; hair: string; eyes?: string; long?: boolean; mouth?: number; wash?: number}> = ({
+export const Face: React.FC<{x: number; y: number; r: number; skin: string; hair: string; eyes?: string; long?: boolean; mouth?: number; wash?: number}> = ({
   x,
   y,
   r,
@@ -697,7 +697,7 @@ export const SelfieEyes: React.FC<SceneProps> = ({dur, p}) => {
     <Camera duration={dur} zoom={p.zoom ?? [1.0, 1.35]} originY="60%">
       <AbsoluteFill style={{background: '#000'}} />
       <Svg>
-        <Selfie reveal={p.reveal ?? 0} />
+        <Selfie reveal={Array.isArray(p.reveal) ? interpolate(f, [dur * 0.25, dur * 0.75], p.reveal, clamp) : p.reveal ?? 0} />
         {/* moldura de tela de celular */}
         <rect x={0} y={0} width={W} height={H} fill="none" stroke="#000" strokeWidth={36} />
       </Svg>
@@ -739,15 +739,22 @@ export const LunchSelfie: React.FC<SceneProps> = ({dur}) => {
 };
 
 /* 3. "Que foto feia, Ju. Apaga." */
-export const TeoClose: React.FC<SceneProps> = ({dur}) => (
+export const TeoClose: React.FC<SceneProps> = ({dur, p}) => (
   <Camera duration={dur} zoom={[1.05, 1.12]}>
-    <AbsoluteFill style={{background: '#352415'}} />
+    <AbsoluteFill style={{background: p.night ? '#0a1018' : '#352415'}} />
     <Svg>
-      {new Array(16).fill(0).map((_, i) => (
+      {p.night ? null : new Array(16).fill(0).map((_, i) => (
         <rect key={i} x={i * 76} y={0} width={74} height={H} fill={i % 2 ? '#3a2818' : '#352415'} />
       ))}
-      <path d="M140,1920 C140,1460 300,1300 540,1290 C780,1300 940,1460 940,1920 Z" fill="#c4a23a" />
-      <Face x={540} y={980} r={290} skin="#8a5a3c" hair="#1a0f0a" mouth={-0.6} />
+      {p.night ? <ellipse cx={760} cy={600} rx={500} ry={420} fill="#bcd3ea" opacity={0.08} style={{filter: 'blur(60px)'}} /> : null}
+      <path d="M140,1920 C140,1460 300,1300 540,1290 C780,1300 940,1460 940,1920 Z" fill={p.night ? '#6a5a2a' : '#c4a23a'} />
+      <Face x={540} y={980} r={290} skin={p.night ? '#6e4a34' : '#8a5a3c'} hair="#1a0f0a" mouth={-0.6} />
+      {p.night ? (
+        <g>
+          <path d="M380,1010 C376,1060 384,1100 380,1140" stroke="#bcd3ea" strokeWidth={8} strokeLinecap="round" opacity={0.6} fill="none" />
+          <path d="M700,1010 C704,1050 698,1090 702,1120" stroke="#bcd3ea" strokeWidth={8} strokeLinecap="round" opacity={0.5} fill="none" />
+        </g>
+      ) : null}
     </Svg>
   </Camera>
 );
@@ -827,11 +834,11 @@ export const RunToNeighbor: React.FC<SceneProps> = ({dur}) => {
 };
 
 /* 6. Dona Ramona, séria: "Olho verde no flash? Senta aqui, menina." */
-export const RamonaKitchen: React.FC<SceneProps> = ({dur}) => {
+export const RamonaKitchen: React.FC<SceneProps> = ({dur, p}) => {
   const f = useCurrentFrame();
   const steam = (f / 20) % 1;
   return (
-    <Camera duration={dur} zoom={[1.0, 1.15]} originY="45%">
+    <Camera duration={dur} zoom={p.zoom ?? [1.0, 1.15]} originY={p.zoom ? '52%' : '45%'} x={p.zoom ? [-120 * p.zoom[0], -120 * p.zoom[1]] : [0, 0]}>
       <AbsoluteFill style={{background: '#1e140c'}} />
       <Svg>
         {new Array(16).fill(0).map((_, i) => (
