@@ -364,6 +364,251 @@ export const WetSteps: React.FC<SceneProps> = ({dur}) => {
   );
 };
 
+
+/* =============================================================== PARTE 2 */
+
+/** Cama de criança com o Téo dormindo (cabeça no travesseiro, cobertor). */
+const KidBed: React.FC<{light?: string}> = ({light = STORM}) => (
+  <g>
+    <rect x={-300} y={-40} width={600} height={180} rx={14} fill="#1a1d26" />
+    <rect x={-320} y={-140} width={30} height={290} fill="#120c08" />
+    <ellipse cx={-200} cy={-50} rx={100} ry={40} fill="#2a3242" />
+    <ellipse cx={-190} cy={-72} rx={46} ry={44} fill="#6e4a34" />
+    <path d="M-236,-80 C-230,-130 -150,-130 -146,-82 C-170,-100 -210,-104 -236,-80 Z" fill="#120a06" />
+    <path d="M-160,-70 L-146,-70" stroke="#2a160c" strokeWidth={3} />
+    <path d="M-150,-60 C-40,-90 160,-80 300,-40 L300,90 L-150,90 Z" fill="#3a5a7a" />
+    <path d="M-150,-60 C-40,-90 160,-80 300,-40" stroke={light} strokeWidth={3} opacity={0.5} fill="none" />
+    {/* dinossauro de pelúcia */}
+    <path d="M150,-70 C160,-110 200,-112 210,-80 L232,-90 L222,-66 C210,-54 170,-52 150,-70 Z" fill="#4e7a4a" />
+  </g>
+);
+
+/* 1. três da manhã: o pai ao lado da cama do Téo, com o facão */
+export const TeoRoomMachete: React.FC<SceneProps> = ({dur}) => {
+  const f = useCurrentFrame();
+  const lf = flash(f, [4, Math.floor(dur * 0.6)]);
+  return (
+    <Camera duration={dur} zoom={[1.0, 1.14]} originY="58%">
+      <AbsoluteFill style={{background: '#05070b'}} />
+      <Svg>
+        <Planks />
+        <rect width={W} height={H} fill="#05070b" opacity={0.45} />
+        {/* janela */}
+        <rect x={140} y={360} width={300} height={420} fill={`rgb(${30 + lf * 170},${46 + lf * 175},${66 + lf * 180})`} />
+        <Rain f={f} x={140} y={360} w={300} h={420} n={20} o={0.35} />
+        <path d="M290,360 L290,780 M140,570 L440,570" stroke="#0a0c10" strokeWidth={12} />
+        <path d="M140,780 L440,780 L760,1520 L240,1520 Z" fill={STORM} opacity={0.06 + lf * 0.22} />
+        {/* desenhos na parede */}
+        <rect x={560} y={520} width={120} height={90} fill="#cfc4ac" opacity={0.35} />
+        <rect x={700} y={480} width={100} height={130} fill="#cfc4ac" opacity={0.3} />
+        <rect y={1520} width={W} height={400} fill="#0d0806" />
+        <g transform="translate(470,1420)">
+          <KidBed />
+        </g>
+        {/* Renato parado, de pé, com o facão */}
+        <g transform="translate(820,1540) scale(1.05)">
+          <Renato rim={STORM} rimO={0.3 + lf * 0.7} machete />
+        </g>
+      </Svg>
+      <AbsoluteFill style={{background: '#cfe3f7', opacity: lf * 0.1, mixBlendMode: 'screen'}} />
+    </Camera>
+  );
+};
+
+/* 2. da porta, no escuro: ela vê tudo (o quadro ganha um tom esverdeado, nítido demais) */
+export const DoorwayPOV: React.FC<SceneProps> = ({dur}) => {
+  const f = useCurrentFrame();
+  const sight = interpolate(f, [10, 40], [0, 1], clamp);
+  return (
+    <Camera duration={dur} zoom={[1.18, 1.3]} originY="56%">
+      <AbsoluteFill style={{background: '#020303'}} />
+      <AbsoluteFill style={{filter: `brightness(${0.35 + sight * 0.9}) sepia(${sight * 0.6}) hue-rotate(${sight * 60}deg) saturate(${1 + sight * 0.8})`}}>
+        <Svg>
+          <Planks />
+          <rect y={1520} width={W} height={400} fill="#0d0806" />
+          <g transform="translate(470,1420)">
+            <KidBed light="#bfe6c8" />
+          </g>
+          <g transform="translate(820,1540) scale(1.05)">
+            <Renato rim="#bfe6c8" rimO={0.6} machete />
+          </g>
+        </Svg>
+      </AbsoluteFill>
+      {/* batente da porta em primeiro plano */}
+      <Svg>
+        <rect x={0} y={0} width={150} height={H} fill="#030202" />
+        <rect x={930} y={0} width={150} height={H} fill="#030202" />
+        <rect x={0} y={0} width={W} height={150} fill="#030202" />
+      </Svg>
+    </Camera>
+  );
+};
+
+/* 3. ele vira a cabeça pra ela, devagar. "Volta pra cama, Júlia." */
+export const FatherTurn: React.FC<SceneProps> = ({dur}) => {
+  const f = useCurrentFrame();
+  const turn = interpolate(f, [8, 60], [0, 1], {...clamp, easing: Easing.inOut(Easing.sin)});
+  const eyeX = interpolate(turn, [0, 1], [150, 0]);
+  return (
+    <Camera duration={dur} zoom={[1.0, 1.15]} originY="42%">
+      <AbsoluteFill style={{background: '#04060a'}} />
+      <Svg>
+        <defs>
+          <radialGradient id="ftLight" cx="0.85" cy="0.3" r="0.9">
+            <stop offset="0%" stopColor="#9fc3e6" stopOpacity={0.55} />
+            <stop offset="100%" stopColor="#9fc3e6" stopOpacity={0} />
+          </radialGradient>
+        </defs>
+        <rect width={W} height={H} fill="url(#ftLight)" />
+        <g transform="translate(540,900)">
+          <path d="M-430,760 C-390,520 -240,440 -120,420 L120,420 C240,440 390,520 430,760 L430,1100 L-430,1100 Z" fill="#06080c" />
+          <rect x={-90} y={280} width={180} height={180} fill="#06080c" />
+          {/* cabeça: de perfil (turn 0) para de frente (turn 1), achatando o nariz */}
+          <ellipse cx={0} cy={0} rx={230 - turn * 10} ry={310} fill="#0a0d12" />
+          <path d={`M${200 - turn * 190},-40 L${250 - turn * 230},60 L${200 - turn * 190},90`} fill="#0a0d12" stroke="#9fc3e6" strokeWidth={4} opacity={0.9} />
+          <path d={`M${-30 + eyeX},-30 C${0 + eyeX},-40 ${40 + eyeX},-40 ${60 + eyeX},-30`} stroke="#9fc3e6" strokeWidth={3} fill="none" opacity={0.4} />
+          {/* olhos aparecendo conforme ele vira */}
+          <ellipse cx={-90 + eyeX * 1.4} cy={-20} rx={34} ry={13} fill="#cfdbe6" opacity={0.15 + turn * 0.6} />
+          <ellipse cx={90 + eyeX * 0.6} cy={-20} rx={34} ry={13} fill="#cfdbe6" opacity={turn * 0.6} />
+          <circle cx={-90 + eyeX * 1.4} cy={-20} r={11} fill="#05070a" opacity={0.2 + turn * 0.8} />
+          <circle cx={90 + eyeX * 0.6} cy={-20} r={11} fill="#05070a" opacity={turn} />
+          <path d="M210,-120 C240,-40 240,80 200,180" stroke="#9fc3e6" strokeWidth={5} fill="none" opacity={0.6 * (1 - turn) + 0.2} />
+        </g>
+      </Svg>
+    </Camera>
+  );
+};
+
+/* 4. ele não saiu dali até o sol nascer: a luz da janela vai de azul a laranja */
+export const SunriseVigil: React.FC<SceneProps> = ({dur}) => {
+  const f = useCurrentFrame();
+  const t = interpolate(f, [0, dur], [0, 1], clamp);
+  const mix = (a: number[], b: number[]) => `rgb(${a.map((v, i) => Math.round(v + (b[i] - v) * t)).join(',')})`;
+  const sky = mix([30, 44, 64], [238, 168, 98]);
+  return (
+    <Camera duration={dur} zoom={[1.06, 1.0]} originY="60%">
+      <AbsoluteFill style={{background: mix([5, 7, 11], [40, 26, 16])}} />
+      <Svg>
+        <Planks />
+        <rect width={W} height={H} fill="#000" opacity={0.5 - t * 0.3} />
+        <rect x={140} y={360} width={300} height={420} fill={sky} />
+        <path d="M290,360 L290,780 M140,570 L440,570" stroke="#0a0c10" strokeWidth={12} />
+        <path d="M140,780 L440,780 L760,1520 L240,1520 Z" fill={sky} opacity={0.12 + t * 0.12} />
+        <rect y={1520} width={W} height={400} fill="#0d0806" />
+        <g transform="translate(470,1420)">
+          <KidBed light={sky} />
+        </g>
+        {/* cadeira com o pai sentado, facão no colo */}
+        <g transform="translate(830,1540)">
+          <rect x={-100} y={-300} width={20} height={300} fill="#120c08" />
+          <rect x={80} y={-300} width={20} height={300} fill="#120c08" />
+          <rect x={-110} y={-320} width={220} height={30} fill="#120c08" />
+          <rect x={80} y={-620} width={24} height={320} fill="#120c08" />
+          <path d="M-60,-330 L-40,-640 L60,-650 L70,-330 Z" fill={INK} />
+          <path d="M-80,-330 L-160,-330 L-170,0 L-130,0 L-120,-290 L-60,-290 Z" fill={INK} />
+          <ellipse cx={10} cy={-700} rx={50} ry={60} fill={INK} />
+          <path d="M-140,-340 L120,-360" stroke="#5d6670" strokeWidth={14} strokeLinecap="round" />
+          <path d="M-40,-640 C-20,-560 -10,-440 -20,-340" stroke={sky} strokeWidth={4} fill="none" opacity={0.5} />
+        </g>
+      </Svg>
+    </Camera>
+  );
+};
+
+/* 5. de manhã, na cozinha: como se nada tivesse acontecido. Mas o facão... */
+export const Breakfast: React.FC<SceneProps> = ({dur}) => {
+  const f = useCurrentFrame();
+  const DAYL = '#f1d9a6';
+  return (
+    <Camera duration={dur} zoom={[1.0, 1.32]} x={[0, -180]} y={[0, 120]} originY="45%">
+      <AbsoluteFill style={{background: '#2a1d12'}} />
+      <Svg>
+        {new Array(16).fill(0).map((_, i) => (
+          <rect key={i} x={i * 76} y={0} width={74} height={H} fill={i % 2 ? '#3a2818' : '#352415'} />
+        ))}
+        {/* janela de dia */}
+        <rect x={120} y={380} width={360} height={360} fill={DAYL} />
+        <path d="M300,380 L300,740 M120,560 L480,560" stroke="#2a1d12" strokeWidth={14} />
+        <path d="M120,740 L480,740 L700,1200 L0,1200 Z" fill={DAYL} opacity={0.12} />
+        {/* mesa */}
+        <rect x={60} y={1180} width={960} height={50} fill="#4a3220" />
+        <rect x={100} y={1230} width={40} height={500} fill="#2a1c12" />
+        <rect x={940} y={1230} width={40} height={500} fill="#2a1c12" />
+        {/* xícaras e pão */}
+        <rect x={250} y={1130} width={60} height={50} rx={8} fill="#d8cdb8" />
+        <rect x={420} y={1140} width={56} height={40} rx={8} fill="#b9573a" />
+        <ellipse cx={560} cy={1170} rx={70} ry={18} fill="#c8954e" />
+        {/* Téo comendo, à esquerda */}
+        <g transform="translate(300,1180)">
+          <ellipse cx={0} cy={-150} rx={60} ry={64} fill="#7a5038" />
+          <path d="M-60,-160 C-60,-226 60,-232 62,-158 C40,-190 -30,-196 -60,-160 Z" fill="#1a0f0a" />
+          <path d="M-80,0 C-80,-60 -60,-90 0,-90 C60,-90 80,-60 80,0 Z" fill="#c4a23a" />
+        </g>
+        {/* Renato de pé, à direita, olhando pra câmera (a Júlia), facão na mão */}
+        <g transform="translate(790,1180)">
+          <path d="M-120,0 C-130,-200 -110,-380 -80,-420 L80,-420 C110,-380 130,-200 120,0 Z" fill="#3a4a3a" />
+          <rect x={-26} y={-470} width={52} height={60} fill="#7a5038" />
+          <ellipse cx={0} cy={-540} rx={78} ry={92} fill="#8a5a3c" />
+          <path d="M-80,-560 C-80,-650 80,-660 82,-556 C60,-600 -40,-606 -80,-560 Z" fill="#140c08" />
+          <path d="M-46,-556 L-14,-552 M14,-552 L46,-556" stroke="#140c08" strokeWidth={7} strokeLinecap="round" />
+          <ellipse cx={-30} cy={-534} rx={14} ry={7} fill="#efe4d2" />
+          <ellipse cx={30} cy={-534} rx={14} ry={7} fill="#efe4d2" />
+          <circle cx={-30} cy={-534} r={5} fill="#140c08" />
+          <circle cx={30} cy={-534} r={5} fill="#140c08" />
+          <path d="M-22,-480 L22,-480" stroke="#3a1c10" strokeWidth={5} strokeLinecap="round" />
+          <path d="M120,-380 C150,-300 156,-200 146,-120" stroke="#3a4a3a" strokeWidth={36} strokeLinecap="round" fill="none" />
+          <g transform="translate(146,-110) rotate(-6)">
+            <rect x={-10} y={-12} width={20} height={48} rx={5} fill="#2a1a10" />
+            <path d="M-8,34 L-12,240 C-12,262 8,272 14,252 L10,34 Z" fill="#7d8790" />
+            <path d="M10,40 L13,240" stroke="#e6edf2" strokeWidth={3} opacity={0.8} />
+          </g>
+        </g>
+      </Svg>
+    </Camera>
+  );
+};
+
+/* 6. foi aí que ela decidiu tirar uma foto: celular na mão, câmera aberta, flash ligado */
+export const PhoneHand: React.FC<SceneProps> = ({dur}) => {
+  const f = useCurrentFrame();
+  const up = interpolate(f, [0, 22], [300, 0], {...clamp, easing: Easing.out(Easing.cubic)});
+  const press = interpolate(f, [dur - 16, dur - 10], [0, 1], clamp);
+  return (
+    <Camera duration={dur} zoom={[1.0, 1.08]}>
+      <AbsoluteFill style={{background: '#2a1d12', filter: 'blur(10px)'}}>
+        <Svg>
+          {new Array(16).fill(0).map((_, i) => (
+            <rect key={i} x={i * 76} y={0} width={74} height={H} fill={i % 2 ? '#3a2818' : '#352415'} />
+          ))}
+          <rect x={60} y={1180} width={960} height={50} fill="#4a3220" />
+        </Svg>
+      </AbsoluteFill>
+      <Svg>
+        <g transform={`translate(540,${1000 + up})`}>
+          {/* mão */}
+          <path d="M-240,420 C-260,300 -250,180 -200,120 L-180,-60 C-176,-90 -140,-90 -136,-60 L-130,80 L200,80 C240,120 250,300 230,420 Z" fill="#8a5a3c" />
+          {/* celular */}
+          <rect x={-200} y={-420} width={400} height={800} rx={42} fill="#0b0c0f" />
+          <rect x={-182} y={-396} width={364} height={752} rx={30} fill="#1a1410" />
+          {/* tela: a família em miniatura */}
+          <rect x={-182} y={-330} width={364} height={560} fill="#3a2818" />
+          <ellipse cx={-80} cy={-60} rx={44} ry={50} fill="#7a5038" />
+          <ellipse cx={20} cy={-110} rx={56} ry={64} fill="#8a5a3c" />
+          <ellipse cx={110} cy={-40} rx={46} ry={52} fill="#7a5038" />
+          <path d="M-182,60 C-120,0 -40,0 0,40 C60,0 140,10 182,60 L182,230 L-182,230 Z" fill="#2c3e4e" />
+          {/* ícone de flash ligado e botão */}
+          <path d="M-150,-370 L-170,-340 L-156,-340 L-166,-310 L-140,-346 L-154,-346 Z" fill="#f4d23a" />
+          <circle cx={0} cy={300} r={46} fill="none" stroke="#efe9df" strokeWidth={8} />
+          <circle cx={0} cy={300} r={36 - press * 8} fill="#efe9df" />
+          {/* polegar */}
+          <path d="M190,420 C170,380 120,340 60,330 C30,326 20,350 40,366 C80,380 110,400 130,440 Z" fill="#7a4e34" />
+        </g>
+      </Svg>
+      <AbsoluteFill style={{background: '#fff', opacity: interpolate(f, [dur - 8, dur - 6, dur], [0, 1, 0], clamp)}} />
+    </Camera>
+  );
+};
+
 /* ------------------------------------------------ cartela final */
 export const SCENE_MAP: Record<string, React.FC<SceneProps>> = {
   KitchenDoor,
@@ -373,5 +618,11 @@ export const SCENE_MAP: Record<string, React.FC<SceneProps>> = {
   FatherFace,
   JuliaBed,
   WetSteps,
+  TeoRoomMachete,
+  DoorwayPOV,
+  FatherTurn,
+  SunriseVigil,
+  Breakfast,
+  PhoneHand,
 };
 export {INK};

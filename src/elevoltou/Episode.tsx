@@ -5,6 +5,7 @@ import {Captions, Cue, SeriesTag} from '../lib/captions';
 import {SCENE_MAP} from './scenes';
 import DATA from '../../series/elevoltou.json';
 import t1 from './timing/p1.json';
+import t2 from './timing/p2.json';
 
 type Timing = {
   scenes: {from: number; dur: number}[];
@@ -12,7 +13,7 @@ type Timing = {
   endFrom: number;
   total: number;
 };
-const TIMING: Record<string, Timing> = {'1': t1} as any;
+const TIMING: Record<string, Timing> = {'1': t1, '2': t2} as any;
 const D = DATA as any;
 const SPEAKER: Record<string, string> = {renato: 'Pai', teo: 'Téo', julia: 'Júlia', ramona: 'Dona Ramona'};
 

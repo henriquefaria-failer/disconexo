@@ -213,6 +213,85 @@
      "Foi aí que ela decidiu tirar uma *foto*.",
      "softly"
     ]
+   ],
+   "scenes": [
+    {
+     "c": "TeoRoomMachete",
+     "lines": [
+      0
+     ],
+     "amb": "rain_in",
+     "drone": 0.8,
+     "min": 3.2,
+     "ev": [
+      [
+       "thunder",
+       0.1
+      ]
+     ]
+    },
+    {
+     "c": "DoorwayPOV",
+     "lines": [
+      1
+     ],
+     "amb": "rain_in",
+     "drone": 0.6,
+     "min": 3.0,
+     "ev": []
+    },
+    {
+     "c": "FatherTurn",
+     "lines": [
+      2,
+      3
+     ],
+     "amb": "rain_in",
+     "drone": 0.9,
+     "min": 4.0,
+     "ev": [
+      [
+       "hit",
+       "end"
+      ]
+     ]
+    },
+    {
+     "c": "SunriseVigil",
+     "lines": [
+      4
+     ],
+     "amb": "dawn",
+     "drone": 0.3,
+     "min": 3.2,
+     "ev": []
+    },
+    {
+     "c": "Breakfast",
+     "lines": [
+      5,
+      6
+     ],
+     "amb": "day",
+     "drone": 0.4,
+     "min": 4.0,
+     "ev": []
+    },
+    {
+     "c": "PhoneHand",
+     "lines": [
+      7
+     ],
+     "amb": "day",
+     "drone": 0.5,
+     "min": 3.4,
+     "ev": [
+      [
+       "shutter",
+       "end"
+      ]
+     ]
+    }
    ]
   },
   "3": {

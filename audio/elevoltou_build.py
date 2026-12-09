@@ -181,6 +181,8 @@ def mix(part):
         'storm_in': np.stack([S.lp(r[:, 0], 2500), S.lp(r[:, 1], 2500)], axis=1) * 0.9,
         'rain_in': np.stack([S.lp(r[:, 0], 3000), S.lp(r[:, 1], 3000)], axis=1) * 0.35,
         'river': river + S.frogs(n, rng, 3.0) * 0.4,
+        'dawn': S.birds(n, rng, 2.5) * 0.5 + S.river(n, rng, 0.12),
+        'day': np.stack([S.lp(c, 2500) for c in (S.birds(n, rng) * 0.6 + S.river(n, rng, 0.1)).T], axis=1) * 0.6,
     }
     bed = np.zeros((n, 2))
     drone_env = np.zeros(n)
@@ -213,6 +215,11 @@ def mix(part):
                 place(growl(rng, min(2.6, span - 0.6)), at, 0.8, 0.2)
             elif kind == 'hit':
                 place(S.boom(rng, 3.0), at, 1.0)
+            elif kind == 'shutter':
+                L = int(0.5 * SR)
+                tt = S.t_of(L)
+                click = S.bp(rng.standard_normal(L), 1500, 8000) * (np.exp(-tt * 80) + 0.6 * np.exp(-np.maximum(tt - 0.07, 0) * 90) * (tt > 0.07))
+                place(click * 0.5, at, 0.8)
             elif kind == 'steps':
                 place(steps(rng, 7, max(0.4, (span - 1.2) / 7)), at, 0.9, 0.1)
             elif kind == 'heart':
