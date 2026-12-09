@@ -2,14 +2,12 @@
  "voices": {
   "narr": "zIjQ15JzHX5YHiSLPa6c",
   "clara": "KYyQJawNXexJw65pcYz1",
-  "davi": "IGmfzACCDHYu8YfQJuVi",
   "otto": "tVzS2kgvWEIubxJS1u0R",
   "ilse": "jeosRlSlS88fRl6Lqv4E",
-  "hans": "coDqCEkljuhSqVVLj9y7"
+  "hans": "coDqCEkljuhSqVVLj9y7",
+  "narr2": "zIjQ15JzHX5YHiSLPa6c"
  },
- "pitch": {
-  "davi": 1.2
- },
+ "pitch": {},
  "parts": {
   "1": {
    "title": "A votação",
@@ -177,8 +175,8 @@
      "gently, worried"
     ],
     [
-     "davi",
-     "Não adianta, professora. Esse ano sou eu. Já votaram.",
+     "narr2",
+     "O Davi baixou a manga. Disse que não adiantava. Esse ano era ele. Já tinham *votado*.",
      "quiet, resigned"
     ],
     [
@@ -436,9 +434,9 @@
      "softly"
     ],
     [
-     "davi",
-     "Eu fugi. Se eu ficar em casa, ele me leva.",
-     "scared, whispering"
+     "narr2",
+     "Ele tinha fugido. Disse que, se ficasse em casa, alguém vinha *levar* ele.",
+     "whispers"
     ],
     [
      "clara",
@@ -446,9 +444,9 @@
      "urgent, whispering"
     ],
     [
-     "davi",
-     "Meu pai. Ele veste a máscara todo ano.",
-     "whispering, crying"
+     "narr2",
+     "O pai dele. O homem que veste a máscara todo *ano*.",
+     "whispers, tense"
     ],
     [
      "narr",
@@ -456,9 +454,9 @@
      "tense"
     ],
     [
-     "davi",
-     "Eu contei pra senhora. Agora a senhora também tá na lista.",
-     "whispers"
+     "narr2",
+     "E agora que o Davi contou, a Clara também está na *lista*.",
+     "tense"
     ],
     [
      "narr",
@@ -618,8 +616,8 @@
      "whispering, determined"
     ],
     [
-     "davi",
-     "Ninguém nunca chegou na ponte, professora.",
+     "narr2",
+     "O Davi só balançou a cabeça. Ninguém nunca chegou na *ponte*.",
      "quiet, afraid"
     ]
    ],
@@ -936,9 +934,9 @@
      "whispers"
     ],
     [
-     "davi",
-     "Professora... a senhora vai escrever?",
-     "scared, whispering"
+     "narr2",
+     "O Davi olhou pra professora. Ela ia *escrever*?",
+     "whispers"
     ],
     [
      "narr",

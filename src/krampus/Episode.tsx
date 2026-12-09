@@ -31,7 +31,7 @@ const cuesFor = (part: string): Cue[] => {
     from: tm.lines[String(i)].from,
     to: tm.lines[String(i)].to,
     text: l[1],
-    speaker: l[0] === 'narr' ? undefined : SPEAKER[l[0]],
+    speaker: l[0].startsWith('narr') ? undefined : SPEAKER[l[0]],
   }));
   return cues.map((c, i) => (cues[i + 1] ? {...c, to: Math.min(c.to, cues[i + 1].from - 2)} : c));
 };
