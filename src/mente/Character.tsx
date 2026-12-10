@@ -11,7 +11,7 @@ const SHIRT_DARK = '#572d29';
 
 /**
  * Personagem fixo do canal: caricatura do Henrique (black power curto em cima,
- * laterais baixas, bigode fino e cavanhaque, camiseta vinho, fones brancos).
+ * laterais baixas, bigode bem fino, camiseta vinho).
  * Cabeça e ombros num quadro de 400x460, centro do rosto em (200,190).
  */
 export const Student: React.FC<{mood: Mood; x: number; y: number; scale?: number; flip?: boolean}> = ({mood, x, y, scale = 1, flip}) => {
@@ -23,11 +23,33 @@ export const Student: React.FC<{mood: Mood; x: number; y: number; scale?: number
   }[mood];
   const eyeR = mood === 'shock' ? 19 : 14;
   const lid = mood === 'smug' ? 8 : 0;
+  const LIP = '#94574b';
+  const IN = '#3a1c1c';
   const mouth = {
-    shock: <ellipse cx={200} cy={262} rx={20} ry={26} fill="#3a1c1c" />,
-    smug: <path d="M172,262 Q206,272 232,252" stroke="#3a1c1c" strokeWidth={8} fill="none" strokeLinecap="round" />,
-    sad: <path d="M174,272 Q200,252 226,272" stroke="#3a1c1c" strokeWidth={8} fill="none" strokeLinecap="round" />,
-    happy: <path d="M170,252 Q200,292 230,252 Z" fill="#3a1c1c" />,
+    shock: (
+      <g>
+        <ellipse cx={200} cy={266} rx={19} ry={24} fill={IN} stroke={LIP} strokeWidth={7} />
+        <path d="M186,250 Q200,246 214,250 L212,256 Q200,253 188,256 Z" fill="#fff" />
+      </g>
+    ),
+    smug: (
+      <g>
+        <path d="M178,266 Q200,284 226,262 Q206,274 178,266 Z" fill={LIP} />
+        <path d="M172,262 Q200,270 232,252" stroke={IN} strokeWidth={6} fill="none" strokeLinecap="round" />
+      </g>
+    ),
+    sad: (
+      <g>
+        <path d="M180,272 Q200,266 220,272 Q200,286 180,272 Z" fill={LIP} />
+        <path d="M172,272 Q200,258 228,272" stroke={IN} strokeWidth={6} fill="none" strokeLinecap="round" />
+      </g>
+    ),
+    happy: (
+      <g>
+        <path d="M168,254 Q200,300 232,254 Q200,262 168,254 Z" fill={IN} stroke={LIP} strokeWidth={6} strokeLinejoin="round" />
+        <path d="M176,259 Q200,266 224,259 L221,268 Q200,274 179,268 Z" fill="#fff" />
+      </g>
+    ),
   }[mood];
   return (
     <g transform={`translate(${x},${y}) scale(${flip ? -scale : scale},${scale}) translate(${flip ? -400 : 0},0)`}>
@@ -36,11 +58,9 @@ export const Student: React.FC<{mood: Mood; x: number; y: number; scale?: number
       <path d="M156,338 Q200,372 244,338" stroke={SHIRT_DARK} strokeWidth={14} fill="none" strokeLinecap="round" />
       {/* pescoço */}
       <path d="M168,280 L168,340 Q200,362 232,340 L232,280 Z" fill={SKIN_DARK} />
-      {/* orelhas com fones */}
+      {/* orelhas */}
       <ellipse cx={92} cy={206} rx={16} ry={26} fill={SKIN_DARK} />
       <ellipse cx={308} cy={206} rx={16} ry={26} fill={SKIN_DARK} />
-      <rect x={80} y={208} width={14} height={34} rx={7} fill="#f5f5f5" />
-      <rect x={306} y={208} width={14} height={34} rx={7} fill="#f5f5f5" />
       {/* rosto: oval alongado, queixo mais fino */}
       <path d="M96,170 Q96,76 200,72 Q304,76 304,170 Q304,262 252,300 Q226,318 200,318 Q174,318 148,300 Q96,262 96,170 Z" fill={SKIN} />
       {/* cabelo: black power curto em cima, laterais baixas */}
@@ -69,10 +89,8 @@ export const Student: React.FC<{mood: Mood; x: number; y: number; scale?: number
       {/* nariz */}
       <path d="M200,186 L196,226 Q186,234 180,226 M200,226 Q212,236 222,226" stroke={SKIN_DARK} strokeWidth={6} fill="none" strokeLinecap="round" />
       {/* bigode fino */}
-      <path d="M166,246 Q200,232 234,246" stroke={HAIR} strokeWidth={6} fill="none" strokeLinecap="round" opacity={0.85} />
+      <path d="M170,244 Q200,234 230,244" stroke={HAIR} strokeWidth={5} fill="none" strokeLinecap="round" opacity={0.45} />
       {mouth}
-      {/* cavanhaque */}
-      <path d="M172,288 Q200,282 228,288 Q226,314 200,318 Q174,314 172,288 Z" fill={HAIR} opacity={0.9} />
       {mood === 'sad' && <path d="M270,200 q8,18 0,26 q-8,-8 0,-26 Z" fill="#7cc4ff" />}
     </g>
   );
