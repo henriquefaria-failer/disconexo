@@ -63,8 +63,8 @@ export const MCAvatar2: React.FC = () => (
   <AbsoluteFill>
     <svg viewBox="0 0 800 800" width={800} height={800}>
       <Night w={800} h={800} step={50} cx={0.5} cy={0.45} />
-      <Head d={expPath(70, 700, 730, 90, 3.6)} color={MC.yellow} w={42} />
-      <Head d="M730,90 L640,118 M730,90 L716,182" color={MC.yellow} w={42} />
+      <circle cx={400} cy={430} r={300} fill={MC.yellow} />
+      <circle cx={400} cy={430} r={300} fill="none" stroke={MC.night2} strokeWidth={10} />
       <Student mood="happy" x={170} y={250} scale={1.15} />
     </svg>
   </AbsoluteFill>
