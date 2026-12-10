@@ -86,7 +86,7 @@ export const MCBanner2: React.FC = () => {
           aprenda mais rápido, um pouco por dia
         </text>
         <text x={566} y={905} fontFamily={display} fontWeight={500} fontSize={46} fill="#c9d1ee" letterSpacing={4}>
-          VÍDEO NOVO TODO DOMINGO · 10H
+          VÍDEOS NOVOS TODA QUARTA E DOMINGO
         </text>
         <StudentBody mood="happy" x={1760} y={512} scale={0.45} />
       </svg>
