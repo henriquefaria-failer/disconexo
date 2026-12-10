@@ -5,6 +5,7 @@ import '@fontsource/oswald/600.css';
 import {Episode1, EP1_FRAMES} from './ep1/Episode';
 import {Avatar, Banner, Cover, LongThumb} from './brand/Brand';
 import {MCAvatar, MCBanner, MCThumb} from './mente/Brand';
+import {MCAvatar2, MCBanner2, MCThumb2} from './mente/BrandV2';
 import {ScenePreview}from './assobio/ScenePreview';
 import {AssobioEpisode, episodeFrames} from './assobio/Episode';
 
@@ -45,6 +46,11 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="MC-Thumb-EP1" component={MCThumb} durationInFrames={1} fps={30} width={1280} height={720} defaultProps={{kind: 'esquece' as const}} />
     <Composition id="MC-Thumb-EP2" component={MCThumb} durationInFrames={1} fps={30} width={1280} height={720} defaultProps={{kind: 'reler' as const}} />
     <Composition id="MC-Thumb-EP3" component={MCThumb} durationInFrames={1} fps={30} width={1280} height={720} defaultProps={{kind: 'desiste' as const}} />
-    <Composition id="Cena"component={ScenePreview} durationInFrames={120} fps={30} width={1080} height={1920} defaultProps={{scene: 'VillageWatching', dur: 120, lang: 'pt' as const, p: {}}} />
+    <Composition id="MC2-Avatar" component={MCAvatar2} durationInFrames={1} fps={30} width={800} height={800} />
+    <Composition id="MC2-Banner" component={MCBanner2} durationInFrames={1} fps={30} width={2560} height={1440} />
+    <Composition id="MC2-Thumb-EP1" component={MCThumb2} durationInFrames={1} fps={30} width={1280} height={720} defaultProps={{kind: 'esquece' as const}} />
+    <Composition id="MC2-Thumb-EP2" component={MCThumb2} durationInFrames={1} fps={30} width={1280} height={720} defaultProps={{kind: 'reler' as const}} />
+    <Composition id="MC2-Thumb-EP3" component={MCThumb2} durationInFrames={1} fps={30} width={1280} height={720} defaultProps={{kind: 'desiste' as const}} />
+    <Composition id="Cena" component={ScenePreview} durationInFrames={120} fps={30} width={1080} height={1920} defaultProps={{scene: 'VillageWatching', dur: 120, lang: 'pt' as const, p: {}}} />
   </>
 );

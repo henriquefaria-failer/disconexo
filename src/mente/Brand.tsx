@@ -3,16 +3,9 @@ import {AbsoluteFill} from 'remotion';
 import '@fontsource/caveat/600.css';
 import '@fontsource/caveat/700.css';
 
-/** Identidade do canal Mente Composta: caderno quadriculado, tinta azul-marinho e coral. */
-export const MC = {
-  paper: '#f7f2e8',
-  grid: '#cfdcea',
-  margin: '#f2a7a0',
-  ink: '#1d2742',
-  coral: '#ff5a3c',
-  yellow: '#ffd84a',
-  soft: '#6b7590',
-};
+import {MC} from './colors';
+export {MC};
+
 const display = 'Oswald, sans-serif';
 const hand = 'Caveat, cursive';
 
