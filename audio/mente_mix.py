@@ -27,6 +27,18 @@ def decode(path):
     return np.frombuffer(raw, dtype=np.float32).copy()
 
 
+def process_voice(path):
+    """Polimento: corta graves, tira um pouco de embolado, dá presença, compressão leve."""
+    raw = subprocess.run(
+        ['ffmpeg', '-nostdin', '-v', 'error', '-i', path, '-af',
+         'highpass=f=75,equalizer=f=250:t=q:w=1.2:g=-2.5,equalizer=f=3200:t=q:w=1.0:g=2.5,'
+         'equalizer=f=9000:t=q:w=0.8:g=1.5,acompressor=threshold=-20dB:ratio=2.5:attack=8:release=120:makeup=2',
+         '-f', 'f32le', '-ac', '1', '-ar', str(SR), '-'],
+        stdin=subprocess.DEVNULL, capture_output=True, check=True,
+    ).stdout
+    return np.frombuffer(raw, dtype=np.float32).copy()
+
+
 def pad(n):
     t = np.arange(n) / SR
     # Am - F - C - G, 8 s por acorde
@@ -52,6 +64,82 @@ def pad(n):
     return out / np.max(np.abs(out))
 
 
+
+def piano_note(f, dur):
+    n = int(dur * SR)
+    t = np.arange(n) / SR
+    s = sum(a * np.sin(2 * np.pi * f * k * t) for k, a in [(1, 1.0), (2, 0.45), (3, 0.2), (4, 0.08)])
+    env = np.exp(-t * 3.2) * (1 - np.exp(-t * 400))
+    return s * env
+
+
+def kick():
+    n = int(0.35 * SR)
+    t = np.arange(n) / SR
+    f = 50 + 70 * np.exp(-t * 25)
+    return np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t * 9)
+
+
+def hat(rng):
+    n = int(0.06 * SR)
+    sos = butter(2, 7000, 'highpass', fs=SR, output='sos')
+    return sosfilt(sos, rng.standard_normal(n)) * np.exp(-np.arange(n) / SR * 60)
+
+
+def track(n, total, chapters):
+    """Trilha lo-fi: piano em arpejo, pad, bumbo e chimbal suaves, 80 bpm.
+    A bateria entra depois da abertura e some no fim; o piano faz um respiro em cada capítulo."""
+    rng = np.random.default_rng(3)
+    bpm = 80
+    beat = 60 / bpm
+    bar = 4 * beat
+    prog = [[57, 60, 64, 69], [53, 57, 60, 65], [48, 52, 55, 60], [55, 59, 62, 67]]  # Am F C G (midi)
+    hz = lambda m: 440 * 2 ** ((m - 69) / 12)
+    pno = np.zeros(n)
+    drums = np.zeros(n)
+    patt = [0, 1, 2, 3, 2, 1, 3, 2]
+    nbars = int(total / bar) + 1
+    k_s, h_s = kick(), hat(rng)
+    for b in range(nbars):
+        ch = prog[b % 4]
+        for i in range(8):
+            t0 = b * bar + i * beat / 2
+            note = ch[patt[i]] + (12 if (b // 4) % 2 and i in (3, 6) else 0)
+            x = piano_note(hz(note), 1.6) * (0.9 if i % 2 == 0 else 0.6)
+            a = int(t0 * SR)
+            if a >= n:
+                break
+            e = min(n, a + len(x))
+            pno[a:e] += x[:e - a]
+        # baixo: fundamental uma oitava abaixo, no tempo 1
+        x = piano_note(hz(ch[0] - 12), 2.4) * 0.8
+        a = int(b * bar * SR)
+        if a < n:
+            e = min(n, a + len(x))
+            pno[a:e] += x[:e - a]
+        for i in range(4):
+            t0 = b * bar + i * beat
+            a = int(t0 * SR)
+            if a >= n:
+                break
+            if i in (0, 2):
+                e = min(n, a + len(k_s)); drums[a:e] += k_s[:e - a] * 0.9
+            for half in (0, 1):
+                aa = int((t0 + half * beat / 2) * SR)
+                if aa < n:
+                    e = min(n, aa + len(h_s)); drums[aa:e] += h_s[:e - aa] * (0.25 if half else 0.15)
+    t = np.arange(n) / SR
+    drum_env = np.clip((t - 19.5) / 2, 0, 1) * np.clip((total - 14 - t) / 3, 0, 1)
+    # respiro de 2 s nos capítulos (bateria some)
+    for c in chapters:
+        drum_env *= 1 - np.clip(1 - np.abs(t - (c + 1.2)) / 1.6, 0, 1)
+    pad_ = pad(n) * 0.35
+    sos = butter(2, 3500, 'lowpass', fs=SR, output='sos')
+    pno = sosfilt(sos, pno)
+    mus = pno / np.max(np.abs(pno)) + pad_ + drums / np.max(np.abs(drums)) * 0.55 * drum_env
+    fade_in = np.clip(t / 1.0, 0, 1)
+    return mus / np.max(np.abs(mus)) * fade_in
+
 def whoosh(rng):
     n = int(0.55 * SR)
     noise = rng.standard_normal(n)
@@ -63,7 +151,7 @@ def whoosh(rng):
 
 def main():
     src, dst, total, beats = sys.argv[1], sys.argv[2], float(sys.argv[3]), [float(x) for x in sys.argv[4].split(',')]
-    voice = decode(src)
+    voice = process_voice(src)
     n = int(total * SR)
     v = np.zeros(n)
     v[:min(n, len(voice))] = voice[:n]
@@ -76,7 +164,8 @@ def main():
     speaking = np.convolve(speaking, np.ones(sm) / sm, mode='same')
 
     db = lambda x: 10 ** (x / 20)
-    bed = pad(n) * (db(-30) * (1 - speaking) + db(-38) * speaking)
+    chapters = [float(x) for x in sys.argv[5].split(',')] if len(sys.argv) > 5 else []
+    bed = track(n, total, chapters) * (db(-18) * (1 - speaking) + db(-28) * speaking)
     rng = np.random.default_rng(7)
     sfx = np.zeros(n)
     for b in beats[1:]:
