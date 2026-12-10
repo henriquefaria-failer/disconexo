@@ -2,7 +2,7 @@ import React from 'react';
 import {AbsoluteFill} from 'remotion';
 import '@fontsource/caveat/700.css';
 import {MC} from './colors';
-import {Student, Mood} from './Character';
+import {Student, StudentBody, Mood} from './Character';
 
 /**
  * Visual v2 do Mente Composta (10/12): fundo escuro de alto contraste com quadriculado sutil,
@@ -88,7 +88,7 @@ export const MCBanner2: React.FC = () => {
         <text x={566} y={905} fontFamily={display} fontWeight={500} fontSize={46} fill="#c9d1ee" letterSpacing={4}>
           VÍDEO NOVO TODO DOMINGO · 10H
         </text>
-        <Student mood="happy" x={1740} y={480} scale={0.85} />
+        <StudentBody mood="happy" x={1760} y={512} scale={0.45} />
       </svg>
     </AbsoluteFill>
   );
@@ -109,7 +109,7 @@ export const MCThumb2: React.FC<{kind: ThumbKind}> = ({kind}) => {
             <Page x={690} y={150} r={-18} o={0.95} />
             <Page x={590} y={560} r={12} o={0.5} s={0.8} />
             <Page x={470} y={120} r={-30} o={0.35} s={0.7} />
-            <Student mood={mood} x={760} y={180} scale={1.18} />
+            <StudentBody mood={mood} x={890} y={46} scale={0.72} />
             <Big x={60} y={420} size={250} fill={MC.yellow}>
               -66%
             </Big>
@@ -120,7 +120,7 @@ export const MCThumb2: React.FC<{kind: ThumbKind}> = ({kind}) => {
         )}
         {kind === 'reler' && (
           <>
-            <Student mood={mood} x={790} y={180} scale={1.18} />
+            <StudentBody mood={mood} x={930} y={46} scale={0.72} />
             <g transform="translate(560,330) rotate(-8)">
               <rect x={0} y={0} width={300} height={360} rx={10} fill={MC.paper} />
               {[0, 1, 2, 3, 4, 5].map((i) => (
@@ -144,7 +144,7 @@ export const MCThumb2: React.FC<{kind: ThumbKind}> = ({kind}) => {
             <line x1={90} y1={640} x2={1220} y2={640} stroke="#c9d1ee" strokeWidth={6} opacity={0.6} />
             <Head d={expPath(90, 600, 1230, 60, 6)} color={MC.yellow} w={20} />
             <circle cx={900} cy={555} r={26} fill={MC.coral} stroke={MC.night2} strokeWidth={6} />
-            <Student mood={mood} x={40} y={290} scale={0.92} />
+            <StudentBody mood={mood} x={70} y={56} scale={0.66} />
             <Big x={470} y={300} size={210} fill="#ffffff">
               QUASE...
             </Big>
