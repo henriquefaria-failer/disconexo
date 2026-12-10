@@ -30,32 +30,32 @@ export const Student: React.FC<{mood: Mood; x: number; y: number; scale?: number
     sad: ['M118,140 Q148,132 178,112', 'M222,112 Q252,132 282,140'],
     happy: ['M118,126 Q148,108 178,120', 'M222,120 Q252,108 282,126'],
   }[mood];
-  const eyeRx = mood === 'shock' ? 30 : 26;
-  const eyeRy = mood === 'shock' ? 34 : 29;
-  const look = {shock: [0, 0], smug: [7, 4], sad: [0, 7], happy: [0, 0]}[mood];
+  const eyeRx = mood === 'shock' ? 23 : 20;
+  const eyeRy = mood === 'shock' ? 24 : 18;
+  const look = {shock: [0, 0], smug: [6, 2], sad: [0, 4], happy: [0, 0]}[mood];
   const mouth = {
     shock: (
       <g>
-        <ellipse cx={200} cy={268} rx={24} ry={30} fill={LINE} />
-        <ellipse cx={200} cy={284} rx={14} ry={9} fill="#d2665a" />
+        <ellipse cx={200} cy={272} rx={17} ry={22} fill={LINE} />
+        <ellipse cx={200} cy={284} rx={10} ry={6} fill="#d2665a" />
       </g>
     ),
     smug: (
       <g>
-        <path d="M168,262 Q204,278 238,248" stroke={LINE} strokeWidth={7} fill="none" strokeLinecap="round" />
+        <path d="M174,268 Q204,278 232,258" stroke={LINE} strokeWidth={7} fill="none" strokeLinecap="round" />
       </g>
     ),
     sad: (
       <g>
-        <path d="M172,282 Q200,254 228,282" stroke={LINE} strokeWidth={7} fill="none" strokeLinecap="round" />
-        <path d="M186,288 Q200,282 214,288" stroke={LIP} strokeWidth={5} fill="none" strokeLinecap="round" />
+        <path d="M176,282 Q200,262 224,282" stroke={LINE} strokeWidth={7} fill="none" strokeLinecap="round" />
+        <path d="M188,288 Q200,284 212,288" stroke={LIP} strokeWidth={5} fill="none" strokeLinecap="round" />
       </g>
     ),
     happy: (
       <g>
-        <path d="M160,250 Q200,312 240,250 Q200,262 160,250 Z" fill={LINE} stroke={LINE} strokeWidth={5} strokeLinejoin="round" />
-        <path d="M170,255 Q200,264 230,255 L226,266 Q200,272 174,266 Z" fill="#fff" />
-        <path d="M184,288 Q200,280 216,288 Q200,298 184,288 Z" fill="#d2665a" />
+        <path d="M168,256 Q200,298 232,256 Q200,264 168,256 Z" fill={LINE} stroke={LINE} strokeWidth={5} strokeLinejoin="round" />
+        <path d="M176,260 Q200,267 224,260 L221,268 Q200,273 179,268 Z" fill="#fff" />
+        
       </g>
     ),
   }[mood];
@@ -72,7 +72,7 @@ export const Student: React.FC<{mood: Mood; x: number; y: number; scale?: number
         <path d="M74,196 Q84,204 76,214" stroke={SKIN_DARK} strokeWidth={5} fill="none" strokeLinecap="round" />
         <path d="M326,196 Q316,204 324,214" stroke={SKIN_DARK} strokeWidth={5} fill="none" strokeLinecap="round" />
         {/* cabeça redonda */}
-        <path d="M84,190 Q84,74 200,70 Q316,74 316,190 Q316,280 260,308 Q232,322 200,322 Q168,322 140,308 Q84,280 84,190 Z" fill={SKIN} stroke={LINE} strokeWidth={6} />
+        <path d="M88,186 Q88,74 200,70 Q312,74 312,186 Q312,286 262,318 Q232,336 200,336 Q168,336 138,318 Q88,286 88,186 Z" fill={SKIN} stroke={LINE} strokeWidth={6} />
         {/* laterais baixas */}
         <path d="M88,176 Q90,128 106,104 L114,152 Q100,158 88,176 Z" fill={HAIR} />
         <path d="M312,176 Q310,128 294,104 L286,152 Q300,158 312,176 Z" fill={HAIR} />
@@ -90,14 +90,14 @@ export const Student: React.FC<{mood: Mood; x: number; y: number; scale?: number
           <path key={`h${cx}`} d={`M${cx - 12},${cy} q12,-10 24,0`} stroke={HAIR_HI} strokeWidth={5} fill="none" strokeLinecap="round" />
         ))}
         {/* bochechas */}
-        <ellipse cx={124} cy={242} rx={22} ry={13} fill={CHEEK} opacity={mood === 'sad' ? 0.25 : 0.45} />
-        <ellipse cx={276} cy={242} rx={22} ry={13} fill={CHEEK} opacity={mood === 'sad' ? 0.25 : 0.45} />
+        <ellipse cx={124} cy={242} rx={22} ry={13} fill={CHEEK} opacity={0.18} />
+        <ellipse cx={276} cy={242} rx={22} ry={13} fill={CHEEK} opacity={0.18} />
         {/* olhos grandes com brilho */}
         {[148, 252].map((cx) => (
           <g key={cx}>
             <ellipse cx={cx} cy={182} rx={eyeRx} ry={eyeRy} fill="#fff" stroke={LINE} strokeWidth={5} />
-            <circle cx={cx + look[0]} cy={186 + look[1]} r={mood === 'shock' ? 12 : 15} fill={LINE} />
-            <circle cx={cx + look[0] + 5} cy={180 + look[1]} r={5} fill="#fff" />
+            <circle cx={cx + look[0]} cy={186 + look[1]} r={mood === 'shock' ? 9 : 10} fill={LINE} />
+            <circle cx={cx + look[0] + 4} cy={182 + look[1]} r={3} fill="#fff" />
             {mood === 'smug' && (
               <>
                 <path d={`M${cx - eyeRx - 4},178 Q${cx},166 ${cx + eyeRx + 4},178 L${cx + eyeRx + 4},148 L${cx - eyeRx - 4},148 Z`} fill={SKIN} />
@@ -114,6 +114,16 @@ export const Student: React.FC<{mood: Mood; x: number; y: number; scale?: number
         {/* nariz pequeno e arredondado */}
         <path d="M188,228 Q200,240 212,228" stroke={SKIN_DARK} strokeWidth={6} fill="none" strokeLinecap="round" />
         {mouth}
+        {/* bigode e cavanhaque bem aparados */}
+        <path d="M174,251 Q187,243 200,247 Q213,243 226,251 Q213,250 200,253 Q187,250 174,251 Z" fill={HAIR} opacity={0.92} />
+        <path d="M184,304 Q200,299 216,304 Q215,320 200,325 Q185,320 184,304 Z" fill={HAIR} opacity={0.92} />
+        {/* óculos retangulares finos */}
+        <g stroke={LINE} strokeWidth={3.5} fill="#ffffff" fillOpacity={0.06}>
+          <rect x={110} y={164} width={76} height={38} rx={6} />
+          <rect x={214} y={164} width={76} height={38} rx={6} />
+        </g>
+        <path d="M186,178 Q200,173 214,178" stroke={LINE} strokeWidth={3.5} fill="none" />
+        <path d="M110,176 L92,172 M290,176 L308,172" stroke={LINE} strokeWidth={3.5} strokeLinecap="round" />
         {mood === 'sad' && <path d="M284,204 q12,24 0,34 q-12,-10 0,-34 Z" fill="#7cc4ff" stroke={LINE} strokeWidth={3} />}
         {mood === 'shock' && (
           <g stroke="#ffd84a" strokeWidth={7} strokeLinecap="round">
