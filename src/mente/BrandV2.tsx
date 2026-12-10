@@ -8,10 +8,10 @@ import {Student, StudentBody, Mood} from './Character';
  * Visual v2 do Mente Composta (10/12): fundo escuro de alto contraste com quadriculado sutil,
  * um personagem fixo com emoção (o "rosto" do canal), 1 a 3 palavras e um objeto principal.
  */
-const display = 'Oswald, sans-serif';
-const hand = 'Caveat, cursive';
+export const display = 'Oswald, sans-serif';
+export const hand = 'Caveat, cursive';
 
-const Night: React.FC<{w: number; h: number; step?: number; cx?: number; cy?: number}> = ({w, h, step = 48, cx = 0.7, cy = 0.4}) => (
+export const Night: React.FC<{w: number; h: number; step?: number; cx?: number; cy?: number}> = ({w, h, step = 48, cx = 0.7, cy = 0.4}) => (
   <>
     <defs>
       <radialGradient id="nightbg" cx={cx} cy={cy} r="0.9">
@@ -30,7 +30,7 @@ const Night: React.FC<{w: number; h: number; step?: number; cx?: number; cy?: nu
   </>
 );
 
-const expPath = (x0: number, y0: number, x1: number, y1: number, k = 4.5, n = 60) => {
+export const expPath = (x0: number, y0: number, x1: number, y1: number, k = 4.5, n = 60) => {
   const pts: string[] = [];
   for (let i = 0; i <= n; i++) {
     const t = i / n;
@@ -43,14 +43,14 @@ const expPath = (x0: number, y0: number, x1: number, y1: number, k = 4.5, n = 60
 const Head: React.FC<{d: string; color: string; w: number}> = ({d, color, w}) => <path d={d} stroke={color} strokeWidth={w} fill="none" strokeLinecap="round" strokeLinejoin="round" />;
 
 /** Texto grande com contorno escuro, para ler em tela de celular. */
-const Big: React.FC<{x: number; y: number; size: number; fill: string; children: React.ReactNode; anchor?: 'start' | 'middle' | 'end'}> = ({x, y, size, fill, children, anchor = 'start'}) => (
+export const Big: React.FC<{x: number; y: number; size: number; fill: string; children: React.ReactNode; anchor?: 'start' | 'middle' | 'end'}> = ({x, y, size, fill, children, anchor = 'start'}) => (
   <text x={x} y={y} textAnchor={anchor} fontFamily={display} fontWeight={600} fontSize={size} fill={fill} stroke={MC.night2} strokeWidth={size * 0.06} paintOrder="stroke" letterSpacing={2}>
     {children}
   </text>
 );
 
 /** Folha de caderno pequena, para as páginas "voando" do ep. 1. */
-const Page: React.FC<{x: number; y: number; r: number; o: number; s?: number}> = ({x, y, r, o, s = 1}) => (
+export const Page: React.FC<{x: number; y: number; r: number; o: number; s?: number}> = ({x, y, r, o, s = 1}) => (
   <g transform={`translate(${x},${y}) rotate(${r}) scale(${s})`} opacity={o}>
     <rect x={-50} y={-64} width={100} height={128} rx={6} fill={MC.paper} />
     {[0, 1, 2, 3, 4].map((i) => (
