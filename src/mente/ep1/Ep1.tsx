@@ -12,8 +12,13 @@ import {StudentBody, Mood} from '../Character';
  * estimados por proporção de texto depois disso).
  */
 export const FPS = 30;
+const EP1_SECONDS_CLONE = 327;
 export const EP1_SECONDS = 327;
 export const EP1_FRAMES = EP1_SECONDS * FPS;
+// Versão com a voz real do Henrique (gravação editada): início de cada beat no novo tempo
+export const EP1R_SECONDS = 378;
+export const EP1R_FRAMES = EP1R_SECONDS * FPS;
+const REAL_STARTS = [0, 6.8, 18.0, 30.0, 41.7, 59.1, 69.6, 82.2, 88.6, 108.1, 117.8, 123.7, 132.0, 146.8, 155.3, 169.9, 183.6, 189.7, 209.0, 230.8, 241.3, 249.3, 268.7, 283.8, 316.2, 342.3, 357.2];
 const W = 1920;
 const H = 1080;
 
@@ -155,7 +160,7 @@ const CY = 230;
 const CW = 1200;
 const CH = 600;
 
-const BEATS: Beat[] = [
+const BASE_BEATS: Beat[] = [
   {
     at: 0,
     el: (t) => (
@@ -983,7 +988,10 @@ const BEATS: Beat[] = [
 
 const FADE = 0.3;
 
-export const MenteEp1: React.FC<{withAudio?: boolean}> = ({withAudio = true}) => {
+export const MenteEp1: React.FC<{withAudio?: boolean; voz?: 'clone' | 'real'}> = ({withAudio = true, voz = 'clone'}) => {
+  const real = voz === 'real';
+  const BEATS = real ? BASE_BEATS.map((b, i) => ({...b, at: REAL_STARTS[i]})) : BASE_BEATS;
+  const EP1_SECONDS = real ? EP1R_SECONDS : EP1_SECONDS_CLONE;
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   const sec = frame / fps;
@@ -1022,7 +1030,7 @@ export const MenteEp1: React.FC<{withAudio?: boolean}> = ({withAudio = true}) =>
         {/* barra de progresso fina */}
         <rect x={0} y={H - 8} width={W * (sec / EP1_SECONDS)} height={8} fill={MC.yellow} opacity={0.8} />
       </svg>
-      {withAudio && <Audio src={staticFile('mente/ep1_mix.wav')} />}
+      {withAudio && <Audio src={staticFile(real ? 'mente/ep1_mix_real.wav' : 'mente/ep1_mix.wav')} />}
     </AbsoluteFill>
   );
 };
