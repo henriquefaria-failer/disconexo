@@ -32,7 +32,8 @@ def process_voice(path):
     raw = subprocess.run(
         ['ffmpeg', '-nostdin', '-v', 'error', '-i', path, '-af',
          'highpass=f=75,equalizer=f=250:t=q:w=1.2:g=-2.5,equalizer=f=3200:t=q:w=1.0:g=2.5,'
-         'equalizer=f=9000:t=q:w=0.8:g=1.5,acompressor=threshold=-20dB:ratio=2.5:attack=8:release=120:makeup=2',
+         'equalizer=f=9000:t=q:w=0.8:g=1.5,deesser=i=0.4,acompressor=threshold=-24dB:ratio=4:attack=5:release=90:makeup=4,'
+         'alimiter=limit=0.9:attack=3:release=40',
          '-f', 'f32le', '-ac', '1', '-ar', str(SR), '-'],
         stdin=subprocess.DEVNULL, capture_output=True, check=True,
     ).stdout
@@ -86,8 +87,8 @@ def hat(rng):
     return sosfilt(sos, rng.standard_normal(n)) * np.exp(-np.arange(n) / SR * 60)
 
 
-def track(n, total, chapters):
-    """Trilha lo-fi: piano em arpejo, pad, bumbo e chimbal suaves, 80 bpm.
+def track_lofi(n, total, chapters):
+    """(ep1) Trilha lo-fi: piano em arpejo, pad, bumbo e chimbal suaves, 80 bpm.
     A bateria entra depois da abertura e some no fim; o piano faz um respiro em cada capítulo."""
     rng = np.random.default_rng(3)
     bpm = 80
@@ -140,6 +141,74 @@ def track(n, total, chapters):
     fade_in = np.clip(t / 1.0, 0, 1)
     return mus / np.max(np.abs(mus)) * fade_in
 
+
+def pluck(f, dur, bright=1.0):
+    n = int(dur * SR)
+    t = np.arange(n) / SR
+    s = sum(np.sin(2 * np.pi * f * k * t) / k * (bright ** (k - 1)) for k in range(1, 9))
+    env = np.exp(-t * 9) * (1 - np.exp(-t * 800))
+    return s * env
+
+
+def snare(rng):
+    n = int(0.22 * SR)
+    t = np.arange(n) / SR
+    sos = butter(2, [1200, 7000], 'bandpass', fs=SR, output='sos')
+    nz = sosfilt(sos, rng.standard_normal(n)) * np.exp(-t * 22)
+    tone = np.sin(2 * np.pi * 190 * t) * np.exp(-t * 30) * 0.6
+    return nz / np.max(np.abs(nz)) + tone
+
+
+def track(n, total, chapters):
+    """Trilha animada (desde 14/12, pedido do Henrique): 104 bpm, I-V-vi-IV em Ré maior,
+    pluck em semicolcheias, baixo em colcheias, bumbo 4/4, caixa no 2 e 4, chimbal.
+    A bateria entra depois da abertura e some no fim; respiro em cada capítulo."""
+    rng = np.random.default_rng(5)
+    bpm = 104
+    beat = 60 / bpm
+    bar = 4 * beat
+    prog = [[62, 66, 69, 74], [57, 61, 64, 69], [59, 62, 66, 71], [55, 59, 62, 67]]  # D A Bm G
+    hz = lambda m: 440 * 2 ** ((m - 69) / 12)
+    syn = np.zeros(n); bass = np.zeros(n); drums = np.zeros(n)
+    patt = [0, 1, 2, 3, 2, 1, 2, 3, 0, 2, 1, 3, 2, 3, 1, 2]
+    nbars = int(total / bar) + 1
+    k_s, h_s, s_s = kick(), hat(rng), snare(rng)
+
+    def add(buf, x, t0, g):
+        a = int(t0 * SR)
+        if a >= n:
+            return
+        e = min(n, a + len(x)); buf[a:e] += x[:e - a] * g
+
+    for b in range(nbars):
+        ch = prog[b % 4]
+        for i in range(16):
+            note = ch[patt[i]] + (12 if (b // 8) % 2 and i % 4 == 3 else 0)
+            add(syn, pluck(hz(note), 0.5, 0.55), b * bar + i * beat / 4, 0.9 if i % 4 == 0 else 0.55)
+        for i in range(8):
+            add(bass, piano_note(hz(ch[0] - 24), 0.4), b * bar + i * beat / 2, 1.0 if i % 2 == 0 else 0.7)
+        for i in range(4):
+            t0 = b * bar + i * beat
+            add(drums, k_s, t0, 1.0)
+            if i in (1, 3):
+                add(drums, s_s, t0, 0.45)
+            for half in (0, 1):
+                add(drums, h_s, t0 + half * beat / 2, 0.35 if half else 0.2)
+    t = np.arange(n) / SR
+    drum_env = np.clip((t - 6) / 2, 0, 1) * np.clip((total - 12 - t) / 3, 0, 1)
+    for c in chapters:
+        drum_env *= 1 - np.clip(1 - np.abs(t - (c + 1.2)) / 1.6, 0, 1)
+    sos = butter(2, 5000, 'lowpass', fs=SR, output='sos')
+    syn = sosfilt(sos, syn)
+    sos = butter(2, 300, 'lowpass', fs=SR, output='sos')
+    bass = sosfilt(sos, bass)
+    pad_ = pad(n) * 0.25
+    mus = (syn / np.max(np.abs(syn)) * 0.8 + bass / np.max(np.abs(bass)) * 0.6 + pad_
+           + drums / np.max(np.abs(drums)) * 0.75 * drum_env)
+    fade_in = np.clip(t / 0.5, 0, 1)
+    return mus / np.max(np.abs(mus)) * fade_in
+
+
 def whoosh(rng):
     n = int(0.55 * SR)
     noise = rng.standard_normal(n)
@@ -165,7 +234,7 @@ def main():
 
     db = lambda x: 10 ** (x / 20)
     chapters = [float(x) for x in sys.argv[5].split(',')] if len(sys.argv) > 5 else []
-    bed = track(n, total, chapters) * (db(-18) * (1 - speaking) + db(-28) * speaking)
+    bed = track(n, total, chapters) * (db(-9) * (1 - speaking) + db(-17) * speaking)
     rng = np.random.default_rng(7)
     sfx = np.zeros(n)
     for b in beats[1:]:
