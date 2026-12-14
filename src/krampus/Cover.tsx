@@ -30,7 +30,7 @@ export const KRCover: React.FC<KRCoverProps> = ({part, hook, scene, sp = {}}) =>
 
 export const KR_COVERS: Record<string, KRCoverProps> = {
   '1': {part: 'PARTE 1', hook: 'Na vila, a criança que o Krampus leva é escolhida por votação.', scene: 'VillageFog', sp: {parade: 1}},
-  '2': {part: 'PARTE 2', hook: '"Esse ano sou eu, professora. Já votaram."', scene: 'DaviClose', sp: {arm: true, pulled: true}},
+  '2': {part: 'PARTE 2', hook: 'Todo ano, uma carteira fica vazia. Esse ano é a dele.', scene: 'DaviClose', sp: {arm: true, pulled: true}},
   '3': {part: 'PARTE 3', hook: 'As máscaras do desfile tinham sangue de verdade.', scene: 'BarnMasks', sp: {zoom: [1.3, 1.3]}},
   '4': {part: 'PARTE 4', hook: 'Quem veste a máscara todo ano é o pai dele.', scene: 'Basement'},
   '5': {part: 'PARTE 5', hook: 'Escondidos no porão. E os sinos lá em cima.', scene: 'MaskClose', sp: {breath: true}},
