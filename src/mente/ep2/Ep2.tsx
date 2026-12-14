@@ -589,7 +589,7 @@ const BASE_BEATS: Beat[] = [
     ),
   },
   {
-    at: 228.6,
+    at: 228.8,
     el: (t, d) => {
       const off = ease(t, 0, 0.5);
       const w = interpolate(t, [2.0, d * 0.6], [0, 1], clamp);
@@ -624,7 +624,7 @@ const BASE_BEATS: Beat[] = [
   },
   {
     // "Inclusive... (bipe) desculpa!"
-    at: 249.0,
+    at: 247.2,
     el: (t, d) => (
       <>
         <Char t={t} mood="smug" x={180} y={190} s={0.8} />
@@ -643,7 +643,7 @@ const BASE_BEATS: Beat[] = [
     ),
   },
   {
-    at: 254.0,
+    at: 251.5,
     el: (t) => (
       <>
         <Pop t={t} s={0} x={W / 2} y={540}>
@@ -655,9 +655,9 @@ const BASE_BEATS: Beat[] = [
     ),
   },
   {
-    at: 257.0,
+    at: 255.0,
     chapter: '✓|Protocolo de 7 dias',
-    el: (t, d) => {
+    el: (t) => {
       const items = [
         'escolha um assunto ou livro',
         'fim da sessão: folha em branco (5 min)',
@@ -673,7 +673,7 @@ const BASE_BEATS: Beat[] = [
             </Big>
           </Pop>
           {items.map((l, i) => {
-            const s = 3.4 + (d - 4) * ((i + 1) / 6);
+            const s = [3.9, 8.2, 13.0, 18.1, 23.4][i];
             return (
               <Pop key={i} t={t} s={s} x={360} y={290 + i * 150}>
                 <Check x={0} y={-22} p={ease(t, s + 0.3, 0.4)} />
@@ -688,7 +688,7 @@ const BASE_BEATS: Beat[] = [
     },
   },
   {
-    at: 282.0,
+    at: 282.5,
     el: (t) => (
       <>
         <Char t={t} mood="happy" x={150} y={190} s={0.8} />
@@ -711,7 +711,7 @@ const BASE_BEATS: Beat[] = [
     ),
   },
   {
-    at: 289.0,
+    at: 290.0,
     el: (t, d) => (
       <>
         <Friend x={560} y={260} s={0.9} color={MC.coral} hair="#3b2a20" long />
