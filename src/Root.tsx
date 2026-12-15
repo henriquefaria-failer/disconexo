@@ -2,6 +2,7 @@ import React from 'react';
 import {Composition} from 'remotion';
 import '@fontsource/oswald/500.css';
 import '@fontsource/oswald/600.css';
+import '@fontsource/oswald/700.css';
 import {Episode1, EP1_FRAMES} from './ep1/Episode';
 import {Avatar, Banner, Cover, LongThumb} from './brand/Brand';
 import {MCAvatar, MCBanner, MCThumb} from './mente/Brand';
@@ -9,6 +10,8 @@ import {MCAvatar2, MCBanner2, MCThumb2} from './mente/BrandV2';
 import {MenteEp2, EP2_FRAMES as MC_EP2_FRAMES} from './mente/ep2/Ep2';
 import {MenteEp1, EP1_FRAMES as MC_EP1_FRAMES, EP1R_FRAMES as MC_EP1R_FRAMES} from './mente/ep1/Ep1';
 import {ScenePreview}from './assobio/ScenePreview';
+import {MenteShort} from './mente/shorts/Short';
+import {MENTE_SHORTS} from './mente/shorts';
 import {AssobioEpisode, episodeFrames} from './assobio/Episode';
 
 export const RemotionRoot: React.FC = () => (
@@ -49,6 +52,9 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="MC-Thumb-EP2" component={MCThumb} durationInFrames={1} fps={30} width={1280} height={720} defaultProps={{kind: 'reler' as const}} />
     <Composition id="MC-Thumb-EP3" component={MCThumb} durationInFrames={1} fps={30} width={1280} height={720} defaultProps={{kind: 'desiste' as const}} />
     <Composition id="MC-Ep1" component={MenteEp1} durationInFrames={MC_EP1_FRAMES} fps={30} width={1920} height={1080} />
+    {MENTE_SHORTS.map((d) => (
+      <Composition key={d.id} id={`MC-Short-${d.id}`} component={MenteShort} durationInFrames={Math.ceil(d.dur * 30)} fps={30} width={1080} height={1920} defaultProps={{data: d}} />
+    ))}
     <Composition id="MC-Ep2" component={MenteEp2} durationInFrames={MC_EP2_FRAMES} fps={30} width={1920} height={1080} defaultProps={{withAudio: false}} />
     <Composition id="MC-Ep1-VozReal" component={MenteEp1} durationInFrames={MC_EP1R_FRAMES} fps={30} width={1920} height={1080} defaultProps={{voz: 'real' as const}} />
     <Composition id="MC2-Avatar" component={MCAvatar2} durationInFrames={1} fps={30} width={800} height={800} />

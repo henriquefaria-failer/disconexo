@@ -40,6 +40,13 @@ def process_voice(path):
     return np.frombuffer(raw, dtype=np.float32).copy()
 
 
+def process_voice_arr(x):
+    """Mesma cadeia de process_voice, para um array já decodificado."""
+    tmp = '/tmp/_mc_voice.wav'
+    wavfile.write(tmp, SR, x.astype(np.float32))
+    return process_voice(tmp)
+
+
 def pad(n):
     t = np.arange(n) / SR
     # Am - F - C - G, 8 s por acorde
@@ -56,8 +63,9 @@ def pad(n):
             for det in (-0.6, 0.6):
                 s += np.sin(2 * np.pi * (f / 2 + det) * tt)
         env = np.ones(m)
-        env[:fade] = np.linspace(0, 1, fade)
-        env[-fade:] = np.minimum(env[-fade:], np.linspace(1, 0, fade))
+        fd = min(fade, m)
+        env[:fd] = np.linspace(0, 1, fd)
+        env[-fd:] = np.minimum(env[-fd:], np.linspace(1, 0, fd))
         out[k:k + m] += s * env
     out *= 1 + 0.15 * np.sin(2 * np.pi * 0.07 * t)
     sos = butter(2, 1400, 'lowpass', fs=SR, output='sos')
@@ -159,7 +167,7 @@ def snare(rng):
     return nz / np.max(np.abs(nz)) + tone
 
 
-def track(n, total, chapters):
+def track(n, total, chapters, intro=6.0):
     """Trilha animada (desde 14/12, pedido do Henrique): 104 bpm, I-V-vi-IV em Ré maior,
     pluck em semicolcheias, baixo em colcheias, bumbo 4/4, caixa no 2 e 4, chimbal.
     A bateria entra depois da abertura e some no fim; respiro em cada capítulo."""
@@ -195,7 +203,7 @@ def track(n, total, chapters):
             for half in (0, 1):
                 add(drums, h_s, t0 + half * beat / 2, 0.35 if half else 0.2)
     t = np.arange(n) / SR
-    drum_env = np.clip((t - 6) / 2, 0, 1) * np.clip((total - 12 - t) / 3, 0, 1)
+    drum_env = np.clip((t - intro) / 2, 0, 1) * np.clip((total - 12 - t) / 3, 0, 1)
     for c in chapters:
         drum_env *= 1 - np.clip(1 - np.abs(t - (c + 1.2)) / 1.6, 0, 1)
     sos = butter(2, 5000, 'lowpass', fs=SR, output='sos')

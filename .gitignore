@@ -8,3 +8,5 @@ voz/
 .env*
 __pycache__/
 public/mente/*.wav
+# Shorts: cortes e mix gerados
+public/mente/shorts/
