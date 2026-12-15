@@ -1,0 +1,1028 @@
+{
+ "voices": {
+  "narr": "zIjQ15JzHX5YHiSLPa6c",
+  "haruo": "vQCPlzZ469uqVHAX36TF",
+  "emi": "MPDBOuBk4rkLBByX9RF4",
+  "fumi": "fs3nd19KF2GO2hLTzkBm"
+ },
+ "pitch": {},
+ "parts": {
+  "1": {
+   "title": "As três regras",
+   "next": "PARTE 2 AMANHÃ, 12H",
+   "lines": [
+    [
+     "narr",
+     "Se ele olhar pra trás, fica no mundo dos *mortos*.",
+     "tense, low"
+    ],
+    [
+     "narr",
+     "Bastos, interior de São Paulo. Quarenta e nove dias depois de a Emi se afogar no açude, a mãe dela levou o marido, Haruo, até o barracão de seda abandonado.",
+     "softly"
+    ],
+    [
+     "fumi",
+     "Esta noite a porta de Yomi fica aberta. Não olhe pra trás. Não coma nada que ela te der. E não solte a mão dela até o sol nascer.",
+     "low, firm, slow"
+    ],
+    [
+     "narr",
+     "No chão, uma escada descia pro escuro. Ele contou cem degraus. Depois parou de contar.",
+     "low"
+    ],
+    [
+     "narr",
+     "Lá embaixo, uma mão fria e molhada encontrou a dele.",
+     "whispers"
+    ],
+    [
+     "emi",
+     "Haruo? Tá tão escuro aqui.",
+     "lost, scared, soft"
+    ]
+   ],
+   "scenes": [
+    {
+     "c": "Stairs",
+     "lines": [
+      0
+     ],
+     "amb": "cave",
+     "drone": 0.6,
+     "min": 3.0,
+     "ev": [
+      [
+       "hit",
+       0.05
+      ]
+     ],
+     "props": {
+      "kanji": 1
+     }
+    },
+    {
+     "c": "BarnExt",
+     "lines": [
+      1
+     ],
+     "amb": "barn",
+     "drone": 0.3,
+     "min": 3.0,
+     "ev": [],
+     "props": {
+      "figures": 1
+     }
+    },
+    {
+     "c": "FumiClose",
+     "lines": [
+      2
+     ],
+     "amb": "barn_in",
+     "drone": 0.5,
+     "min": 3.0,
+     "ev": []
+    },
+    {
+     "c": "Stairs",
+     "lines": [
+      3
+     ],
+     "amb": "cave",
+     "drone": 0.5,
+     "min": 3.0,
+     "ev": [
+      [
+       "steps",
+       0.2
+      ]
+     ],
+     "props": {
+      "descend": 1
+     }
+    },
+    {
+     "c": "Hand",
+     "lines": [
+      4,
+      5
+     ],
+     "amb": "cave",
+     "drone": 0.8,
+     "min": 3.4,
+     "ev": [
+      [
+       "drip",
+       0.3
+      ],
+      [
+       "heart",
+       "mid"
+      ]
+     ]
+    }
+   ]
+  },
+  "2": {
+   "title": "Olha pra mim",
+   "next": "PARTE 3 HOJE, 19H",
+   "lines": [
+    [
+     "narr",
+     "A mão da esposa morta estava fria. E *pingava*.",
+     "tense, low"
+    ],
+    [
+     "narr",
+     "O Haruo desceu ao mundo dos mortos pra trazer a Emi de volta. Não pode olhar pra trás.",
+     "softly"
+    ],
+    [
+     "narr",
+     "Na subida, um barulho de chuva. Mas não chovia. Eram milhares de bichos-da-seda, roendo no escuro.",
+     "low"
+    ],
+    [
+     "emi",
+     "Lembra do que você me prometeu no casamento?",
+     "sweet, tender"
+    ],
+    [
+     "haruo",
+     "Que eu nunca ia te deixar sozinha.",
+     "quiet, strained"
+    ],
+    [
+     "emi",
+     "Então olha pra mim. Só uma vez.",
+     "sweet, pleading"
+    ],
+    [
+     "narr",
+     "Ele fechou os olhos e continuou subindo. Atrás dele, ela parou. E estendeu alguma coisa.",
+     "tense"
+    ],
+    [
+     "emi",
+     "Toma. Você não come desde o enterro.",
+     "gentle"
+    ],
+    [
+     "narr",
+     "Era um bolinho de arroz. Ainda *quente*.",
+     "whispers"
+    ]
+   ],
+   "scenes": [
+    {
+     "c": "Hand",
+     "lines": [
+      0
+     ],
+     "amb": "cave",
+     "drone": 0.7,
+     "min": 3.0,
+     "ev": [
+      [
+       "drip",
+       0.2
+      ]
+     ],
+     "props": {
+      "drip": 1
+     }
+    },
+    {
+     "c": "Stairs",
+     "lines": [
+      1
+     ],
+     "amb": "cave",
+     "drone": 0.4,
+     "min": 3.0,
+     "ev": [
+      [
+       "steps",
+       0.2
+      ]
+     ],
+     "props": {
+      "up": 1
+     }
+    },
+    {
+     "c": "Silkworms",
+     "lines": [
+      2
+     ],
+     "amb": "worms",
+     "drone": 0.4,
+     "min": 3.4,
+     "ev": []
+    },
+    {
+     "c": "HaruoClose",
+     "lines": [
+      3,
+      4,
+      5
+     ],
+     "amb": "worms_in",
+     "drone": 0.6,
+     "min": 3.0,
+     "ev": [
+      [
+       "heart",
+       "mid"
+      ]
+     ],
+     "props": {
+      "eyes": "closed"
+     }
+    },
+    {
+     "c": "Stairs",
+     "lines": [
+      6
+     ],
+     "amb": "cave",
+     "drone": 0.5,
+     "min": 3.0,
+     "ev": [],
+     "props": {
+      "up": 1
+     }
+    },
+    {
+     "c": "Onigiri",
+     "lines": [
+      7,
+      8
+     ],
+     "amb": "cave",
+     "drone": 0.8,
+     "min": 3.2,
+     "ev": [
+      [
+       "hit",
+       "end"
+      ]
+     ]
+    }
+   ]
+  },
+  "3": {
+   "title": "A comida dos mortos",
+   "next": "PARTE 4 AMANHÃ, 12H",
+   "lines": [
+    [
+     "narr",
+     "Quem come a comida dos mortos nunca mais *volta*.",
+     "tense, low"
+    ],
+    [
+     "haruo",
+     "Eu não tô com fome, Emi.",
+     "swallowing, shaky"
+    ],
+    [
+     "narr",
+     "A mão dela apertou. Mais. Até os ossos dele estalarem.",
+     "tense"
+    ],
+    [
+     "narr",
+     "Num degrau alagado, ele viu o reflexo na água. Segurando a mão dele não tinha uma mão. Tinha cinco. Seis. Mãos *demais*.",
+     "tense, building"
+    ],
+    [
+     "emi",
+     "Desculpa. Não sei o que deu em mim.",
+     "suddenly normal, sweet"
+    ],
+    [
+     "narr",
+     "A voz dela voltou a ser doce.",
+     "softly"
+    ],
+    [
+     "emi",
+     "Haruo... por que você não foi me procurar no açude aquela noite?",
+     "calm, slow"
+    ]
+   ],
+   "scenes": [
+    {
+     "c": "Onigiri",
+     "lines": [
+      0
+     ],
+     "amb": "cave",
+     "drone": 0.7,
+     "min": 3.0,
+     "ev": [
+      [
+       "hit",
+       0.05
+      ]
+     ],
+     "props": {
+      "close": 1
+     }
+    },
+    {
+     "c": "HaruoClose",
+     "lines": [
+      1
+     ],
+     "amb": "cave",
+     "drone": 0.5,
+     "min": 2.6,
+     "ev": [],
+     "props": {
+      "eyes": "closed"
+     }
+    },
+    {
+     "c": "Hand",
+     "lines": [
+      2
+     ],
+     "amb": "cave",
+     "drone": 0.8,
+     "min": 3.0,
+     "ev": [
+      [
+       "crack",
+       "mid"
+      ]
+     ],
+     "props": {
+      "grip": 1
+     }
+    },
+    {
+     "c": "Reflection",
+     "lines": [
+      3
+     ],
+     "amb": "cave",
+     "drone": 0.9,
+     "min": 3.6,
+     "ev": [
+      [
+       "drip",
+       0.2
+      ],
+      [
+       "heart",
+       "mid"
+      ]
+     ]
+    },
+    {
+     "c": "Stairs",
+     "lines": [
+      4,
+      5
+     ],
+     "amb": "cave",
+     "drone": 0.4,
+     "min": 3.0,
+     "ev": [],
+     "props": {
+      "up": 1
+     }
+    },
+    {
+     "c": "Dam",
+     "lines": [
+      6
+     ],
+     "amb": "pond",
+     "drone": 0.8,
+     "min": 3.4,
+     "ev": [
+      [
+       "hit",
+       "end"
+      ]
+     ],
+     "props": {
+      "still": 1
+     }
+    }
+   ]
+  },
+  "4": {
+   "title": "O açude",
+   "next": "PARTE 5 HOJE, 19H",
+   "lines": [
+    [
+     "narr",
+     "A esposa morta lembra exatamente como *morreu*.",
+     "tense, low"
+    ],
+    [
+     "haruo",
+     "Eu tava dormindo. Eu não ouvi nada.",
+     "defensive, quick"
+    ],
+    [
+     "emi",
+     "Eu gritei o seu nome. Três vezes.",
+     "too calm"
+    ],
+    [
+     "narr",
+     "E ele lembrou. Da lua no açude. Da Emi se debatendo na água. Gritando o nome dele.",
+     "tense"
+    ],
+    [
+     "narr",
+     "E dele, parado na margem. Com as mãos no bolso. Esperando o *silêncio*.",
+     "whispers"
+    ],
+    [
+     "narr",
+     "O Haruo não desceu pra salvar a esposa. Desceu pra garantir que ela ficasse lá embaixo.",
+     "low, grave"
+    ],
+    [
+     "narr",
+     "No bolso, ele levava o sino que a sogra deu pra fechar a passagem. Mas o que a sogra *sabia*?",
+     "tense"
+    ]
+   ],
+   "scenes": [
+    {
+     "c": "Dam",
+     "lines": [
+      0
+     ],
+     "amb": "pond",
+     "drone": 0.6,
+     "min": 3.0,
+     "ev": [
+      [
+       "hit",
+       0.05
+      ]
+     ],
+     "props": {
+      "still": 1
+     }
+    },
+    {
+     "c": "HaruoClose",
+     "lines": [
+      1
+     ],
+     "amb": "cave",
+     "drone": 0.5,
+     "min": 2.6,
+     "ev": [],
+     "props": {
+      "eyes": "closed"
+     }
+    },
+    {
+     "c": "Hand",
+     "lines": [
+      2
+     ],
+     "amb": "cave",
+     "drone": 0.7,
+     "min": 2.8,
+     "ev": [
+      [
+       "drip",
+       0.2
+      ]
+     ]
+    },
+    {
+     "c": "Dam",
+     "lines": [
+      3
+     ],
+     "amb": "pond",
+     "drone": 0.8,
+     "min": 3.4,
+     "ev": [
+      [
+       "splash",
+       0.3
+      ],
+      [
+       "splash",
+       1.6
+      ]
+     ],
+     "props": {
+      "struggle": 1
+     }
+    },
+    {
+     "c": "Dam",
+     "lines": [
+      4
+     ],
+     "amb": "pond",
+     "drone": 0.9,
+     "min": 3.2,
+     "ev": [],
+     "props": {
+      "shore": 1
+     }
+    },
+    {
+     "c": "HaruoClose",
+     "lines": [
+      5
+     ],
+     "amb": "cave",
+     "drone": 0.8,
+     "min": 3.0,
+     "ev": [
+      [
+       "heart",
+       0.2
+      ]
+     ],
+     "props": {
+      "eyes": "shadow"
+     }
+    },
+    {
+     "c": "Bell",
+     "lines": [
+      6
+     ],
+     "amb": "cave",
+     "drone": 0.7,
+     "min": 3.2,
+     "ev": [
+      [
+       "bell",
+       "end"
+      ]
+     ]
+    }
+   ]
+  },
+  "5": {
+   "title": "A voz da frente",
+   "next": "PARTE 6 AMANHÃ, 12H",
+   "lines": [
+    [
+     "narr",
+     "Se a morta não subir até o amanhecer, ela sobe sozinha. Pra buscar quem a *matou*.",
+     "tense, low"
+    ],
+    [
+     "narr",
+     "Foi isso que a sogra contou. Por isso o Haruo desceu.",
+     "softly"
+    ],
+    [
+     "narr",
+     "O plano: levar a Emi até o último degrau, soltar a mão dela, tocar o sino. E a pedra fecharia Yomi pra sempre.",
+     "low"
+    ],
+    [
+     "haruo",
+     "Tá quase, Emi. Só mais um pouco.",
+     "out of breath"
+    ],
+    [
+     "emi",
+     "Tô com frio, Haruo.",
+     "trembling, behind"
+    ],
+    [
+     "narr",
+     "Então, de fora do barracão, uma voz chamou.",
+     "tense"
+    ],
+    [
+     "emi",
+     "Mãe? Mãe, eu tô aqui fora.",
+     "calling from far away",
+     "far"
+    ],
+    [
+     "narr",
+     "Era a voz da Emi. Vindo da *frente*. Não de trás.",
+     "whispers"
+    ]
+   ],
+   "scenes": [
+    {
+     "c": "Dam",
+     "lines": [
+      0
+     ],
+     "amb": "pond",
+     "drone": 0.6,
+     "min": 3.0,
+     "ev": [
+      [
+       "hit",
+       0.05
+      ]
+     ],
+     "props": {
+      "rise": 1
+     }
+    },
+    {
+     "c": "FumiClose",
+     "lines": [
+      1
+     ],
+     "amb": "barn_in",
+     "drone": 0.4,
+     "min": 2.6,
+     "ev": []
+    },
+    {
+     "c": "Bell",
+     "lines": [
+      2
+     ],
+     "amb": "cave",
+     "drone": 0.5,
+     "min": 3.2,
+     "ev": []
+    },
+    {
+     "c": "ExitLight",
+     "lines": [
+      3,
+      4
+     ],
+     "amb": "cave",
+     "drone": 0.5,
+     "min": 3.0,
+     "ev": [
+      [
+       "steps",
+       0.2
+      ]
+     ]
+    },
+    {
+     "c": "ExitLight",
+     "lines": [
+      5,
+      6
+     ],
+     "amb": "cave",
+     "drone": 0.7,
+     "min": 3.0,
+     "ev": [],
+     "props": {
+      "voice": 1
+     }
+    },
+    {
+     "c": "HaruoClose",
+     "lines": [
+      7
+     ],
+     "amb": "cave",
+     "drone": 0.9,
+     "min": 3.0,
+     "ev": [
+      [
+       "hit",
+       "end"
+      ]
+     ],
+     "props": {
+      "eyes": "normal",
+      "wide": 1
+     }
+    }
+   ]
+  },
+  "6": {
+   "title": "Quem segura a mão dele",
+   "next": "PARTE 7 HOJE, 19H · FINAL",
+   "lines": [
+    [
+     "narr",
+     "Se a esposa está lá fora... quem está segurando a mão *dele*?",
+     "tense, low"
+    ],
+    [
+     "narr",
+     "A mão atrás dele ficou mais fria. Os dedos, mais compridos.",
+     "tense"
+    ],
+    [
+     "narr",
+     "Na saída, a sogra apareceu com a lanterna.",
+     "low"
+    ],
+    [
+     "fumi",
+     "Eu tava do outro lado do açude, Haruo. Eu vi tudo.",
+     "unhurried, cold"
+    ],
+    [
+     "haruo",
+     "Dona Fumi, me tira daqui!",
+     "panicked"
+    ],
+    [
+     "fumi",
+     "Ninguém sai de Yomi sem deixar alguém no lugar. E quem olha pra trás, fica.",
+     "slow, final"
+    ],
+    [
+     "narr",
+     "Atrás dele, colada no ouvido, a coisa sussurrou com a voz da Emi.",
+     "whispers"
+    ],
+    [
+     "emi",
+     "Olha pra mim.",
+     "wet whisper",
+     "whisper"
+    ]
+   ],
+   "scenes": [
+    {
+     "c": "Hand",
+     "lines": [
+      0
+     ],
+     "amb": "cave",
+     "drone": 0.8,
+     "min": 3.0,
+     "ev": [
+      [
+       "hit",
+       0.05
+      ]
+     ],
+     "props": {
+      "long": 1
+     }
+    },
+    {
+     "c": "Hand",
+     "lines": [
+      1
+     ],
+     "amb": "cave",
+     "drone": 0.8,
+     "min": 3.0,
+     "ev": [
+      [
+       "crack",
+       "mid"
+      ]
+     ],
+     "props": {
+      "long": 1,
+      "grip": 1
+     }
+    },
+    {
+     "c": "ExitLight",
+     "lines": [
+      2
+     ],
+     "amb": "cave",
+     "drone": 0.5,
+     "min": 2.8,
+     "ev": [],
+     "props": {
+      "fumi": 1
+     }
+    },
+    {
+     "c": "FumiClose",
+     "lines": [
+      3
+     ],
+     "amb": "cave",
+     "drone": 0.6,
+     "min": 2.8,
+     "ev": [],
+     "props": {
+      "lantern": 1
+     }
+    },
+    {
+     "c": "HaruoClose",
+     "lines": [
+      4
+     ],
+     "amb": "cave",
+     "drone": 0.7,
+     "min": 2.4,
+     "ev": [],
+     "props": {
+      "eyes": "closed"
+     }
+    },
+    {
+     "c": "FumiClose",
+     "lines": [
+      5
+     ],
+     "amb": "cave",
+     "drone": 0.8,
+     "min": 3.0,
+     "ev": [
+      [
+       "heart",
+       "mid"
+      ]
+     ],
+     "props": {
+      "lantern": 1
+     }
+    },
+    {
+     "c": "BehindEar",
+     "lines": [
+      6,
+      7
+     ],
+     "amb": "cave",
+     "drone": 1.0,
+     "min": 3.4,
+     "ev": [
+      [
+       "hit",
+       "end"
+      ]
+     ]
+    }
+   ]
+  },
+  "7": {
+   "title": "Quem olha, fica",
+   "next": "FIM",
+   "lines": [
+    [
+     "narr",
+     "Ele olhou pra trás. E *ficou*.",
+     "tense, low"
+    ],
+    [
+     "narr",
+     "Faltavam três degraus. O Haruo fechou os olhos e agarrou o corrimão.",
+     "tense"
+    ],
+    [
+     "fumi",
+     "Ela te perdoou, sabia? Antes de afundar, ela disse que te perdoava.",
+     "almost tender"
+    ],
+    [
+     "narr",
+     "Foi só isso que a sogra disse. E bastou.",
+     "softly"
+    ],
+    [
+     "narr",
+     "Ele virou. Atrás dele não tinha ninguém. Só a escada. E milhares de mãos subindo por ela.",
+     "tense, building"
+    ],
+    [
+     "narr",
+     "A pedra rolou.",
+     "low, grave"
+    ],
+    [
+     "narr",
+     "Ao amanhecer, a dona Fumi saiu do barracão de mãos dadas com a filha. Pálida. Molhada. Viva.",
+     "softly"
+    ],
+    [
+     "narr",
+     "Em Bastos, ainda se ouve alguma coisa roendo no barracão velho. Não são os bichos-da-*seda*.",
+     "whispers"
+    ]
+   ],
+   "scenes": [
+    {
+     "c": "Turn",
+     "lines": [
+      0
+     ],
+     "amb": "cave",
+     "drone": 0.8,
+     "min": 3.0,
+     "ev": [
+      [
+       "hit",
+       0.05
+      ]
+     ]
+    },
+    {
+     "c": "ExitLight",
+     "lines": [
+      1
+     ],
+     "amb": "cave",
+     "drone": 0.6,
+     "min": 3.0,
+     "ev": [],
+     "props": {
+      "fumi": 1
+     }
+    },
+    {
+     "c": "FumiClose",
+     "lines": [
+      2
+     ],
+     "amb": "cave",
+     "drone": 0.5,
+     "min": 3.2,
+     "ev": [],
+     "props": {
+      "lantern": 1,
+      "soft": 1
+     }
+    },
+    {
+     "c": "HaruoClose",
+     "lines": [
+      3
+     ],
+     "amb": "cave",
+     "drone": 0.6,
+     "min": 2.8,
+     "ev": [],
+     "props": {
+      "eyes": "closed",
+      "tear": 1
+     }
+    },
+    {
+     "c": "Turn",
+     "lines": [
+      4
+     ],
+     "amb": "worms",
+     "drone": 1.0,
+     "min": 3.6,
+     "ev": [
+      [
+       "heart",
+       0.2
+      ]
+     ]
+    },
+    {
+     "c": "Stone",
+     "lines": [
+      5
+     ],
+     "amb": "cave",
+     "drone": 0.6,
+     "min": 2.8,
+     "ev": [
+      [
+       "stone",
+       0.1
+      ]
+     ]
+    },
+    {
+     "c": "Dawn",
+     "lines": [
+      6
+     ],
+     "amb": "dawn",
+     "drone": 0.2,
+     "min": 3.6,
+     "ev": []
+    },
+    {
+     "c": "BarnExt",
+     "lines": [
+      7
+     ],
+     "amb": "worms_out",
+     "drone": 0.5,
+     "min": 3.6,
+     "ev": [],
+     "props": {
+      "empty": 1
+     }
+    }
+   ]
+  }
+ }
+}

@@ -12,6 +12,9 @@ import {EleVoltouPart, PARTS, partFrames} from './elevoltou/Episode';
 import {KrampusPart, PARTS as KR_PARTS, partFrames as krFrames} from './krampus/Episode';
 import {SCENES as KR_SCENES} from './krampus/scenes';
 import {KRCover, KR_COVERS} from './krampus/Cover';
+import {NaoOlhePart, PARTS as NO_PARTS, partFrames as noFrames} from './naoolhe/Episode';
+import {SCENES as NO_SCENES} from './naoolhe/scenes';
+import {NOCover, NO_COVERS} from './naoolhe/Cover';
 import {SCENE_MAP as EV_SCENES} from './elevoltou/scenes';
 
 export const RemotionRoot: React.FC = () => (
@@ -44,6 +47,13 @@ export const RemotionRoot: React.FC = () => (
     {KR_PARTS.map((part) => (
       <Composition key={`kr${part}`} id={`Krampus-P${part}`} component={KrampusPart} durationInFrames={krFrames(part)} fps={30} width={1080} height={1920} defaultProps={{part}} />
     ))}
+    {NO_PARTS.map((part) => (
+      <Composition key={`no${part}`} id={`NaoOlhe-P${part}`} component={NaoOlhePart} durationInFrames={noFrames(part)} fps={30} width={1080} height={1920} defaultProps={{part}} />
+    ))}
+    {Object.entries(NO_COVERS).map(([k, v]) => (
+      <Composition key={`noc${k}`} id={`Capa-NO-P${k}`} component={NOCover} durationInFrames={1} fps={30} width={1080} height={1920} defaultProps={v} />
+    ))}
+    <Composition id="NO-Cena" component={({scene, dur, p}: {scene: string; dur: number; p: any}) => { const S = NO_SCENES[scene]; return <S dur={dur} p={p ?? {}} />; }} durationInFrames={150} fps={30} width={1080} height={1920} defaultProps={{scene: 'Stairs', dur: 150, p: {}}} />
     <Composition id="KR-Cena" component={({scene, dur, p}: {scene: string; dur: number; p: any}) => { const S = KR_SCENES[scene]; return <S dur={dur} p={p ?? {}} />; }} durationInFrames={150} fps={30} width={1080} height={1920} defaultProps={{scene: 'VillageFog', dur: 150, p: {}}} />
     <Composition id="EV-Cena" component={({scene, dur}: {scene: string; dur: number}) => { const S = EV_SCENES[scene]; return <S dur={dur} p={{}} />; }} durationInFrames={150} fps={30} width={1080} height={1920} defaultProps={{scene: 'KitchenDoor', dur: 150}} />
     <Composition id="Canal-Avatar" component={Avatar} durationInFrames={1} fps={30} width={800} height={800} />
