@@ -29,7 +29,7 @@ export const NOCover: React.FC<NOCoverProps> = ({part, hook, scene, sp = {}}) =>
 };
 
 export const NO_COVERS: Record<string, NOCoverProps> = {
-  '1': {part: 'PARTE 1', hook: 'Se ele olhar pra trás, fica no mundo dos mortos.', scene: 'Stairs', sp: {kanji: 1}},
+  '1': {part: 'PARTE 1', hook: 'Se ele olhar pra trás, fica no mundo dos mortos.', scene: 'Stairs', sp: {kanji: 2}},
   '2': {part: 'PARTE 2', hook: 'A esposa morta pediu: olha pra mim. Só uma vez.', scene: 'Hand', sp: {drip: 1}},
   '3': {part: 'PARTE 3', hook: 'Quem come a comida dos mortos não volta.', scene: 'Onigiri', sp: {close: 1}},
   '4': {part: 'PARTE 4', hook: 'Ela gritou o nome dele três vezes.', scene: 'Dam', sp: {shore: 1}},

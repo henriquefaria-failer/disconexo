@@ -180,7 +180,7 @@ export const Stairs: React.FC<SceneProps> = ({dur, p}) => {
           />
         ))}
         {p.kanji ? (
-          <text x={540} y={560} textAnchor="middle" fontSize={260} fill="#5a1210" opacity={interpolate(f, [10, 60], [0, 0.55], clamp)} style={{fontFamily: 'serif'}}>
+          <text x={540} y={560} textAnchor="middle" fontSize={260} fill="#5a1210" opacity={p.kanji === 2 ? 0.55 : interpolate(f, [10, 60], [0, 0.55], clamp)} style={{fontFamily: 'serif'}}>
             黄泉
           </text>
         ) : null}

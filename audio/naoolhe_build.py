@@ -84,6 +84,16 @@ def split(rawdir):
             y[-fo:] *= np.linspace(1, 0, fo)
             rms = np.sqrt(np.mean(y[np.abs(y) > 0.01] ** 2))
             y = np.clip(y * 0.12 / max(rms, 1e-4), -0.95, 0.95)
+            fx = DATA['parts'][p]['lines'][i][3] if len(DATA['parts'][p]['lines'][i]) > 3 else None
+            if fx == 'far':  # voz vindo de fora do barracão: abafada, com eco
+                y = S.lp(y, 1800)
+                e = np.zeros(len(y) + int(0.9 * SR))
+                for k, g in enumerate((1.0, 0.45, 0.22, 0.1)):
+                    j = int(k * 0.21 * SR)
+                    e[j:j + len(y)] += y * g
+                y = e * 0.8
+            elif fx == 'whisper':  # colado no ouvido: mais grave e úmido
+                y = S.reverb(y, 0.15)[: len(y) + int(0.4 * SR)] * 0.9
             wavfile.write(voice_path(p, i), SR, (y * 32767).astype(np.int16))
             print(who, f'p{p}#{i}', f'{len(y) / SR:.2f}s', clean(DATA['parts'][p]['lines'][i][1])[:50])
 
@@ -239,6 +249,64 @@ def pen(rng, length=1.6):
     return S.bp(rng.standard_normal(n), 2500, 8000) * strokes * 0.35
 
 
+
+def chew(n, rng, gain=0.5):
+    """Milhares de bichos-da-seda roendo: estalos secos bem curtos, densos, parecem chuva fina."""
+    out = np.zeros(n)
+    for _ in range(int(n / SR * 900)):
+        i = rng.integers(0, n - 200)
+        L = 120
+        out[i:i + L] += S.bp(rng.standard_normal(L), 3000, 11000) * np.exp(-np.arange(L) / 18) * rng.random()
+    mono = out * 0.5 + S.bp(rng.standard_normal(n), 4000, 10000) * 0.04
+    return np.stack([mono, np.roll(mono, 1777)], axis=1) * gain
+
+
+def drips(n, rng, every=1.3):
+    """Gotas caindo em água num espaço fechado."""
+    out = np.zeros(n)
+    t = rng.uniform(0, every)
+    while t < n / SR - 0.5:
+        L = int(0.35 * SR)
+        tt = S.t_of(L)
+        f0 = rng.uniform(900, 1700)
+        plink = np.sin(2 * np.pi * (f0 + 900 * np.exp(-tt * 40)) * tt) * np.exp(-tt * 28)
+        i = int(t * SR)
+        out[i:i + L] += plink * (0.3 + 0.4 * rng.random())
+        t += every * rng.uniform(0.5, 1.6)
+    out = S.reverb(out, 0.45)[:n]
+    return np.stack([out, np.roll(out, 900)], axis=1) * 0.5
+
+
+def cave(n, rng):
+    low = S.lp(rng.standard_normal(n), 140) * 0.35
+    air = S.bp(rng.standard_normal(n), 200, 900) * 0.05
+    m = low + air
+    return np.stack([m, np.roll(m, 1200)], axis=1) + drips(n, rng)
+
+
+def iron_bell(rng, length=3.5):
+    tt = S.t_of(int(length * SR))
+    ring = sum(np.sin(2 * np.pi * 310 * m * tt) * a for m, a in ((1, 1), (2.76, 0.5), (5.4, 0.25), (8.9, 0.12)))
+    return S.reverb(ring * np.exp(-tt * 1.4) * 0.35, 0.4)[: len(tt)]
+
+
+def stone(rng, length=3.0):
+    tt = S.t_of(int(length * SR))
+    rumble = S.lp(rng.standard_normal(len(tt)), 90) * (1 + 0.5 * np.sin(2 * np.pi * 6 * tt)) * np.clip(tt / 0.3, 0, 1) * np.exp(-np.maximum(tt - 1.6, 0) * 6)
+    grit = S.bp(rng.standard_normal(len(tt)), 600, 4000) * 0.15 * np.clip(tt / 0.3, 0, 1) * (tt < 1.7)
+    thud = np.sin(2 * np.pi * 45 * np.maximum(tt - 1.6, 0)) * np.exp(-np.maximum(tt - 1.6, 0) * 6) * (tt > 1.6)
+    return (rumble * 2.5 + grit + thud * 1.2) * 0.7
+
+
+def crack(rng):
+    L = int(0.4 * SR)
+    tt = S.t_of(L)
+    out = np.zeros(L)
+    for k in range(3):
+        i = int((0.05 + k * 0.08) * SR)
+        out[i:] += S.bp(rng.standard_normal(L - i), 1500, 7000)[: L - i] * np.exp(-tt[: L - i] * 90)
+    return out * 0.8
+
 # ------------------------------------------------------------------ mix
 def mix(part):
     e = DATA['parts'][part]
@@ -253,20 +321,17 @@ def mix(part):
 
     r = rain(n, rng)
     river = S.river(n, rng, 0.35)
+    cv = cave(n, rng)
+    ch = chew(n, rng)
     kinds = {
-        'storm': r * 1.1 + river * 0.8,
-        'storm_in': np.stack([S.lp(r[:, 0], 2500), S.lp(r[:, 1], 2500)], axis=1) * 0.9,
-        'rain_in': np.stack([S.lp(r[:, 0], 3000), S.lp(r[:, 1], 3000)], axis=1) * 0.35,
-        'river': river + S.frogs(n, rng, 3.0) * 0.4,
-        'dawn': S.birds(n, rng, 2.5) * 0.5 + S.river(n, rng, 0.12),
-        'night': S.crickets(n, rng) * 0.5 + S.river(n, rng, 0.15) + S.frogs(n, rng, 4.0) * 0.25,
-        'night_in': np.stack([S.lp(c, 1800) for c in (S.crickets(n, rng) * 0.4).T], axis=1) + S.room_tone(n, rng) * 0.3,
-        'wind': S.wind(n, rng) * 0.6 + S.crickets(n, rng) * 0.15,
-        'wind_in': np.stack([S.lp(c, 900) for c in S.wind(n, rng).T], axis=1) * 0.5 + S.room_tone(n, rng) * 0.3,
-        'room': S.room_tone(n, rng) * 0.5,
-        'torches': fire(n, rng) + crowd(n, rng) * 0.8 + S.wind(n, rng) * 0.25,
-        'forest': S.crickets(n, rng) * 0.3 + S.wind(n, rng) * 0.4,
-        'day': np.stack([S.lp(c, 2500) for c in (S.birds(n, rng) * 0.6 + S.river(n, rng, 0.1)).T], axis=1) * 0.6,
+        'barn': S.crickets(n, rng) * 0.45 + S.wind(n, rng) * 0.3 + S.frogs(n, rng, 3.0) * 0.2,
+        'barn_in': np.stack([S.lp(c, 1500) for c in (S.crickets(n, rng) * 0.4).T], axis=1) + S.room_tone(n, rng) * 0.3,
+        'cave': cv,
+        'worms': ch * 1.4 + cv * 0.5,
+        'worms_in': ch * 0.6 + cv * 0.5,
+        'worms_out': np.stack([S.lp(c, 2500) for c in ch.T], axis=1) * 0.8 + S.crickets(n, rng) * 0.3,
+        'pond': S.crickets(n, rng) * 0.4 + S.frogs(n, rng, 2.5) * 0.4 + S.river(n, rng, 0.08),
+        'dawn': S.birds(n, rng, 2.0) * 0.5 + S.wind(n, rng) * 0.15,
     }
     bed = np.zeros((n, 2))
     drone_env = np.zeros(n)
@@ -322,11 +387,19 @@ def mix(part):
                 place(chains(rng, min(3.0, span - 0.3)), at, 0.8, 0.1)
             elif kind == 'pen':
                 place(pen(rng), at, 0.9)
+            elif kind == 'drip':
+                place(drips(int(1.5 * SR), rng, 0.4)[:, 0], at, 1.0)
+            elif kind == 'crack':
+                place(crack(rng), at, 0.9)
+            elif kind == 'bell':
+                place(iron_bell(rng), at, 0.9)
+            elif kind == 'stone':
+                place(stone(rng), at, 1.0)
             elif kind == 'heart':
                 place(S.heartbeat(max(1.0, st['end'] - at + 0.6), 84), at, 0.9)
     # corte para a cartela: batida seca e sinos no escuro
     place(S.boom(rng, 3.0), tm['end'], 1.0)
-    place(bells(rng, 1.8, 3.0), tm['end'] + 0.2, 0.6)
+    place(iron_bell(rng, 2.5), tm['end'] + 0.2, 0.5)
     bed = bed / max(np.abs(bed).max(), 1e-6) * 0.89
 
     voice = np.zeros(n)
