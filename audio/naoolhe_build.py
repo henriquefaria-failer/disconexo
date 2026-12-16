@@ -24,7 +24,7 @@ SR = S.SR
 FPS = 30
 DATA = json.load(open('series/naoolhe.json'))
 CUTS = json.load(open('series/naoolhe_cuts.json')) if os.path.exists('series/naoolhe_cuts.json') else {}
-LEAD, GAP, GAP_SPK, TAIL, END_CARD = 0.45, 0.35, 0.5, 0.6, 2.8
+LEAD, GAP, GAP_SPK, TAIL, END_CARD = 0.3, 0.25, 0.4, 0.4, 2.5
 HOOK_AT = 0.12  # a primeira fala entra no primeiro quadro
 # Davi é dublado por uma voz adulta: sobe o tom para soar como criança
 PITCH = DATA.get('pitch', {})

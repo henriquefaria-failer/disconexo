@@ -50,7 +50,7 @@
      ],
      "amb": "cave",
      "drone": 0.6,
-     "min": 3.0,
+     "min": 2.6,
      "ev": [
       [
        "hit",
@@ -68,7 +68,7 @@
      ],
      "amb": "barn",
      "drone": 0.3,
-     "min": 3.0,
+     "min": 2.6,
      "ev": [],
      "props": {
       "figures": 1
@@ -81,7 +81,7 @@
      ],
      "amb": "barn_in",
      "drone": 0.5,
-     "min": 3.0,
+     "min": 2.6,
      "ev": []
     },
     {
@@ -91,7 +91,7 @@
      ],
      "amb": "cave",
      "drone": 0.5,
-     "min": 3.0,
+     "min": 2.6,
      "ev": [
       [
        "steps",
@@ -110,7 +110,7 @@
      ],
      "amb": "cave",
      "drone": 0.8,
-     "min": 3.4,
+     "min": 2.6,
      "ev": [
       [
        "drip",
@@ -182,7 +182,7 @@
      ],
      "amb": "cave",
      "drone": 0.7,
-     "min": 3.0,
+     "min": 2.6,
      "ev": [
       [
        "drip",
@@ -200,7 +200,7 @@
      ],
      "amb": "cave",
      "drone": 0.4,
-     "min": 3.0,
+     "min": 2.6,
      "ev": [
       [
        "steps",
@@ -218,7 +218,7 @@
      ],
      "amb": "worms",
      "drone": 0.4,
-     "min": 3.4,
+     "min": 2.6,
      "ev": []
     },
     {
@@ -230,7 +230,7 @@
      ],
      "amb": "worms_in",
      "drone": 0.6,
-     "min": 3.0,
+     "min": 2.6,
      "ev": [
       [
        "heart",
@@ -248,7 +248,7 @@
      ],
      "amb": "cave",
      "drone": 0.5,
-     "min": 3.0,
+     "min": 2.6,
      "ev": [],
      "props": {
       "up": 1
@@ -262,7 +262,7 @@
      ],
      "amb": "cave",
      "drone": 0.8,
-     "min": 3.2,
+     "min": 2.6,
      "ev": [
       [
        "hit",
@@ -320,7 +320,7 @@
      ],
      "amb": "cave",
      "drone": 0.7,
-     "min": 3.0,
+     "min": 2.6,
      "ev": [
       [
        "hit",
@@ -351,7 +351,7 @@
      ],
      "amb": "cave",
      "drone": 0.8,
-     "min": 3.0,
+     "min": 2.6,
      "ev": [
       [
        "crack",
@@ -369,7 +369,7 @@
      ],
      "amb": "cave",
      "drone": 0.9,
-     "min": 3.6,
+     "min": 2.6,
      "ev": [
       [
        "drip",
@@ -389,7 +389,7 @@
      ],
      "amb": "cave",
      "drone": 0.4,
-     "min": 3.0,
+     "min": 2.6,
      "ev": [],
      "props": {
       "up": 1
@@ -402,7 +402,7 @@
      ],
      "amb": "pond",
      "drone": 0.8,
-     "min": 3.4,
+     "min": 2.6,
      "ev": [
       [
        "hit",
@@ -463,7 +463,7 @@
      ],
      "amb": "pond",
      "drone": 0.6,
-     "min": 3.0,
+     "min": 2.6,
      "ev": [
       [
        "hit",
@@ -494,7 +494,7 @@
      ],
      "amb": "cave",
      "drone": 0.7,
-     "min": 2.8,
+     "min": 2.6,
      "ev": [
       [
        "drip",
@@ -509,7 +509,7 @@
      ],
      "amb": "pond",
      "drone": 0.8,
-     "min": 3.4,
+     "min": 2.6,
      "ev": [
       [
        "splash",
@@ -531,7 +531,7 @@
      ],
      "amb": "pond",
      "drone": 0.9,
-     "min": 3.2,
+     "min": 2.6,
      "ev": [],
      "props": {
       "shore": 1
@@ -544,7 +544,7 @@
      ],
      "amb": "cave",
      "drone": 0.8,
-     "min": 3.0,
+     "min": 2.6,
      "ev": [
       [
        "heart",
@@ -562,7 +562,7 @@
      ],
      "amb": "cave",
      "drone": 0.7,
-     "min": 3.2,
+     "min": 2.6,
      "ev": [
       [
        "bell",
@@ -626,7 +626,7 @@
      ],
      "amb": "pond",
      "drone": 0.6,
-     "min": 3.0,
+     "min": 2.6,
      "ev": [
       [
        "hit",
@@ -654,7 +654,7 @@
      ],
      "amb": "cave",
      "drone": 0.5,
-     "min": 3.2,
+     "min": 2.6,
      "ev": []
     },
     {
@@ -665,7 +665,7 @@
      ],
      "amb": "cave",
      "drone": 0.5,
-     "min": 3.0,
+     "min": 2.6,
      "ev": [
       [
        "steps",
@@ -681,7 +681,7 @@
      ],
      "amb": "cave",
      "drone": 0.7,
-     "min": 3.0,
+     "min": 2.6,
      "ev": [],
      "props": {
       "voice": 1
@@ -694,7 +694,7 @@
      ],
      "amb": "cave",
      "drone": 0.9,
-     "min": 3.0,
+     "min": 2.6,
      "ev": [
       [
        "hit",
@@ -762,7 +762,7 @@
      ],
      "amb": "cave",
      "drone": 0.8,
-     "min": 3.0,
+     "min": 2.6,
      "ev": [
       [
        "hit",
@@ -780,7 +780,7 @@
      ],
      "amb": "cave",
      "drone": 0.8,
-     "min": 3.0,
+     "min": 2.6,
      "ev": [
       [
        "crack",
@@ -799,7 +799,7 @@
      ],
      "amb": "cave",
      "drone": 0.5,
-     "min": 2.8,
+     "min": 2.6,
      "ev": [],
      "props": {
       "fumi": 1
@@ -812,7 +812,7 @@
      ],
      "amb": "cave",
      "drone": 0.6,
-     "min": 2.8,
+     "min": 2.6,
      "ev": [],
      "props": {
       "lantern": 1
@@ -838,7 +838,7 @@
      ],
      "amb": "cave",
      "drone": 0.8,
-     "min": 3.0,
+     "min": 2.6,
      "ev": [
       [
        "heart",
@@ -857,7 +857,7 @@
      ],
      "amb": "cave",
      "drone": 1.0,
-     "min": 3.4,
+     "min": 2.6,
      "ev": [
       [
        "hit",
@@ -920,7 +920,7 @@
      ],
      "amb": "cave",
      "drone": 0.8,
-     "min": 3.0,
+     "min": 2.6,
      "ev": [
       [
        "hit",
@@ -935,7 +935,7 @@
      ],
      "amb": "cave",
      "drone": 0.6,
-     "min": 3.0,
+     "min": 2.6,
      "ev": [],
      "props": {
       "fumi": 1
@@ -948,7 +948,7 @@
      ],
      "amb": "cave",
      "drone": 0.5,
-     "min": 3.2,
+     "min": 2.6,
      "ev": [],
      "props": {
       "lantern": 1,
@@ -962,7 +962,7 @@
      ],
      "amb": "cave",
      "drone": 0.6,
-     "min": 2.8,
+     "min": 2.6,
      "ev": [],
      "props": {
       "eyes": "closed",
@@ -976,7 +976,7 @@
      ],
      "amb": "worms",
      "drone": 1.0,
-     "min": 3.6,
+     "min": 2.6,
      "ev": [
       [
        "heart",
@@ -991,7 +991,7 @@
      ],
      "amb": "cave",
      "drone": 0.6,
-     "min": 2.8,
+     "min": 2.6,
      "ev": [
       [
        "stone",
@@ -1006,7 +1006,7 @@
      ],
      "amb": "dawn",
      "drone": 0.2,
-     "min": 3.6,
+     "min": 2.6,
      "ev": []
     },
     {
@@ -1016,7 +1016,7 @@
      ],
      "amb": "worms_out",
      "drone": 0.5,
-     "min": 3.6,
+     "min": 2.6,
      "ev": [],
      "props": {
       "empty": 1
