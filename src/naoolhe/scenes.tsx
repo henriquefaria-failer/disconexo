@@ -267,7 +267,7 @@ export const FumiClose: React.FC<SceneProps> = ({dur, p}) => {
       <Svg>
         <rect width={W} height={H} fill="#050404" />
         <Glow x={420} y={1500} r={900} o={fl} id="fgl" />
-        <FumiFigure x={540} y={860} r={290} eyes={p.soft ? 'closed' : 'normal'} mouth={0} />
+        <FumiFigure x={540} y={720} r={250} eyes={p.soft ? 'closed' : 'normal'} mouth={0} />
         {p.lantern || true ? <Lantern x={250} y={1500} s={1.3} f={f} /> : null}
       </Svg>
     </Camera>
@@ -283,7 +283,7 @@ export const HaruoClose: React.FC<SceneProps> = ({dur, p}) => {
       <Svg>
         <rect width={W} height={H} fill="#040404" />
         <Glow x={760} y={1500} r={900} o={fl} id="hgl" />
-        <HaruoFigure x={540} y={860} r={300} eyes={p.eyes ?? 'normal'} wide={p.wide ? 1 : 0} tear={p.tear ? interpolate(f, [10, 40], [0, 1], clamp) : 0} />
+        <HaruoFigure x={540} y={720} r={260} eyes={p.eyes ?? 'normal'} wide={p.wide ? 1 : 0} tear={p.tear ? interpolate(f, [10, 40], [0, 1], clamp) : 0} />
         {/* a mão dele estendida para trás, para fora do quadro */}
         <path d="M900,1920 C900,1700 980,1560 1080,1520 L1080,1920 Z" fill="#1c2226" />
       </Svg>
