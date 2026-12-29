@@ -1,60 +1,50 @@
 # Disco(nexo)
 
-Histórias de suspense do folclore brasileiro, contadas em Shorts seriados e animadas **100% em código**.
-Cada série sai em partes curtas (YouTube Shorts, TikTok, Reels) e, quando termina, vira um vídeo longo.
-Tudo em português e em inglês.
+Suspense stories from Brazilian folklore, told as serialized Shorts and animated **entirely in code**. One data file per series drives the scenes, captions, sound and timing, in Portuguese and English.
 
-Canal: Disco(nexo) no YouTube.
+[Versão em português](README.pt-BR.md)
 
-## Série atual: *O Assobio / The Whistle*
+![Three covers rendered by this repository](docs/covers.jpg)
 
-Lúcia volta para uma vila ribeirinha só para vender a casa da avó. Uma noite, era o plano.
-Ninguém avisou sobre o assobio. Inspirada na lenda da **Matinta Perera**, em 5 partes.
+*Covers rendered from this repository. Series: The Whistle, in 5 parts, inspired by the legend of Matinta Perera.*
 
-| Parte | Status |
-|---|---|
-| 1 | Piloto pronto (PT e EN, 52 s, narrado) |
-| 2 a 5 | Em produção |
-
-## Como é feito
-
-- **Imagem:** [Remotion](https://www.remotion.dev/) (React) desenhando SVG em 1080x1920 a 30 fps.
-  Personagens são recortes em SVG (`src/lib/figures.tsx`), com câmera virtual (zoom, pan, tremor),
-  camadas em paralaxe, névoa, granulação animada e vinheta (`src/lib/style.tsx`).
-- **Legendas:** palavra por palavra, sincronizadas com o tempo real de cada fala (`src/lib/captions.tsx`, `src/ep1/timing.json`).
-- **Som:** toda a trilha é sintetizada em Python com numpy/scipy (`audio/ep1_sound.py`):
-  grilos, sapos, rio, o assobio (tom com vibrato e respiração), drone, impactos e batimento cardíaco,
-  com reverb de mata e a trilha abaixando automaticamente sob a voz.
-- **Voz:** narração com a voz do autor, clonada no ElevenLabs. Os áudios de voz não ficam no repositório.
-
-## Estrutura
+## The pipeline
 
 ```
-src/lib/style.tsx      paleta, câmera, granulação, vinheta, névoa
-src/lib/figures.tsx    personagens e cenários em peças
-src/lib/captions.tsx   legenda palavra por palavra e selo da série
-src/ep1/               cenas, textos PT/EN, tempos das falas e montagem do episódio 1
-audio/ep1_sound.py     trilha sintetizada + mixagem com a narração
-audio/split_voice.py   corta as tomadas de voz em falas e gera timing.json
+series/*.json            script, speakers, scenes, sound events (PT + EN)
+      │
+      ├─ ElevenLabs      one voice take per character and language
+      │
+      ├─ split           cuts each take into lines (dynamic programming)
+      ├─ timing          measures the lines and sets every scene's length
+      ├─ mix             synthesizes ambience and effects, ducks them under the voice
+      │
+      └─ Remotion        draws SVG scenes and word-by-word captions, renders 1080x1920 video
 ```
 
-## Rodar localmente
+The audio steps are in [`audio/build_ep.py`](audio/build_ep.py). The composition is in [`src/assobio/Episode.tsx`](src/assobio/Episode.tsx).
+
+## Engineering notes
+
+- **Cutting one voice take into lines.** Each character is generated as one full take, so all the lines come back in a single file. `segments()` finds the pauses, then uses dynamic programming to pick the cuts whose durations best match the length of each line of text. The longest silences are not always the breaks between lines, so sorting pauses by length is not enough.
+- **Audio drives the picture.** Scene lengths come from the measured voice lines, so a new take or another language retimes the episode without editing scenes. Before the voices exist, durations are estimated from the text.
+- **Synthesized sound.** Crickets, frogs, river, wind, heartbeat and the whistle itself are generated with NumPy and SciPy in [`audio/synth.py`](audio/synth.py). Each mix uses a fixed random seed.
+- **Two languages, one episode.** Scenes, captions and audio read the same data file; language is a parameter.
+
+## Stack
+
+TypeScript, React, [Remotion](https://www.remotion.dev/), Python, NumPy, SciPy, ffmpeg, ElevenLabs.
+
+## Run it
+
+Requires Node 18+, and for the audio steps Python 3 with `numpy` and `scipy`, plus ffmpeg.
 
 ```bash
 npm install
-npx remotion studio src/index.ts         # editar e assistir ao vivo
+npx remotion studio src/index.ts                               # browse the scenes
+npx remotion still src/index.ts Capa-EP2-EN out/cover.png      # render a cover
 ```
 
-Para renderizar com som, coloque as tomadas de voz em uma pasta (`narr_pt.mp3`, `dico_pt.mp3`, `lucia_pt.mp3` e as versões `_en`) e rode:
+The narration uses a clone of the author's voice, so voice files are not in the repository. Without them, covers and scene previews still render; full episodes need the mixed audio in `public/`. The [Portuguese README](README.pt-BR.md) lists the commands for part 1.
 
-```bash
-python3 audio/split_voice.py <pasta_das_tomadas> public/voice src/ep1/timing.json
-for l in pt en; do
-  python3 audio/ep1_sound.py $l /tmp/mix_$l.wav
-  ffmpeg -i /tmp/mix_$l.wav -af loudnorm=I=-16:TP=-1.5:LRA=14 -ar 48000 public/ep1_mix_$l.wav
-done
-npx remotion render src/index.ts Assobio-EP1-PT out/assobio_ep1_pt.mp4
-npx remotion render src/index.ts Assobio-EP1-EN out/assobio_ep1_en.mp4
-```
-
-Requer Node 18+, Python 3 com numpy e scipy, e ffmpeg.
+Built with Claude Code.
