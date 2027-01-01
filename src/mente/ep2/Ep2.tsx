@@ -3,6 +3,7 @@ import {AbsoluteFill, Audio, Img, interpolate, staticFile, useCurrentFrame, useV
 import {MC} from '../colors';
 import {Night, Big} from '../BrandV2';
 import {W, H, clamp, ease, Pop, Hand, Line, Paper, Check, Chapter, Char, Beat} from '../kit';
+import WARP from './warp_v2.json';
 
 /**
  * Mente Composta, ep. 2: "Reler é o pior jeito de estudar".
@@ -11,7 +12,10 @@ import {W, H, clamp, ease, Pop, Hand, Line, Paper, Check, Chapter, Char, Beat} f
  */
 export const FPS = 30;
 export const EP2_SECONDS = 314;
-export const EP2_FRAMES = EP2_SECONDS * FPS;
+// Narração nova (01/01): mapa tempo novo -> tempo antigo, por âncoras de frase. As cenas seguem no tempo antigo.
+export const EP2V2_SECONDS = WARP.total;
+export const EP2_FRAMES = Math.round(EP2V2_SECONDS * FPS);
+const toOld = (t: number) => interpolate(t, WARP.new, WARP.old, {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
 
 const TEAL = '#4fd1c5';
 
@@ -755,12 +759,12 @@ const BASE_BEATS: Beat[] = [
 
 const FADE = 0.3;
 
-export const MenteEp2: React.FC<{withAudio?: boolean; starts?: number[]; seconds?: number}> = ({withAudio = true, starts, seconds}) => {
+export const MenteEp2: React.FC<{withAudio?: boolean; starts?: number[]; seconds?: number; warp?: boolean}> = ({withAudio = true, starts, seconds, warp = true}) => {
   const BEATS = starts ? BASE_BEATS.map((b, i) => ({...b, at: starts[i] ?? b.at})) : BASE_BEATS;
   const TOTAL = seconds ?? EP2_SECONDS;
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
-  const sec = frame / fps;
+  const sec = warp ? toOld(frame / fps) : frame / fps;
   let idx = 0;
   for (let i = 0; i < BEATS.length; i++) if (sec >= BEATS[i].at) idx = i;
   const beat = BEATS[idx];
